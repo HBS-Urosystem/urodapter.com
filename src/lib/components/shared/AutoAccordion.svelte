@@ -1,26 +1,24 @@
 <script lang="ts" module>
   export type AutoAccordionItem = {
-    /** Stable key; also seeds the header/panel id pair. */
+    /** Stable key; also seeds the header/pane id pair. */
     id: string;
-    /** The header line. Sans, one short line — serif is display headlines only. */
+    /** The header line — one short line. */
     title: string;
-    /** The sentence revealed when the item opens. */
-    body?: string;
-    /** heroicons outline `d` string, drawn in the header's icon chip. */
+    /** heroicons outline `d` string, drawn before the title (and alone on a phone). */
     icon?: string;
     /**
-     * Optional label for a run of consecutive items ("For Your Practice").
+     * Optional label for a run of consecutive items ("What clinicians say").
      * Rendered once above the run, and the run is wrapped in a `role="group"`
      * so the split survives for screen readers too.
      */
     group?: string;
     /**
-     * An `.accent-*` class for this item's header, its group label and its
-     * pane — a persona's content on another persona's page (the patient page's
-     * clinician quotes, the clinician page's patient quotes). Omit to inherit.
+     * An `.accent-*` class for this item's header and pane — a persona's
+     * content on another persona's page (the clinician page's patient quotes).
+     * Omit to inherit.
      */
     accentClass?: string;
-    /** Dwell override in seconds. Default is derived from `body` length. */
+    /** Dwell override in seconds. */
     seconds?: number;
   };
 </script>
@@ -32,6 +30,11 @@
     items,
     autoplay = true,
     controlLabel,
+    seconds = 9,
+    caps = false,
+    tone = 'mist',
+    round = false,
+    listClass = '',
     panel,
   }: {
     items: AutoAccordionItem[];
@@ -39,7 +42,21 @@
     autoplay?: boolean;
     /** Names the pause control, e.g. "clinical evidence" → "Pause clinical evidence". */
     controlLabel: string;
-    /** The detail pane, re-rendered for whichever item is open. */
+    /** How long an item holds before the next opens, unless the item says otherwise. */
+    seconds?: number;
+    /** Small bold caps headers (the clinician quote list) instead of 17px semibold. */
+    caps?: boolean;
+    /** Hairline and rail track colour: mist (most lists) or blush (patient cards). */
+    tone?: 'mist' | 'blush';
+    /** The warm (patient) look: rounded rail ends and a round pause control. */
+    round?: boolean;
+    /** The list's own box, e.g. a top rule or a white card. */
+    listClass?: string;
+    /**
+     * The detail pane, re-rendered for whichever item is open. Below 600px the
+     * header labels are visually hidden (an icon rail), so a pane shows its own
+     * title there: give it `min-[600px]:hidden`.
+     */
     panel: Snippet<[AutoAccordionItem, number]>;
   } = $props();
 
@@ -55,44 +72,9 @@
   let root = $state<HTMLElement>();
 
   // The progress rail *is* the timer: when its animation ends, the next item
-  // opens. Tying the clock to the thing the reader can see has two payoffs —
-  // pause/resume is one `animation-play-state`, and reduced motion (no
-  // animation → no `animationend`) degrades to a plain manual accordion with
-  // no extra branch. Whoop drives its 24/7 module the same way.
+  // opens. Pause/resume is one `animation-play-state`, and reduced motion (no
+  // animation → no `animationend`) degrades to a plain manual accordion.
   const timed = $derived(autoplay && !reduceMotion && !paused);
-
-  // Reading time for the body (~2.6 words/s) plus three seconds to take in the
-  // pane, clamped so nothing flashes past or overstays.
-  function dwell(item: AutoAccordionItem) {
-    if (item.seconds) return item.seconds * 1000;
-    const words = item.body ? item.body.trim().split(/\s+/).length : 0;
-    return Math.min(16000, Math.max(7000, Math.round(words / 2.6) * 1000 + 3000));
-  }
-
-  // --- Keeping the list column a fixed height -------------------------------
-  // Stacking the panes in one grid cell fixes the *pane* column, but the list
-  // column still grew by whatever the open item's body measured, so opening an
-  // item with a longer body than its neighbours pushed the rest of the page
-  // down. (Clinician Section 2: the Buford body is a 22-word sentence, 88px,
-  // against 36px for the other two — at 1152px that made the list taller than
-  // the pane and moved the page by 34px.)
-  //
-  // So reserve the tallest body for every state: a spacer at the end of the
-  // list takes up whatever the open item's body does *not*. List height is then
-  // base + tallest body, whichever item is open. The slack sits at the bottom
-  // of the column, below the pause control, where it reads as plain spacing.
-  let bodyEls = $state<(HTMLElement | undefined)[]>([]);
-  let bodyHeights = $state<number[]>([]);
-
-  // `scrollHeight` reports the natural height even while the row is collapsed
-  // to `0fr` and clipped, so every item can be measured without opening it.
-  function measureBodies() {
-    bodyHeights = bodyEls.map((el) => el?.scrollHeight ?? 0);
-  }
-
-  const reserve = $derived(
-    Math.max(0, (bodyHeights.length ? Math.max(...bodyHeights) : 0) - (bodyHeights[active] ?? 0))
-  );
 
   // Consecutive items sharing a `group` render under one label. Items keep
   // their original index — it drives `active`, the ids and the pane.
@@ -112,24 +94,6 @@
     sync();
     query.addEventListener('change', sync);
 
-    // Bodies re-wrap when the column width changes, so re-measure then. Only
-    // on a *width* change: the spacer alters this element's height, and
-    // re-measuring on that would be a feedback loop.
-    measureBodies();
-    let lastWidth = root?.getBoundingClientRect().width ?? 0;
-    let sizeObserver: ResizeObserver | undefined;
-    if (root && typeof ResizeObserver !== 'undefined') {
-      sizeObserver = new ResizeObserver((entries) => {
-        const width = entries[0]?.contentRect.width ?? 0;
-        if (Math.abs(width - lastWidth) < 0.5) return;
-        lastWidth = width;
-        measureBodies();
-      });
-      sizeObserver.observe(root);
-    }
-    // Text reflows once the display face loads, which changes body heights.
-    document.fonts?.ready.then(measureBodies).catch(() => {});
-
     // Nothing advances while the section is off screen, so a reader who
     // scrolls back finds the item they left rather than item 1.
     let observer: IntersectionObserver | undefined;
@@ -146,7 +110,6 @@
     return () => {
       query.removeEventListener('change', sync);
       observer?.disconnect();
-      sizeObserver?.disconnect();
     };
   });
 
@@ -189,135 +152,99 @@
     'M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z';
 </script>
 
-<!-- Autonomous accordion: one item open at a time, its detail in the pane
-     beside it, advancing on the progress rail's own animation. Every panel
-     stays in the DOM (clipped, not removed), so nothing is hidden from
-     crawlers — the section is shorter, not lighter. -->
+<!-- Autonomous accordion (canvas "acc" pattern, 2026-11-21): a titled list
+     beside the pane from 600px (1 : 2), a 60px icon rail on a phone, where the
+     labels are visually hidden and each pane shows its own title. Each header
+     carries a 3px rail whose fill is the timer. Every pane stays in the DOM
+     (faded, not removed), so nothing is hidden from crawlers. -->
 {#if items.length}
   <div
     bind:this={root}
-    class="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-8 lg:gap-12 items-start"
+    class="ac-tone-{tone} grid items-start grid-cols-[60px_minmax(0,1fr)] gap-3.5
+           min-[600px]:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] min-[600px]:gap-7"
+    class:ac-round={round}
     class:ac-suspended={!inView}
   >
     <div>
-      {#each runs as run (run.group ?? '_')}
-        <!-- The visible label is a <p>, so role="group" + aria-label is what
-             carries the split to assistive tech. -->
-        <div
-          role={run.group ? 'group' : undefined}
-          aria-label={run.group}
-          class={run.group ? `mb-6 last:mb-0 ${run.entries[0].item.accentClass ?? ''}` : ''}
-        >
-          {#if run.group}
-            <p class="pl-5 sm:pl-6 mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-(--accent-ink)">
-              {run.group}
-            </p>
-          {/if}
-          {#each run.entries as { item, index: i } (item.id)}
-            <div
-              class="ac-item relative pl-5 sm:pl-6 py-3 {item.accentClass ?? ''}"
-              data-open={i === active ? '' : undefined}
-              style="--ac-dwell: {dwell(item)}ms"
-            >
-              <span class="ac-track" aria-hidden="true"></span>
-              {#if i === active}
-                <span
-                  class="ac-fill"
-                  class:ac-fill--timed={timed}
-                  aria-hidden="true"
-                  onanimationend={next}
-                ></span>
-              {/if}
-
-              <h3 class="text-base sm:text-lg font-semibold leading-snug">
+      <div class="flex flex-col {listClass}">
+        {#each runs as run (run.group ?? '_')}
+          <!-- The visible label is a <p>, so role="group" + aria-label is what
+               carries the split to assistive tech. -->
+          <div role={run.group ? 'group' : undefined} aria-label={run.group}>
+            {#if run.group}
+              <p class="hidden min-[600px]:block pt-4 pb-1.5 pl-[18px] text-xs font-bold tracking-[0.1em] uppercase text-(--ink-soft)">
+                {run.group}
+              </p>
+            {/if}
+            {#each run.entries as { item, index: i } (item.id)}
+              <h3 class={item.accentClass ?? ''}>
                 <button
-                  class="ac-header w-full text-left cursor-pointer rounded-sm transition-colors
-                         flex items-center gap-3
-                         focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--brand-ink)
-                         {i === active
-                    ? 'text-navy-950 dark:text-white'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-navy-950 dark:hover:text-white'}"
+                  type="button"
+                  class="ac-header relative w-full flex items-center gap-2.5 py-2.5 pl-[18px] text-left cursor-pointer transition-colors
+                         focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--brand-ink)
+                         {caps
+                    ? 'min-h-[52px] text-[13px] font-bold tracking-[0.14em] uppercase'
+                    : 'min-h-14 text-[17px] leading-[1.3] font-semibold'}
+                         {i < items.length - 1 ? 'border-b border-(--ac-line)' : ''}
+                         {i === active ? 'text-(--ink)' : 'text-(--ink-mute) hover:text-(--ink)'}"
                   id="{uid}-h{i}"
                   aria-expanded={i === active}
                   aria-controls="{uid}-p{i}"
                   onclick={() => open(i)}
                   onkeydown={(event) => onHeaderKeydown(event, i)}
                 >
+                  <span class="ac-track" aria-hidden="true">
+                    {#if i === active}
+                      <span
+                        class="ac-fill"
+                        class:ac-fill--timed={timed}
+                        style="--ac-dwell: {(item.seconds ?? seconds) * 1000}ms"
+                        onanimationend={next}
+                      ></span>
+                    {/if}
+                  </span>
                   {#if item.icon}
-                    <!-- The open item's chip is filled (brand fill, ≥ 3:1 for
-                         the icon) — a clear "you are here" beside the rail. -->
-                    <span
-                      class="w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-colors
-                             {i === active
-                        ? 'brand-pill border-transparent'
-                        : 'bg-(--brand-soft) border-(--brand-ink)/20 dark:border-(--brand-ink)/25 text-(--brand-ink)'}"
-                      aria-hidden="true"
+                    <svg class="size-[22px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"
+                      ><path stroke-linecap="round" stroke-linejoin="round" d={item.icon} /></svg
                     >
-                      <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
-                        ><path stroke-linecap="round" stroke-linejoin="round" d={item.icon} /></svg
-                      >
-                    </span>
                   {/if}
-                  <span class="text-pretty">{item.title}</span>
+                  <span class="text-pretty {item.icon ? 'max-[600px]:sr-only' : ''}">{item.title}</span>
                 </button>
               </h3>
-
-              <div
-                class="ac-body"
-                id="{uid}-p{i}"
-                role="region"
-                aria-labelledby="{uid}-h{i}"
-                inert={i !== active}
-              >
-                <div class="min-h-0 overflow-hidden" bind:this={bodyEls[i]}>
-                  {#if item.body}
-                    <p
-                      class="pt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300 text-pretty
-                             {item.icon ? 'pl-12' : ''}"
-                    >
-                      {item.body}
-                    </p>
-                  {/if}
-                </div>
-              </div>
-            </div>
-          {/each}
-        </div>
-      {/each}
-
-      <!-- Holds the list column at base + tallest body, so opening an item with
-           a longer body than its neighbours cannot push the page down. -->
-      <div class="ac-reserve" style="height: {reserve}px" aria-hidden="true"></div>
+            {/each}
+          </div>
+        {/each}
+      </div>
 
       {#if autoplay && !reduceMotion}
-        <!-- Indented to the header text, not the rail: flush left it reads as
-             a fourth list marker. -->
-        <div class="mt-5 pl-5 sm:pl-6">
-          <div class="pl-12">
-            <button
+        <div class="flex justify-end pt-2">
+          <button
             type="button"
-            class="w-9 h-9 rounded-full bg-(--brand-soft) border border-(--brand-ink)/20 dark:border-(--brand-ink)/25
-                   text-(--brand-ink) flex items-center justify-center cursor-pointer transition-colors
-                   hover:bg-(--brand-ink)/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
-              aria-label={paused ? `Play ${controlLabel}` : `Pause ${controlLabel}`}
-              onclick={() => (paused = !paused)}
+            class="size-11 grid place-items-center cursor-pointer text-(--brand-ink) transition-colors
+                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)
+                   {round
+              ? 'rounded-full bg-mist/35 hover:bg-mist/60 dark:bg-white/10 dark:hover:bg-white/15'
+              : 'rounded-[3px] bg-white ring-1 ring-inset ring-mist hover:bg-mist/20 dark:bg-navy-900 dark:ring-white/15 dark:hover:bg-white/10'}"
+            aria-label={paused ? `Play ${controlLabel}` : `Pause ${controlLabel}`}
+            onclick={() => (paused = !paused)}
+          >
+            <svg class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"
+              ><path stroke-linecap="round" stroke-linejoin="round" d={paused ? playIcon : pauseIcon} /></svg
             >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"
-                ><path stroke-linecap="round" stroke-linejoin="round" d={paused ? playIcon : pauseIcon} /></svg
-              >
-            </button>
-          </div>
+          </button>
         </div>
       {/if}
     </div>
 
     <!-- Every pane is rendered, stacked in one grid cell, so the box is as tall
          as the tallest and nothing below the section moves as items advance —
-         the design system's slider rule (§6), and it keeps all the figures and
-         citations in the DOM rather than swapping them in and out. -->
+         the design system's slider rule (§6). -->
     <div class="grid">
       {#each items as item, i (item.id)}
         <div
+          id="{uid}-p{i}"
+          role="region"
+          aria-labelledby="{uid}-h{i}"
           class="ac-pane col-start-1 row-start-1 {item.accentClass ?? ''}"
           class:ac-pane--on={i === active}
           inert={i !== active}
@@ -330,37 +257,44 @@
 {/if}
 
 <style>
-  /* Collapse with `grid-template-rows: 0fr → 1fr` — the modern accordion
-     transition. The inner wrapper needs `min-height: 0` + `overflow: hidden`
-     (set as utilities in the markup) for the row to actually clip. */
-  .ac-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.45s ease;
+  /* Hairline under each header and the rail's track, per tone; dark mode
+     takes faint white for both. */
+  .ac-tone-mist {
+    --ac-line: var(--color-mist);
+    --ac-track: color-mix(in srgb, var(--color-mist) 55%, white);
   }
-  .ac-item[data-open] .ac-body {
-    grid-template-rows: 1fr;
+  .ac-tone-blush {
+    --ac-line: var(--color-blush);
+    --ac-track: var(--color-blush);
+  }
+  @media (prefers-color-scheme: dark) {
+    .ac-tone-mist,
+    .ac-tone-blush {
+      --ac-line: rgb(255 255 255 / 0.1);
+      --ac-track: rgb(255 255 255 / 0.15);
+    }
   }
 
-  /* The rail: a full-height track per item, with the open item's fill growing
-     over its dwell. Because a collapsed item is only as tall as its header,
-     the same 100% height reads as a short mark when closed and a long one
-     when open — no separate "active" geometry needed. */
-  .ac-track,
+  /* The rail: a 3px track at the header's left edge, the open item's fill
+     growing down it over its dwell. */
+  .ac-track {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 10px;
+    width: 3px;
+    overflow: hidden;
+    background: var(--ac-track);
+  }
+  .ac-round .ac-track {
+    inset-block: 12px;
+    border-radius: 3px;
+  }
   .ac-fill {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    width: 2px;
-    border-radius: 999px;
+    inset: 0;
     /* Progress rail is an interaction affordance, so it carries the brand
        highlight rather than the persona accent (design system §1). */
     background: var(--brand-ink);
-  }
-  .ac-track {
-    opacity: 0.2;
-  }
-  .ac-fill {
     transform-origin: top;
   }
 
@@ -398,7 +332,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ac-body,
     .ac-pane {
       transition: none;
     }

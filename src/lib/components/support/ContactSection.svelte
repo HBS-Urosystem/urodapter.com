@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { contact, countries } from '$lib/content/support';
 
   const { fields } = contact;
+  // A link may choose the subject in advance (`?subject=first-pack` from the Shop).
+  const presetSubject = $derived(contact.presetSubjects[page.url.searchParams.get('subject') ?? '']);
   // Netlify Forms (see static/__forms.html): without JavaScript the form posts
   // there directly; with it, the post happens in the background and the
   // result is announced here.
@@ -28,10 +31,11 @@
   }
 
   const inputClass =
-    'mt-1.5 block w-full min-h-12 rounded-xl border-0 px-4 py-3 text-base text-(--ink) bg-white ring-1 ring-inset ring-mist ' +
+    // font-normal: the fields sit inside the semibold <label>s and would inherit its weight.
+    'mt-1.5 block w-full min-h-12 rounded-xl border-0 px-4 py-3 text-base font-normal text-(--ink) bg-white ring-1 ring-inset ring-mist ' +
     'placeholder:text-(--ink-mute) focus:ring-2 focus:ring-(--brand-ink) dark:bg-navy-950 dark:ring-white/20';
   const labelClass = 'block font-semibold text-(--ink)';
-  const hintClass = 'ml-2 text-sm font-normal text-(--ink-mute)';
+  const hintClass = 'ml-2 text-[13px] font-normal text-(--ink-mute)';
 </script>
 
 {#snippet req()}<span aria-hidden="true" class="text-(--brand-ink)"> *</span>{/snippet}
@@ -78,9 +82,10 @@
         </label>
         <label class={labelClass}>{fields.subject}{@render req()}
           <span class="relative block">
-            <select name="subject" required class="{inputClass} appearance-none pr-12">
+            <!-- bg-none: @tailwindcss/forms draws its own chevron as a background image; ours is the SVG below. -->
+            <select name="subject" required class="{inputClass} appearance-none bg-none pr-12">
               <option value="">{fields.subjectPlaceholder}</option>
-              {#each contact.subjects as subject (subject)}<option>{subject}</option>{/each}
+              {#each contact.subjects as subject (subject)}<option selected={subject === presetSubject}>{subject}</option>{/each}
             </select>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="pointer-events-none absolute right-4 top-1/2 mt-0.5 -translate-y-1/2 size-5 text-(--ink-mute)"><path d={contact.chevron} /></svg>
           </span>
@@ -111,15 +116,15 @@
         {#each contact.side as item (item.link)}
           <a
             href={item.href}
-            class="group flex items-start gap-4 rounded-[20px] p-5 bg-white ring-1 ring-inset ring-mist/85 hover:ring-(--brand-ink)/40 dark:bg-navy-900 dark:ring-white/10
+            class="group flex items-center gap-4 rounded-2xl p-[22px] bg-white ring-1 ring-inset ring-mist hover:ring-(--brand-ink)/40 dark:bg-navy-900 dark:ring-white/10
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
           >
             <span aria-hidden="true" class="grid place-items-center size-11 shrink-0 rounded-[14px] bg-mist/55 text-(--brand-ink) dark:bg-white/10">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-[22px]"><path d={item.icon} /></svg>
             </span>
-            <span class="flex flex-col gap-1">
-              <span class="text-(--ink-soft)">{item.text}</span>
-              <span class="font-bold text-(--ink)">{item.link} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span></span>
+            <span class="flex flex-col gap-0.5">
+              <span class="leading-[1.45] text-(--ink)">{item.text}</span>
+              <span class="text-[15px] font-bold text-(--brand-ink)">{item.link} <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span></span>
             </span>
           </a>
         {/each}

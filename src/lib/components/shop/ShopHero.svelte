@@ -9,7 +9,6 @@
   const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
   const euroWhole = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const subtotal = $derived(euro.format(packs * buy.pricePerPack));
-  const shipping = $derived(euro.format(buy.shippingFor(packs)));
   const perPackWithVat = euro.format(buy.pricePerPack * (1 + buy.vatRate));
   const checkoutHref = $derived(buy.checkoutHref(packs));
 
@@ -130,8 +129,15 @@
       <dl class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2.5 leading-snug">
         <dt class="text-(--ink-soft)">{buy.productsLabel(packs * buy.adaptersPerPack)}</dt>
         <dd class="font-bold text-(--ink) text-right tabular-nums">{subtotal}</dd>
-        <dt class="text-(--ink-soft)">{buy.shippingLabel(packs)}</dt>
-        <dd class="text-(--ink) text-right tabular-nums">{shipping}</dd>
+        <!-- Both shipping rates; the one for the chosen quantity in full ink,
+             the other muted, and named for screen readers. -->
+        {#each buy.shippingRates as rate (rate.label)}
+          {@const applies = packs >= rate.min && packs <= rate.max}
+          <dt class={applies ? 'text-(--ink-soft)' : 'text-(--ink-mute)'}>
+            {rate.label}{#if applies}<span class="sr-only">{buy.appliesNote}</span>{/if}
+          </dt>
+          <dd class="text-right tabular-nums {applies ? 'text-(--ink)' : 'text-(--ink-mute)'}">{euro.format(rate.price)}</dd>
+        {/each}
       </dl>
       <p class="-mt-3 text-sm leading-normal text-(--ink-mute)">{buy.pricesNote}</p>
 
@@ -163,7 +169,7 @@
       </div>
 
       <a
-        href="#first-pack"
+        href={buy.firstPackNudge.href}
         class="flex items-center gap-2.5 min-h-11 px-4 py-2.5 rounded-[14px] text-[15px] leading-snug transition-colors
                bg-blush/40 text-(--ink) hover:bg-blush/60 dark:bg-blush/12 dark:hover:bg-blush/20
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"

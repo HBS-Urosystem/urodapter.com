@@ -538,3 +538,15 @@
       linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
   }
 }
+
+/* In-page anchors scroll smoothly (the bridge arrows, the Support Center topic
+   cards, "Contact the team" …), as on the canvas boards; instant under reduced
+   motion. Scripted scrolls that must not animate pass `behavior: 'instant'`. */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

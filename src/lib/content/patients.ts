@@ -13,14 +13,20 @@
 // Placeholder target until dedicated pages/URLs exist (story pages, discussion
 // guide, app): every pending link points at the Support Center page (/support;
 // until 2026-11-18 a card on the home page, #support).
-import { supportHref } from '$lib/content/site';
+import { resolve } from '$app/paths';
+import { supportAt, supportHref } from '$lib/content/site';
+// Support Center sections (2026-11-21): the stories open the patient testimonials;
+// "Read all" opens them expanded.
+const storiesHref = supportAt('#experience');
+const allPatientStoriesHref = supportAt('#experience', 'all=1');
 
-// External destinations supplied by the client (2026-09-09). They are absolute
-// URLs, not routes, so they live in `externalHref` rather than `href`: the two
-// fields are what tell the component to open a new tab, and they keep `href`
-// typed `ResolvedPathname` for eslint's `no-navigation-without-resolve`.
-const shopUrl = 'https://www.urosystem.com/shop';
+// External destination supplied by the client (2026-09-09). Absolute URLs are
+// not routes, so they live in `externalHref` rather than `href`: that field is
+// what tells the component to open a new tab, and it keeps `href` typed
+// `ResolvedPathname` for eslint's `no-navigation-without-resolve`.
 const appUrl = 'https://app.urodapter.com';
+// The site's own Webshop page (2026-11-21; was www.urosystem.com/shop).
+const shopHref = resolve('/shop');
 
 // ---------------------------------------------------------------------------
 // SECTION 1 — Why patients choose UroDapter?
@@ -113,7 +119,8 @@ export const whyChoose = {
 export const whyChooseItems = whyChoose.benefits.map((benefit) => ({
 	id: benefit.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
 	title: benefit.title,
-	seconds: 9
+	icon: benefit.icon,
+	seconds: 7
 }));
 
 export const bridgeStories = {
@@ -146,7 +153,7 @@ export const stories = {
 			author: 'Kathy',
 			meta: 'Female IC/BPS patient, USA',
 			linkLabel: 'Read Kathy’s story',
-			href: supportHref,
+			href: storiesHref,
 		},
 		{
 			theme: 'Long-term comfort',
@@ -157,7 +164,7 @@ export const stories = {
 			author: 'Sue',
 			meta: 'Female chronic UTI patient, USA',
 			linkLabel: 'Read Sue’s story',
-			href: supportHref,
+			href: storiesHref,
 		},
 		{
 			theme: 'Confidence during treatment',
@@ -168,7 +175,7 @@ export const stories = {
 			author: 'Reka',
 			meta: 'Female IC/BPS patient, Hungary',
 			linkLabel: 'Read Reka’s story',
-			href: supportHref,
+			href: storiesHref,
 		},
 		{
 			theme: 'Greater independence',
@@ -179,14 +186,14 @@ export const stories = {
 			author: 'Piotr',
 			meta: 'Male IC/BPS patient, Poland',
 			linkLabel: 'Read Piotr’s story',
-			href: supportHref,
+			href: storiesHref,
 		},
 	],
 	more: {
 		heading: 'Want to hear more patient stories?',
 		body: 'Discover how people with different bladder conditions describe their experience with UroDapter.',
 		linkLabel: 'Read all patient testimonials',
-		href: supportHref,
+		href: allPatientStoriesHref,
 	},
 };
 
@@ -313,7 +320,6 @@ export const evidenceItems = [
 	{
 		id: 'chart',
 		title: evidence.chart.heading,
-		body: evidence.chart.intro,
 		// chart-bar
 		icon: 'M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z',
 		seconds: 12
@@ -353,8 +359,8 @@ export const nextSteps = {
 			title: 'I’m ready to get UroDapter',
 			body: 'If UroDapter is available in your country, you can order it directly through our webshop.',
 			linkLabel: 'Order UroDapter',
-			href: null,
-			externalHref: shopUrl,
+			href: shopHref,
+			externalHref: null,
 			// shopping-cart
 			icon: 'M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z',
 		},
@@ -363,7 +369,9 @@ export const nextSteps = {
 			title: 'I’d like to discuss it with my clinician',
 			body: 'Discuss UroDapter with your healthcare professional and ask whether it could be appropriate for your treatment.',
 			linkLabel: 'Learn how to discuss UroDapter',
-			href: supportHref, // TODO: discussion-guide URL
+			// TODO: discussion-guide URL; until then the FAQ answers the questions
+			// patients bring to their clinician.
+			href: supportAt('#faq'),
 			externalHref: null,
 			// chat-bubble-left-right
 			icon: 'M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155',
@@ -493,6 +501,6 @@ export const howItWorks = {
 		heading: 'Would you like to learn more about how UroDapter works?',
 		body: 'Visit the Support Center for detailed explanations, videos and additional educational resources.',
 		linkLabel: 'Go to Support Center',
-		href: supportHref,
+		href: supportAt('#use'),
 	},
 };

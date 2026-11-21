@@ -32,8 +32,11 @@
        side by side (the review as the solid pine card); square 2px corners,
        the clinician's "cool" shape. Below 960px the same panes sit in the
        AutoAccordion (design system §6a), whose header carries the label. -->
-  {#snippet label(text: string, onDark = false)}
-    <p class="text-xs font-bold tracking-[0.14em] uppercase {onDark ? 'text-white' : 'text-(--accent-ink)'}">{text}</p>
+  <!-- The study label shows over each card when all three are visible, and
+       on a phone, where the accordion list is an icon rail; from 600px to
+       960px the list beside the card already names it. -->
+  {#snippet label(text: string, wide: boolean, onDark = false)}
+    <p class="text-xs font-bold tracking-[0.14em] uppercase {wide ? '' : 'min-[600px]:hidden'} {onDark ? 'text-white' : 'text-(--accent-ink)'}">{text}</p>
   {/snippet}
 
   {#snippet pane(id: string, wide: boolean)}
@@ -41,7 +44,7 @@
       <article class="h-full flex flex-col rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10">
         <div class="px-8 pt-7 pb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-mist dark:border-white/10">
           <div class="flex flex-col gap-1.5">
-            {#if wide}{@render label(series.label)}{/if}
+            {@render label(series.label, wide)}
             <h3 class="text-[28px] leading-tight font-light text-(--ink)">{series.title}</h3>
           </div>
           <p class="text-sm text-(--ink-soft)">{series.source}</p>
@@ -61,38 +64,38 @@
     {:else if id === 'real-world'}
       <article class="h-full flex flex-col gap-5.5 rounded-[2px] px-8 py-7 bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10">
         <div class="flex flex-col gap-1.5">
-          {#if wide}{@render label(realWorld.label)}{/if}
+          {@render label(realWorld.label, wide)}
           <h3 class="text-2xl leading-tight font-light text-(--ink)">{realWorld.title}</h3>
         </div>
         <DonutStat value={realWorld.ring.value} caption={realWorld.ring.caption} />
-        <div class="pt-4.5 border-t border-mist dark:border-white/10">
-          <h4 class="text-xs font-bold uppercase tracking-[0.14em] text-(--ink-mute)">{realWorld.bars.title}</h4>
-          <ul class="mt-3 flex flex-col gap-3">
-            {#each realWorld.bars.rows as row (row.label)}
-              <li>
-                <div class="flex items-baseline justify-between gap-3 text-sm">
-                  <span class="text-(--ink-soft)">{row.label}</span>
-                  <span class="font-semibold tabular-nums text-(--ink)">{row.value}%</span>
-                </div>
-                <div class="mt-1.5 h-2 rounded-[2px] bg-mist/55 dark:bg-white/10" aria-hidden="true">
-                  <div class="h-full rounded-[2px] bg-(--chart-continuing)" style="width: {row.value}%"></div>
-                </div>
+        <!-- Canvas: label · bar · value on one row, square 12px bars (pine,
+             then steel) on a mist-35 track. -->
+        <div class="flex flex-col gap-3 pt-4.5 border-t border-mist dark:border-white/10">
+          <h4 class="text-sm font-bold text-(--ink)">{realWorld.bars.title}</h4>
+          <ul class="flex flex-col gap-3">
+            {#each realWorld.bars.rows as row, i (row.label)}
+              <li class="grid grid-cols-[100px_minmax(0,1fr)_52px] items-center gap-3 text-[15px] text-(--ink)">
+                <span>{row.label}</span>
+                <span class="h-3 bg-mist/35 dark:bg-white/10" aria-hidden="true">
+                  <span class="block h-full {i === 0 ? 'bg-pine dark:bg-aqua' : 'bg-steel'}" style="width: {row.value}%"></span>
+                </span>
+                <span class="text-right tabular-nums">{row.value}%</span>
               </li>
             {/each}
           </ul>
         </div>
-        <p class="mt-auto text-[13px] text-(--ink-mute)">{realWorld.source}</p>
+        <p class="mt-auto text-sm text-(--ink-soft)">{realWorld.source}</p>
       </article>
     {:else}
       <article class="relative overflow-hidden h-full flex flex-col gap-4.5 rounded-[2px] px-8 py-7 bg-pine text-white dark:ring-1 dark:ring-white/10">
         <div aria-hidden="true" class="absolute right-0 top-0 w-[55%] h-[70%] bg-lagoon opacity-30 [clip-path:polygon(40%_0,100%_0,100%_100%)]"></div>
-        {#if wide}<div class="relative">{@render label(review.label, true)}</div>{/if}
+        <div class="relative">{@render label(review.label, wide, true)}</div>
         <div class="relative flex flex-col gap-1.5">
           <h3 class="text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.05] font-light tracking-[-0.02em]">{review.title}</h3>
           <p>{review.titleNote}</p>
         </div>
         <p class="relative text-[17px] leading-relaxed text-pretty">{review.body}</p>
-        <p class="relative mt-auto text-[13px] text-mist">{review.source}</p>
+        <p class="relative mt-auto pt-4 border-t border-white/30 text-sm">{review.source}</p>
       </article>
     {/if}
   {/snippet}
@@ -104,7 +107,7 @@
   </div>
 
   <div use:reveal class="mt-10 min-[960px]:hidden">
-    <AutoAccordion items={evidenceItems} controlLabel="the clinical evidence">
+    <AutoAccordion items={evidenceItems} controlLabel="the clinical evidence" seconds={10} listClass="rounded-[2px] bg-white ring-1 ring-inset ring-mist px-1.5 pt-1 pb-2 min-[600px]:px-4 min-[600px]:pb-3 dark:bg-navy-900 dark:ring-white/10">
       {#snippet panel(item)}
         {@render pane(item.id, false)}
       {/snippet}

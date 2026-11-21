@@ -34,7 +34,7 @@
     </ul>
     <div use:reveal class="pt-8 border-t border-mist/20 flex flex-col gap-3 max-w-[53.75rem]">
       <h3 class="text-[clamp(1.375rem,2.2vw,1.75rem)] leading-tight font-light text-white">{closing.final.heading}</h3>
-      <p class="leading-relaxed text-mist text-pretty">{closing.final.body}</p>
+      <p class="text-[17px] leading-[1.6] text-mist text-pretty">{closing.final.body}</p>
     </div>
   </div>
 </section>

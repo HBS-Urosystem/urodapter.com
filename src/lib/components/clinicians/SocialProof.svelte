@@ -2,8 +2,7 @@
   import { reveal } from '$lib/actions/reveal';
   import { socialProof, socialProofItems } from '$lib/content/clinicians';
   import AutoAccordion from '$lib/components/shared/AutoAccordion.svelte';
-  import StatCard from '$lib/components/shared/StatCard.svelte';
-  import SupportCenterCard from '$lib/components/shared/SupportCenterCard.svelte';
+  import ReadMoreCard from '$lib/components/shared/ReadMoreCard.svelte';
 
   // The accordion flattens both quote sets into one list, in the same order
   // `socialProofItems` is built; the pane looks its quote up by item id rather
@@ -38,52 +37,56 @@
     {socialProof.intro}
   </p>
 
-  <!-- "Trusted Worldwide" figures -->
-  <div use:reveal class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-    {#each socialProof.stats as stat (stat.label)}
-      <StatCard highlight={stat.value} rest={stat.label} source={stat.source} icon={stat.icon} />
+  <!-- "Trusted Worldwide" figures (canvas, 2026-11-21): one band under a
+       navy rule — light 48px figures over their label, hairline dividers —
+       not cards. The middle figure takes the pine accent, as on the canvas. -->
+  <!-- Stacked below lg (a 48px "1,000,000+" needs a third of a wide row), with
+       hairlines between the rows instead of beside the columns. -->
+  <dl use:reveal class="mt-10 grid lg:grid-cols-3 border-t-2 border-navy-950 border-b border-b-mist dark:border-white/60 dark:border-b-white/10">
+    {#each socialProof.stats as stat, i (stat.label)}
+      <div class="flex flex-col-reverse gap-1.5 py-6 pb-7 lg:pr-6 {i === 0 ? '' : 'border-t border-mist lg:border-t-0 lg:pl-6 lg:shadow-[inset_1px_0_0_var(--color-mist)] dark:border-white/10 dark:lg:shadow-[inset_1px_0_0_rgb(255_255_255/0.1)]'}">
+        <dt class="text-sm text-(--ink-soft)">{stat.label}{#if stat.source}&nbsp;· {stat.source}{/if}</dt>
+        <dd class="text-5xl leading-none font-light tabular-nums {i === 1 ? 'text-(--accent-ink)' : 'text-(--ink)'}">{stat.value}</dd>
+      </div>
     {/each}
-  </div>
+  </dl>
 
-  <div use:reveal class="mt-12">
-    <AutoAccordion items={socialProofItems} controlLabel="the testimonials">
+  <div use:reveal class="mt-10 flex flex-col gap-6">
+    <AutoAccordion items={socialProofItems} controlLabel="the testimonials" caps listClass="border-t-2 border-(--accent-ink)">
       {#snippet panel(item)}
         {@const quote = quoteById.get(item.id)}
         {#if quote}
-        <div class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10 p-6 sm:p-8 h-full flex flex-col justify-center">
-          <span class="font-display text-4xl leading-none text-(--accent-ink)" aria-hidden="true">&ldquo;</span>
-          <blockquote class="mt-3">
-            <p class="text-base sm:text-lg leading-relaxed text-navy-900 dark:text-slate-100 text-pretty">
-              {quote.quote}
-            </p>
-            <footer class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 text-sm">
-              <span class="font-semibold text-navy-950 dark:text-white">{quote.author}</span>
-              <span class="block mt-0.5 text-xs text-slate-500 dark:text-slate-400">{quote.meta}</span>
-            </footer>
+        <!-- Canvas: the quote mark in a 44px sun circle, the quote at 17–19px,
+             the attribution under a mist rule. On a phone the list is an icon
+             rail, so the card names its theme first. -->
+        <figure class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10 p-[clamp(1.375rem,3vw,2.25rem)] h-full flex flex-col justify-center gap-3.5">
+          <p class="min-[600px]:hidden text-xs font-bold tracking-[0.14em] uppercase text-(--accent-ink)">{item.title}</p>
+          <span aria-hidden="true" class="grid place-items-center size-11 shrink-0 rounded-full bg-sun pt-3.5 text-[36px] leading-none font-semibold text-navy-950">&ldquo;</span>
+          <blockquote class="text-[clamp(1.0625rem,1.5vw,1.1875rem)] leading-[1.55] text-(--ink) text-pretty">
+            {quote.quote}
           </blockquote>
-        </div>
+          <figcaption class="mt-1.5 pt-4 border-t border-mist dark:border-white/10 flex flex-col gap-0.5 text-sm text-(--ink-soft)">
+            <strong class="text-[15px] text-(--ink)">{quote.author}</strong>{quote.meta}
+          </figcaption>
+        </figure>
         {/if}
       {/snippet}
     </AutoAccordion>
-  </div>
 
-  <p class="mt-6 text-xs text-slate-500 dark:text-slate-400">{socialProof.clinicians.disclaimer}</p>
+    <p class="text-[13px] text-(--ink-soft)">{socialProof.clinicians.disclaimer}</p>
 
-  <!-- Both "read more" destinations are real and distinct (clinician
-       collection vs. the patient journey), so they sit side by side rather
-       than stacked — the audit's §4.4 merge still needs the client to say
-       which copy survives. -->
-  <div use:reveal class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-    <SupportCenterCard
-      variant="tint"
-      heading={socialProof.clinicians.more.heading}
-      body={socialProof.clinicians.more.body}
-      linkLabel={socialProof.clinicians.more.linkLabel}
-      href={socialProof.clinicians.more.href}
-    />
-    <!-- Leads to the patient journey, so it wears the patient colour. -->
-    <div class="accent-patient grid">
-      <SupportCenterCard
+    <!-- Both "read more" destinations, side by side (canvas): the clinician
+         collection as a white card with a pine button, the patient stories as
+         a pine card with a white button. -->
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,26.25rem),1fr))] gap-4 items-stretch">
+      <ReadMoreCard
+        heading={socialProof.clinicians.more.heading}
+        body={socialProof.clinicians.more.body}
+        linkLabel={socialProof.clinicians.more.linkLabel}
+        href={socialProof.clinicians.more.href}
+      />
+      <ReadMoreCard
+        tone="pine"
         heading={socialProof.patients.more.heading}
         body={socialProof.patients.more.body}
         linkLabel={socialProof.patients.more.linkLabel}

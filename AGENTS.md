@@ -51,11 +51,14 @@ canvas — design system §15. Site chrome copy lives in `src/lib/content/site.t
 footer); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
 `/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`),
 `/support` (`components/support/`, `content/support.ts`; contact form = Netlify Forms via
-`static/__forms.html`). Home (`/`) is rebuilt too: `components/home/HomeHero`, `HomeWhyItMatters`,
+`static/__forms.html`; `/contact` redirects there via the root `_redirects` file, Netlify only). Home (`/`) is rebuilt too: `components/home/HomeHero`, `HomeWhyItMatters`,
 `HowItWorks`, `HomeJourney`; the old `UroDapterHero` and `ChooseJourney` are parked. `/patients` too: `PatientHero` + the
 shared `WaveBridge` between its four sections. `/clinicians` too: `ClinicianHero` (renders the
 header, `variant="dark"`) + the shared `DarkBridge`; `graph-paper` utility in `layout.css`. `/partners`: `components/partners/PartnerPage` (the old
-`AudienceStub` is parked).
+`AudienceStub` is parked). Second canvas pass 2026-11-21 (design system §15, last block):
+`shared/AutoAccordion` is in the canvas list style (§6a — no bodies in the list, pane titles on
+phones), `shared/ReadMoreCard` is the "read more" card pair, `patients/ClinicianQuotes` was
+deleted.
 
 When a structural or design decision changes, update `docs/design-system.md` (and the page plan)
 in the same change so the docs don't drift from the code.

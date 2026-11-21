@@ -76,11 +76,12 @@
 
 <!-- `solid`: white text on its own navy→accent gradient band. `page`:
      transparent on the page gradient, so every colour comes as a light/dark pair.
-     Both variants share the 20px top padding, so the logo and links sit at the
-     same height on every page; only `solid` needs the bottom padding to close
-     its band. -->
+     Every variant has 20px above AND below the row, as on the canvas, so the
+     logo and links sit centred in the bar on every page (2026-11-21: `page`
+     had no bottom padding, and on pages whose hero is its own band the logo
+     touched it). -->
 <header class={onPage ? 'text-navy-950 dark:text-white' : variant === 'dark' ? 'text-white' : 'text-white nav-gradient'}>
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-5 {onPage ? '' : 'pb-5'}">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5">
     <nav {@attach fitLinks} class="relative flex items-center justify-between gap-6">
       <!-- The logo slot takes whatever the row leaves beside the links, and is
            a size container: the horizontal logo shows whenever the slot is at
@@ -118,7 +119,9 @@
       <!-- The gap is fluid (16px at the narrowest → 32px on wide screens). -->
       <!-- Canvas header (2026-11-18): 16px semibold links. The light (`page`)
            header marks the current page with a brand-teal dot and fills
-           "Contact us" in navy; the dark (`solid`) header underlines the
+           "Contact us" in navy — in dark mode a thin 1.5px white outline
+           instead (2026-11-21: a solid white pill read as a heavy frame on
+           the dark bar); the dark (`solid`) header underlines the
            current page in the persona's pop and outlines "Contact us" in the
            persona's bright colour. -->
       <ul
@@ -150,7 +153,7 @@
             class="inline-flex h-11 px-5 items-center rounded-full transition-colors
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)
                    {onPage
-              ? 'bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist'
+              ? 'bg-navy-900 text-white hover:bg-navy-950 dark:bg-transparent dark:text-white dark:shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.7)] dark:hover:bg-white/10'
               : 'text-white shadow-[inset_0_0_0_1.5px_var(--surface-accent,var(--color-cerulean))] hover:bg-white/10'}"
             >{contactLink.label}</a
           >

@@ -7,13 +7,17 @@ export class ExplicitGate {
 	unlocked = $state(false);
 	/** Element id to scroll to once the warning is accepted, if any. */
 	#target: string | null = null;
+	/** What the requesting item does once allowed (e.g. start its video). */
+	#then: (() => void) | null = null;
 
-	request(target: string | null = null) {
+	request(target: string | null = null, then?: () => void) {
 		if (this.unlocked) {
+			then?.();
 			if (target) this.#reveal(target);
 			return;
 		}
 		this.#target = target;
+		this.#then = then ?? null;
 		this.open = true;
 	}
 
@@ -21,7 +25,12 @@ export class ExplicitGate {
 		this.unlocked = true;
 		this.open = false;
 		const target = this.#target;
+		const then = this.#then;
 		this.#target = null;
+		this.#then = null;
+		// Synchronously, inside the accept click: the browser then counts the
+		// video's play() as user-initiated and lets it start with sound.
+		then?.();
 		// Wait one frame: the unlocked content renders before it is scrolled to.
 		if (target) requestAnimationFrame(() => this.#reveal(target));
 	}
@@ -29,6 +38,7 @@ export class ExplicitGate {
 	decline() {
 		this.open = false;
 		this.#target = null;
+		this.#then = null;
 	}
 
 	#reveal(id: string) {

@@ -26,84 +26,53 @@
     {implementation.intro}
   </p>
 
+  <!-- Canvas (2026-11-21): the three blocks as a list under a navy rule; each
+       pane is plain content, no card — a ✓ list with hairlines, a ✓ checklist,
+       and the learning path with its resources as mist tiles. -->
   <div use:reveal class="mt-10">
-    <AutoAccordion items={implementationItems} controlLabel="the implementation steps">
+    <AutoAccordion items={implementationItems} controlLabel="the implementation steps" listClass="border-t-2 border-navy-950 dark:border-white/60">
       {#snippet panel(item)}
-        {#if item.id === 'indications'}
-          <!-- Block 1 — suitable indications. Icon chips in one panel rather
-               than five separate tiles: inside a pane, per-item cards would
-               stack surfaces (design system §4). -->
-          <div class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10 p-6 sm:p-8 h-full">
-            <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-6">
-              {#each indications.items as indication (indication.label)}
-                <li class="flex flex-col items-center text-center gap-3">
-                  <span
-                    class="w-12 h-12 rounded-[3px] bg-white ring-1 ring-inset ring-mist dark:bg-white/10 dark:ring-white/15 text-(--accent-ink) flex items-center justify-center shrink-0"
-                    aria-hidden="true"
-                  >
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={indication.icon} /></svg>
+        <div class="flex flex-col gap-3.5 pt-1">
+          <p class="min-[600px]:hidden text-[19px] font-semibold text-(--ink)">{item.title}</p>
+          {#if item.id === 'indications'}
+            <p class="text-[15px] leading-normal text-(--ink-soft)">{indications.intro}</p>
+            <ul class="flex flex-col">
+              {#each indications.items as indication, i (indication.label)}
+                <li class="flex gap-3.5 py-2.5 text-(--ink) {i < indications.items.length - 1 ? 'border-b border-mist dark:border-white/10' : ''}">
+                  <span aria-hidden="true" class="w-6 shrink-0 flex items-center text-(--accent-ink)">
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={checkIcon} /></svg>
                   </span>
-                  <span class="text-sm font-medium leading-snug text-slate-700 dark:text-slate-200 text-balance">{indication.label}</span>
+                  {indication.label}
                 </li>
               {/each}
             </ul>
-          </div>
-        {:else if item.id === 'workflow'}
-          <!-- Block 2 — workflow checklist -->
-          <div class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10 p-6 sm:p-8 h-full">
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+          {:else if item.id === 'workflow'}
+            <ul class="flex flex-col gap-2.5">
               {#each workflow.items as workflowItem (workflowItem)}
-                <li class="flex items-start gap-3">
-                  <span
-                    class="w-6 h-6 rounded-full bg-white dark:bg-navy-800 border border-(--accent-ink)/20 dark:border-(--accent-ink)/25 text-(--accent-ink) flex items-center justify-center shrink-0 mt-px"
-                    aria-hidden="true"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={checkIcon} /></svg>
-                  </span>
-                  <span class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 text-pretty">{workflowItem}</span>
+                <li class="flex items-center gap-2.5 text-(--ink)">
+                  <svg class="size-[18px] shrink-0 text-(--accent-ink)" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={checkIcon} /></svg>
+                  {workflowItem}
                 </li>
               {/each}
             </ul>
-          </div>
-        {:else}
-          <!-- Block 3 — the three-step learning path -->
-          <div class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10 p-6 sm:p-8 h-full">
-            <ol class="space-y-3">
-              {#each learning.steps as step, i (step.label)}
-                <li>
-                  <div class="flex items-center gap-4">
-                    <span
-                      class="w-10 h-10 rounded-[3px] bg-white ring-1 ring-inset ring-mist dark:bg-white/10 dark:ring-white/15 text-(--accent-ink) flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={step.icon} /></svg>
-                    </span>
-                    <span class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 text-pretty">
-                      <span class="font-semibold text-navy-950 dark:text-white tabular-nums">{i + 1}</span>
-                      <span class="mx-2 text-(--accent-ink)/40" aria-hidden="true">·</span>{step.label}
-                    </span>
-                  </div>
-                  {#if i < learning.steps.length - 1}
-                    <!-- The connector sits in the icon's own column (`w-10`, the icon
-                         circle's width) and centres inside it, so it lines up with the
-                         circle above and below rather than with the circle's left edge. -->
-                    <span class="my-1 flex w-10 justify-center text-(--accent-ink)/45" aria-hidden="true">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" /></svg>
-                    </span>
-                  {/if}
+          {:else}
+            <ol class="flex flex-col gap-2.5">
+              {#each learning.steps as step (step.label)}
+                <li class="flex items-center gap-3 text-(--ink)">
+                  <span aria-hidden="true" class="grid place-items-center size-[34px] shrink-0 rounded-[3px] bg-white ring-1 ring-inset ring-mist text-(--accent-ink) dark:bg-white/10 dark:ring-white/15">
+                    <svg class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={step.icon} /></svg>
+                  </span>
+                  {step.label}
                 </li>
               {/each}
             </ol>
-
-            <ul class="mt-7 pt-5 border-t border-slate-100 dark:border-white/10 flex flex-wrap gap-x-2 gap-y-2">
+            <ul class="grid grid-cols-2 gap-2">
               {#each learning.resources as resource (resource)}
-                <li class="rounded-[2px] bg-white ring-1 ring-inset ring-mist dark:bg-white/10 dark:ring-white/15 px-3 py-1 text-xs font-medium text-(--accent-ink)">
-                  {resource}
-                </li>
+                <li class="px-3 py-2.5 rounded-[2px] bg-mist/35 dark:bg-white/10 text-[15px] text-(--ink)">{resource}</li>
               {/each}
             </ul>
-          </div>
-        {/if}
+          {/if}
+        </div>
       {/snippet}
     </AutoAccordion>
   </div>

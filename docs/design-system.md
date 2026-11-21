@@ -540,6 +540,14 @@ No icon fonts, no third set.
 
 **One vocabulary. Nothing else moves.**
 
+*Scrolling to an in-page anchor is smooth* (`html { scroll-behavior: smooth }` in `layout.css`,
+2026-11-21, as on the canvas boards) — a response to the visitor's click, not a fourth verb;
+`auto` under `prefers-reduced-motion`. Scripted corrections that must not animate pass
+`behavior: 'instant'` (the fragment landing in `+layout.svelte`). **Moving to another page never
+animates:** `+layout.svelte` switches smooth scrolling off in `beforeNavigate` when the path
+changes (or on back/forward) and back on after `afterNavigate`, so the new page opens at its top
+— or at its `#fragment`, or at the restored position — in one step.
+
 1. **Scroll reveal** — `use:reveal` from [`$lib/actions/reveal.ts`](../src/lib/actions/reveal.ts).
    Adds `.reveal-init` → `.reveal-in` (fade + 12px rise, 0.6s) via IntersectionObserver.
    - Guards built in: skips under `prefers-reduced-motion`, skips elements already in view, and
@@ -606,9 +614,11 @@ works directly against what the section is for. Length is not the thing to optim
 - **The page must not move — and it takes *two* mechanisms, not one.**
   1. **The pane column**: all panes stack in one grid cell, so the box is as tall as the tallest
      — the §6 slider rule.
-  2. **The list column**: a spacer (`.ac-reserve`) at the end of the list holds back whatever the
-     open item's body does *not* use, so the list is always `base + tallest body` regardless of
-     which item is open.
+  2. **The list column**: since 2026-11-21 (canvas list style) the list has **no bodies** — only
+     headers — so it is the same height whichever item is open. Every text that used to be a
+     list body (the clinician study descriptors, the indications lead, the patient chart intro)
+     lives in its pane. Until then a spacer (`.ac-reserve`) held back whatever the open item's
+     body did not use.
 
   Mechanism 2 was missing until 2026-09-30 and caused a real bug: clinician Section 2's Buford
   body is a 22-word sentence (88 px) against 36 px for the other two descriptors, so opening it
@@ -671,13 +681,25 @@ JS `matchMedia` check, because the CSS also covers the pre-hydration window.
 - Headers are real `<button>`s in an `<h3>`, with `aria-expanded` / `aria-controls`; panels are
   `role="region"` + `aria-labelledby`, `inert` when closed. Arrow / Home / End move between
   headers (ARIA APG).
-- **Inactive headers are `text-slate-500 dark:text-slate-400`, not dimmed opacity.** Whoop uses
+- **The canvas list style** (2026-11-21, every accordion on both journey pages): from 600px a
+  titled list beside the pane at 1 : 2 (gap 28px); below 600px a 60px **icon rail** whose labels
+  are visually hidden, so each pane shows its own title there (`min-[600px]:hidden` inside the
+  panel snippet). Each header is 17px semibold (`caps`: 13px bold caps, the clinician quote list),
+  a 22px icon with no chip, a hairline under it except after the last, and a 3px rail at its left
+  edge whose fill is the timer. `tone`: hairline + track in mist or blush; `round`: the patient
+  page's rounded rail ends and round mist-35 pause control (otherwise a square white one with a
+  mist ring); `listClass`: the list's own box — a pine/navy top rule (clinician) or a white /
+  blush-40 28px card (patient). The pause control sits under the list, right-aligned.
+- **Inactive headers are `text-(--ink-mute)`, not dimmed opacity** (they were `text-slate-500
+  dark:text-slate-400` before the canvas pass). Whoop uses
   `opacity: 0.4`; at our sizes that fails AA. The slate pair is the project's established
   secondary-text colour and passes.
-- **Panes sharing one box must share one surface.** `surface-card` throughout — a pane that
-  switches to `surface-panel` reads as a glitch when it fades in where a card just was.
-- Dwell defaults to reading time (~2.6 words/s + 3 s for the pane, clamped 7–16 s); `seconds`
-  overrides per item. Dwell is presentation, so it lives in the content file's item list next to
+- **Panes sharing one box share one shape.** Before the canvas they shared one surface
+  (`surface-card`). The canvas gives the patient research panes different fills (white chart,
+  blush consensus, white quotes) — they crossfade, so that reads as a change of card, not a
+  glitch; keep their corner radius and padding the same.
+- Dwell is the `seconds` prop (default 9 s; the canvas uses 7 for the patient benefits, 10 for
+  the clinician evidence, 12 for the patient research) and `seconds` on an item overrides it. Dwell is presentation, so it lives in the content file's item list next to
   the ids, never as copy.
 
 ---
@@ -732,15 +754,16 @@ enclosing `.accent-*` scope; never hardcode patient blue in them.** *(Moved out 
 | `SectionBridge.svelte` | `variant: 'arrow' \| 'bridge'`, props `lead` (optional), `emphasis`, `problems` (optional, bridge variant only). Full-bleed tinted band. **The page's separator — always exactly one between sections.** Omit `lead` when the bridge copy is a single sentence — a sentence stays in one element. **No variant draws a quotation mark** (2026-09-30, owner: the bridge copy is the site's own line, not a quotation; the variant was called `'quote'` until then). **The rule is a divider, never an underline:** in the `bridge` variant it sits between `lead` and `emphasis`, and a bridge with only `emphasis` carries no rule at all. `problems` (`{id, label, text, icon, accentClass}[]`) adds a row of labelled audience statements above the emphasis — side by side when each gets 20rem, stacked below — and the rule then divides the problems from the answer. The problem labels are `eyebrow` pills in their own persona's pop. The arrow variant centres its row (`sm:justify-center`), which only moves bridges shorter than the row (home's "Choose Your Journey"). **`tone: 'tint' \| 'solid'`** (arrow variant, default `'tint'`): `'solid'` swaps the mist band for the persona's `.surface-solid` fill with white text and a glass arrow chip — the surface of the solid `SupportCenterCard`. Used once: the patient page's bridge into the stories, which matches the "Want to hear more patient stories?" card below it (owner direction 2026-09-29). Keep it rare — a solid bridge is louder than a solid CTA. |
 | `BenefitCard.svelte` | Icon chip + title + body, optional `source` citation line (design system §9 — a card that carries a clinical claim carries its source). **Its chip+title treatment is the shared vocabulary** the testimonial theme labels rhyme with. |
 | `TestimonialCard.svelte` | Theme chip+label (BenefitCard vocabulary), real `<blockquote>`/`<footer>`, optional story link (omit `linkLabel`/`href` when a grid shares one "read all" band, as the clinician page does). |
-| `StatCard.svelte` | Icon chip + display `highlight` + body + optional `source` citation. Extracted from `EvidenceOutcomes`; also the home page's "The numbers" row. |
-| `SupportCenterCard.svelte` | Reusable "visit the Support Center" CTA. `variant`: `'solid'` (default — bold `.surface-solid` band, white text) \| `'tint'` (light `.surface-panel`). `href` typed `ResolvedPathname`. |
-| `IndicationsStrip.svelte` | Tinted band: sentence + condition icon chips. Designed for ~4 chips; more than that squeezes the `sm:flex` row — the clinician page's five indications use their own card grid instead. |
-| `OutcomesChart.svelte` | Two single-series labeled-bar lists on a shared 0–100% scale. Thin `h-2` bars, data-end-only rounding, recessive track, label+value as real text on every row (the bars are decoration over an accessible list), source line. Series colours: the validated `--chart-*` tokens only. *(Promoted from `patients/` 2026-08-26, when the clinician page needed it.)* |
-| `DonutStat.svelte` | Single-value completion ring (the clinician docx's "large 74% continuation ring"). Arc drawn with `--chart-continuing` — **never the raw persona accent** (§1) — `stroke-linecap="round"`, SVG `aria-hidden`, percentage + caption as real text. Props `value` (0–100) + `caption`. |
+| `StatCard.svelte` | The patient page's evidence figures (canvas, 2026-11-21): a mist-35 card with 28px corners, a white 48px icon circle beside the `highlight` in the light weight (30px), the sentence at 17px and the `source` at 13px. The clinician page's figures are a band in `SocialProof`, not cards. |
+| `ReadMoreCard.svelte` | *(2026-11-21)* The canvas "read more" card: text and one button side by side. `tone`: `'light'` (white card, pine button) \| `'pine'` (pine card with a lagoon decoration, white button). `round`: the patient page's shape (30px corners, pill button, blob) instead of the clinician page's square one (2px, corner triangle). Used for "Want to read more clinician experiences?" / "Want to hear more patient stories?". |
+| `SupportCenterCard.svelte` | The pre-canvas "visit the Support Center" CTA, now only in parked components (`HowItWorks`, `ChooseJourney`). `variant`: `'solid'` (default — bold `.surface-solid` band, white text) \| `'tint'` (light `.surface-panel`). `href` typed `ResolvedPathname`. |
+| `IndicationsStrip.svelte` | The indications sentence (17px) beside the conditions as white pills with a small dot (aqua, aqua, cerulean, steel), straight on the band — canvas, 2026-11-21. `items[].icon` is no longer drawn. |
+| `OutcomesChart.svelte` | Two single-series labelled-bar lists on a shared 0–100% scale, as on the canvas (2026-11-21): a legend swatch on each column title — steel for "trying", pine (aqua in dark) for "continuing" — and per row the label over a 10px rounded bar on a mist-35 track with the value beside it; optional `intro`, then the source. Label and value are real text on every row (the bars are decoration over an accessible list). It draws no card — the pane around it does. |
+| `DonutStat.svelte` | Single-value completion ring (the clinician docx's "large 74% continuation ring"). Canvas (2026-11-21): 148px, lagoon arc on a mist-55 track (butt ends), the figure light 40px inside, the caption at 17px **beside** the ring (under it when narrow). SVG `aria-hidden`, percentage + caption as real text. Props `value` (0–100) + `caption`. |
 | `ProductCallouts.svelte` | The 3×3 device diagram — see §8. Callouts may carry an optional `description` (the client's technical figure notes); it is hidden below `sm`, where a corner cell is ~80px wide. |
 | `VideoFacade.svelte` | Click-to-load video; **nothing is fetched until the viewer presses play**. `sources={{ webm?, mp4 }}` → a self-hosted native `<video>` (preferred: no third party is contacted at all); `videoId` → a `youtube-nocookie` embed. Neither → "Coming soon" placeholder. Also `poster`, `caption`, `duration`. **Never show a fake duration.** `captionPosition`: `'below'` (default) \| `'above'` — the caption becomes the video's lead-in, first child of the `<figure>` (home page only). `posterBar` (optional, 0–1): the height fraction of a caption bar burned into the bottom of a 16:9 poster — the duration pill is then centred in it (`bottom: posterBar × 50%` + `translate-y-1/2`) and scales with the video in `cqi` so it fits the bar even at phone width (~21px). A fixed `bottom-3` only lined up at one width (2026-09-28). The home poster's bar is 83/720, measured; re-measure if the poster is re-exported. Without it the pill keeps its fixed `bottom-3 right-3`. |
 | `ImagePlaceholder.svelte` | Dashed accent frame + photo icon + a proposed image `description`. Marks where a real asset should go so the client knows what to supply; swap for `<enhanced:img>` on delivery. |
-| `AutoAccordion.svelte` | The autonomous accordion — **see §6a for the conditions of use, which are binding.** Props: `items` (`{id, title, body?, icon?, seconds?}`), `controlLabel` (names the pause button), `autoplay`, and a `panel` snippet rendered once per item. Optional `group` on an item labels a run of consecutive items and wraps it in a `role="group"`. Takes its accent from the enclosing scope, **or per item from `accentClass`** (2026-09-29): an `.accent-*` class applied to that item's header, its pane and — from the run's first item — its group label, so another persona's content keeps its own colour (§1). The open item's icon chip is filled (`.brand-pill`). |
+| `AutoAccordion.svelte` | The autonomous accordion — **see §6a for the conditions of use, which are binding.** Props: `items` (`{id, title, icon?, group?, accentClass?, seconds?}`), `controlLabel` (names the pause button), `autoplay`, `seconds` (default dwell, 9), and a `panel` snippet rendered once per item; the canvas look via `caps`, `tone`, `round`, `listClass` (§6a). Optional `group` on an item labels a run of consecutive items and wraps it in a `role="group"`. Takes its accent from the enclosing scope, **or per item from `accentClass`** (2026-09-29): an `.accent-*` class applied to that item's header and its pane, so another persona's content keeps its own colour (§1). |
 
 Home page (`src/lib/components/home/`) — two sections below the hero since the 2026-09-27 redesign:
 
@@ -758,10 +781,9 @@ Patient page (`src/lib/components/patients/`) — four sections since the 0831 r
 | Component | Notes |
 |---|---|
 | `WhyChoose.svelte` | **Section 1**: the hero photo with the display `h1` in a frosted glass panel **on** the image (docx: "text on top/top-right"), the intro sentence below it, then the four benefits as an `AutoAccordion` (§6a) and the `IndicationsStrip`. Its headers carry **no icon chip** — with one the 4-item list is 296 px against a 208 px grid; without, 251 px, and the icon moves to the pane. All four benefit *titles* stay visible; only the bodies collapse. *Trades +43 px desktop for −223 px mobile — the only section here that costs desktop height, taken because mobile is the viewport that is too long.* LCP image → `fetchpriority="high"`. The panel is `self-end sm:self-start` — at 375px the crop puts the subject's face at the top, so the headline drops to the bottom. |
-| `PatientStories.svelte` | **Section 2**: header + the four stories as an `AutoAccordion` (§6a) — theme label in the list; quote, attribution and that person's "read my story" link in the pane — then "more stories" (`SupportCenterCard` reuse). *729 → 731 px desktop (unchanged), 1 930 → 1 430 px mobile — this one is bought entirely for the phone.* |
-| `OutcomesChart.svelte` | *(now in `shared/`)* Two single-series labeled-bar lists on a shared 0–100% scale. `heading`/`intro` are **optional** — inside an accordion pane the item header already carries them. |
-| `ClinicianQuotes.svelte` | Manual quote slider (see Motion §6 slider rules) + disclaimer line. Accents from the enclosing scope (2026-09-29) — on the patient page its accordion item is `accent-clinician`. `heading` is **optional** for the same reason as `OutcomesChart`'s. It now lives inside an `AutoAccordion` pane — a manual slider nested in an accordion pane is a wrinkle worth revisiting (promoting the three quotes to accordion items would remove it, at the cost of retiring this component). |
-| `EvidenceOutcomes.svelte` | **Section 3**: stat cards stay a visible row, then chart / expert consensus / clinician quotes become an `AutoAccordion` (§6a) — three parallel answers to "what does the research show?", each with its own visual. *1 273 → 859 px desktop.* |
+| `PatientStories.svelte` | **Section 2**: header + the four stories as an `AutoAccordion` (§6a) — theme label in the list; quote, attribution and that person's "read my story" link in the pane — then "more stories" (`ReadMoreCard tone="pine" round`). *729 → 731 px desktop (unchanged), 1 930 → 1 430 px mobile — this one is bought entirely for the phone.* |
+| `OutcomesChart.svelte` | *(now in `shared/`)* See the shared table. |
+| `EvidenceOutcomes.svelte` | **Section 3**: stat cards stay a visible row, then chart / expert consensus / clinician quotes become an `AutoAccordion` (§6a) — three parallel answers to "what does the research show?", each with its own visual. Canvas panes (2026-11-21): the chart on a white 28px card; the consensus on a blush-40 card with a blob and a globe circle; **all three clinician quotes at once** on a near-square white card, the first under a pine rule, the rest under mist hairlines, then the disclaimer. The manual `ClinicianQuotes` slider that used to sit in that pane is deleted. |
 | `NextSteps.svelte` | **Not an accordion** (§6a — CTAs stay visible). Section 4 composition: CTA tiers (primary is the `.surface-solid` gradient language via scoped `.cta-primary`, read from the scope; others are `.surface-card` — were slate-50 until 2026-09-29), dive-deep band, and the full-bleed closing `tint-band` with the display-type callback — a takeaway, not a quote, so no quotation marks or italics (owner direction 2026-10-05). Since 2026-10-11 the band is left-aligned at every width: an `h2` heading (`font-display`, `clamp(1.75rem,3.8vw,2.75rem)`), `text-lg` body, the callback, and the open-armed meadow photo (`closing-meadow.jpg`) in an **arch crop** (`aspect-[4/5]`, `rounded-[999px_999px_2rem_2rem/60%_60%_2rem_2rem]` — percentages on the top corners, because a `999px` radius makes the browser scale the bottom corners down too). The sofa portrait `closing-hero.jpg` is kept for the patient stories. |
 | `HowItWorks.svelte` | **Parked** — "how does it work?" is a homepage question now. Kept for the homepage rebuild; not rendered. |
 
@@ -771,9 +793,9 @@ route is composition only. All of them take the accent from the page's `.accent-
 | Component | Notes |
 |---|---|
 | `ClinicalValue.svelte` | **Section 1**: display `h1` + accent rule + two intro paragraphs, `ImagePlaceholder` beside them (the hero photo is still a pending client asset), then the two benefit groups as **two boxes** — the docx's "1 box for the 3 patient benefit, 1 box for the clinician benefit". Each box is a `.surface-card` `<article>` with a solid `--accent-solid` header (icon + `h3`) and its three benefits, in its own persona scope: "For Your Practice" clinician, "For Your Patients" **patient** (§1, cross-persona colours). **From 48rem the two sit side by side, always visible; below it they share one cell behind two side tabs** (§6a, owner direction 2026-09-29 — it was an `AutoAccordion` at every width). Measured: 596px cards at 1280 (equal height); at 375 a 44px tab column beside a 279px card, page height identical across tabs, no horizontal scroll. |
-| `ClinicalEvidence.svelte` | **Section 2**: the same three named studies, now an `AutoAccordion` (§6a) — each study's docx label is the header, its descriptor the summary line, and its visual the pane: a `<dl>` row of three display-type figures (Lovász), `DonutStat` + a two-row bar list (Pothoven), the recognition figure (Buford). All three panes are `surface-card`. Footnotes and citations stay in the panes. *967 → 533 px desktop, 1 931 → 1 134 px mobile.* |
-| `SocialProof.svelte` | **Section 3**: the "Trusted Worldwide" `StatCard`s stay a visible row (glanceable trust, ~150px), then all six quotes are one `AutoAccordion` (§6a) with the docx's two headings as `group` labels — theme label in the list, quote + attribution in the pane; the patient run is `accentClass: 'accent-patient'`. The two Support Center cards sit side by side below (the patient one in the patient scope) (the audit's §4.4 merge still needs the client to say which copy survives). *1 375 → 1 058 px desktop, 3 019 → 2 083 px mobile.* |
-| `Implementation.svelte` | **Section 4**: the docx's three blocks as an `AutoAccordion` (§6a) — each block title is already a claim, and the pane answers it: five indication icon chips (chips in one card, **not** five nested cards — that would stack surfaces, §4), the six-item workflow checklist, and the three-step learning `<ol>` with static ↓ marks + resource pills. Only the indications block has a docx lead sentence, so only that item reveals a body. *820 → 532 px desktop, 1 723 → 998 px mobile.* |
+| `ClinicalEvidence.svelte` | **Section 2**: the same three named studies, now an `AutoAccordion` (§6a) — each study's docx label is the header, and its descriptor and visual the pane (the label shows on the card from 960px, where all three are visible, and on a phone): a `<dl>` row of three display-type figures (Lovász), `DonutStat` + a two-row bar list (Pothoven), the recognition figure (Buford). All three panes are `surface-card`. Footnotes and citations stay in the panes. *967 → 533 px desktop, 1 931 → 1 134 px mobile.* |
+| `SocialProof.svelte` | **Section 3**: the "Trusted Worldwide" figures as one band under a navy rule (light 48px figures, hairline dividers; stacked below lg), then all six quotes are one `AutoAccordion` (§6a, `caps`, under a pine rule) with the docx's two headings as `group` labels — theme label in the list, quote + attribution in the pane: the quote mark in a 44px sun circle, the quote at 17–19px, the name under a mist hairline; the patient run is `accentClass: 'accent-patient'`. Below, two `ReadMoreCard`s side by side — white with a pine button, pine with a white button (the audit's §4.4 merge still needs the client to say which copy survives). *1 375 → 1 058 px desktop, 3 019 → 2 083 px mobile.* |
+| `Implementation.svelte` | **Section 4**: the docx's three blocks as an `AutoAccordion` (§6a) — each block title is already a claim, and the pane answers it. Canvas (2026-11-21): the panes are plain content, no card — the indications lead sentence over a ✓ list with hairlines, the six-item ✓ workflow checklist, and the three-step learning `<ol>` (square icon chips) over the resources as 2×2 mist tiles; the list sits under a navy rule. *820 → 532 px desktop, 1 723 → 998 px mobile.* |
 | `NextSteps.svelte` | **Section 5**: three CTA tiers, one link each. Primary tier is `.accent-pill`, not the patient page's scoped gradient. |
 | `SupportClosing.svelte` | **Section 6**: the Support Center box **and** the docx's closing statement in one full-bleed band — a bridge or a second band stacked here would put two tinted surfaces back to back. |
 | `WhatIsIt.svelte`, `Mechanism.svelte` | **Parked** — "what is it?" / "how does it work?" are homepage questions now. Kept for the homepage rebuild; not rendered. |
@@ -781,9 +803,8 @@ route is composition only. All of them take the accent from the page's `.accent-
 *(`ImagePlaceholder` sits in the patient page's Section 2/3 headers: a two-column
 `lg:grid-cols-[1fr_auto]`, image `lg:w-72`, stacking below the heading on mobile.)*
 
-`ClinicianQuotes` is still under `patients/`; its accents were swapped for `--accent-ink` on
-2026-09-29 (it now renders in clinician teal on the patient page). Promote it to `shared/` when
-a second page needs it.
+`ClinicianQuotes` (the patient page's manual quote slider) was deleted on 2026-11-21: the canvas
+shows all three clinician quotes at once in the research pane.
 
 ---
 
@@ -885,6 +906,17 @@ Worth its own section — it took several iterations, and the constraints are ea
   const fragment = (hash: string) => (resolve('/') + hash) as ResolvedPathname;
   ```
   Props that carry a URL should be typed `ResolvedPathname`.
+- **Redirects live in `_redirects` in the project root** (Netlify syntax). `@sveltejs/adapter-netlify`
+  copies it into the publish directory (`build/`, the default — there is no `netlify.toml`) at
+  build time; it must not be in `static/` (the adapter stops the build) and `build/` itself is
+  wiped on every build. They work on Netlify only, not under `npm run dev`. First rule:
+  `/contact` → `/support#contact` (301), the short address for printed material and old links —
+  whether Netlify keeps the `#contact` fragment is to be confirmed on a deploy preview.
+- **Fragment landing:** a full page load with a `#fragment` scrolls before Source Sans 3 has
+  loaded, and the fallback font wraps the text above differently (the contact form landed 260px
+  off). `src/routes/+layout.svelte` scrolls to the target once more after `document.fonts.ready`
+  and the `load` event — unless the visitor has scrolled, tapped or typed meanwhile. Targets
+  keep `scroll-mt-6`.
 - **Images:** `src/lib/assets/**` → import + `enhanced:img` (hashed, AVIF/WebP). `static/**` →
   served at the **root** (`static/foo.webp` → `/foo.webp`) and **cannot be imported** (Vite
   forbids importing from the public dir); reference by URL and **URL-encode** spaces/`®`
@@ -999,19 +1031,22 @@ These are **preview-pane artifacts, not bugs — don't "fix" the code for them:*
 The canvas boards are light-mode HTML with inline styles; the code translates them onto the
 tokens above and adds the dark variant. What they introduced:
 
-**Header (`SiteHeader`).** Labels "Patients · Clinicians · Distributors · Support Center" +
-"Contact us" (copy in `src/lib/content/site.ts`, `siteNav`), 16px semibold. The current page's
+**Header (`SiteHeader`).** Labels "Patients · Clinicians · Distributors · Support Center · Shop"
+(Shop → `/shop`, added 2026-11-21) + "Contact us" (copy in `src/lib/content/site.ts`, `siteNav`), 16px semibold. The current page's
 link gets `aria-current="page"`: on the light `page` variant a brand-teal dot before the label,
 on the dark `solid` variant an inset underline in the persona's `--accent-pop`. "Contact us" is a
-filled navy pill on `page` (white pill in dark mode) and an outline in the persona's bright
-colour (`--surface-accent`) on `solid`. "Support Center" → `/support`, "Contact us" →
+filled navy pill on `page` — in dark mode a 1.5px white/70 outline instead (2026-11-21: a solid
+white pill read as a heavy frame on the dark bar) — and an outline in the persona's bright
+colour (`--surface-accent`) on `solid` / `dark`. Every variant pads the row 20px top **and**
+bottom, as on the canvas (until 2026-11-21 `page` had no bottom padding, so the logo touched the
+hero band below and the bar looked off-centre). "Support Center" → `/support`, "Contact us" →
 `/support#contact` (`supportHref` / `contactHref` in `site.ts`).
 
 **Footer (`SiteFooter`, rendered once in `src/routes/+layout.svelte`).** Navy-950 in both schemes
 (a white/10 hairline on top in dark mode, where the canvas ends in the same colour). Left: the
 **UroSystem** company logo (`UroSystemLogo.svelte` — mist → cerulean gradient mark, mist
 wordmark) with a "Company" label beside it (client task list 2026-11-18, row 6) and "UroDapter®
-is a product of UroSystem Zrt.". Right: Support Center, Webshop, Contact us, and the IFU PDF
+is a product of UroSystem Zrt.". Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
 (`static/docs/UroDapter_Users_Manual.pdf`, the file the old urosystem.com served). Bottom row:
 the regulatory line and the legal documents, which stay on urosystem.com
 (`/en/privacy-policy`, `/en/terms-of-service`, `/en/shipping-policy`) — **launch-blocking until
@@ -1058,10 +1093,32 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   instance per page guards the four real-life videos and the 45-minute instruction video. A
   native modal `<dialog>` (focus trapped, Escape = decline); **focus starts on the heading, not
   on either answer**, so neither choice is pre-selected. Accepting unlocks for this visit only —
-  nothing is stored, so no cookie is involved.
+  nothing is stored, so no cookie is involved. `gate.request(target, then)` runs `then` inside
+  the accept click: the 45-minute instruction video (client-hosted MP4 on
+  `www.holyagfajdalom.hu`) opens under its list item and starts playing with sound, with an
+  "Open the video in a new tab" link below (2026-11-21; it used to turn into a new-tab link that
+  needed a second click).
 - **Contact form = Netlify Forms**, like the old urosystem.com form. The site is server-rendered,
   so `static/__forms.html` declares the form (name `contact`, same fields, honeypot) for Netlify's
-  deploy-time scan, and the form posts there (`fetch` with JS, a plain POST without). **Keep the
+  deploy-time scan, and the form posts there (`fetch` with JS, a plain POST without).
+  `?subject=<key>` on the URL preselects a subject (`contact.presetSubjects`); links build it with
+  `contactAbout(key)` from `site.ts`. Links whose context says what the message is about use it:
+  the Shop's two first-pack links → `first-pack` ("First-Pack Offer – 50% Discount", added
+  2026-11-21), the distributor B2B invitation → `distribution` ("Bulk Purchase or Distribution"),
+  the FAQ's "Contact the team" → `question` ("UroDapter – General Question"), the Global
+  Consensus "Contact us for the full publication" → `medical` ("UroDapter – Medical Question").
+  Generic links — header and footer "Contact us", the home page's "Talk to our team", `/contact`
+  — keep `contactHref` and leave "Choose a subject". The clinician page's "Request a Free Sample
+  Kit" → `sample` ("Free Sample Kit Request", added 2026-11-21) and "Request Expert Contact" →
+  `medical`.
+- **Deep links into the Support Center** (2026-11-21): `supportAt(section, query?)` in `site.ts`.
+  The patient page's story links → `#experience`; "Read all patient testimonials" →
+  `?all=1#experience` (expanded); "Learn how to discuss UroDapter" → `#faq` (until a discussion
+  guide exists); the clinician page's "Explore clinician experiences" →
+  `?testimonials=professionals&all=1#experience`. `TestimonialsSection` reads `testimonials` and
+  `all` as writable `$derived` values: the URL sets the starting tab, the visitor's clicks
+  override it until the query changes. The two summary panels' "Visit the Support Center" stay on
+  `/support` (its topic cards list everything). **Keep the
   field names of both files in sync.** It cannot be exercised locally; test it on a Netlify
   deploy preview. The country field is a `<datalist>` of every inhabited ISO 3166 region, named
   by `Intl.DisplayNames`.
@@ -1070,11 +1127,19 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   `<name>.webm` VP9 CRF 44 (served first; 0.4–1.9 MB, 5 MB for all four), `<name>.mp4` H.264 high
   CRF 30 `+faststart` (0.8–3.0 MB), `<name>-poster.jpg` (frame at 1 s); `preload="none"`, so
   nothing loads before play. Images and partner logos in
-  `src/lib/assets/support/` and `src/lib/assets/partners/` (logos sit on white in both schemes —
-  they are the partners' own artwork).
+  `src/lib/assets/support/` and `src/lib/assets/partners/`. Partner logos sit in a full-width
+  72px tile at the top of the card, as on the canvas (2026-11-21), each at its own height
+  (`Partner.logoFit`): logos drawn on white use a light mist tile with `mix-blend-multiply` (the
+  tile stays light in dark mode too); Apex, drawn on black (`logoOnDark`), uses a navy tile with
+  `mix-blend-screen`, so its black ground disappears.
+- **Distributor cards carry contact details** (owner direction 2026-11-21: Morulaa, Apex,
+  Dawa): contact person, email (`mailto:`) and phone (`tel:` in E.164, shown as the partner writes
+  it), as a small `<dl>` pinned to the card's foot so the rows line up across the grid
+  (`Partner.contact` in `support.ts`).
 - **Open, flagged in `support.ts`:** the Infuserve America and Dawa Medical website addresses
-  (their cards have no link until then); "completely painless" in the Global Consensus summary
-  and "absolutely no leakage" in the FAQ — wording for the client to confirm, never to strengthen.
+  (their cards have no link until then). Confirmed by the owner 2026-11-21 and kept verbatim:
+  "completely painless" in the Global Consensus summary (the consensus paper's own wording) and
+  "absolutely no leakage" in the FAQ — never strengthen either.
 
 **Home page (`src/routes/+page.svelte`, canvas "Főoldal" board).** On white bands, not
 `.bg-page-gradient`: `HomeHero` → `HomeWhyItMatters` → `HowItWorks` (restyled in place) →
@@ -1155,7 +1220,7 @@ replaced the image placeholder; `ClinicalValue` now starts at its own heading.
   one flat pine (`.accent-pill`, lagoon corner, white button look), the others white with a mist
   ring and square chips.
 - **`--card-radius`** (new, per accent scope in `layout.css`): patient 30px, clinician 2px,
-  distributor 14px. `StatCard`, `SupportCenterCard` and `TestimonialCard` read it and now use
+  distributor 14px. `SupportCenterCard` and `TestimonialCard` read it (`StatCard` did until 2026-11-21, now a fixed 28px) and now use
   white / mist-35 fills with a mist ring instead of `.surface-card` / `.surface-panel` (the
   solid variant keeps `.surface-solid`).
 
@@ -1170,3 +1235,32 @@ invitation (`--accent-solid` plum, white 14px-cornered button, the product shot,
 `sm` where it would cover the button). The invitation's link is "Contact us" →
 `/support#contact` (owner direction 2026-11-18; it was "Back to the overview" → home).
 
+**Second canvas pass (2026-11-21) — unintended differences fixed.** The owner spotted that the
+clinician quote cards had lost the canvas's sun circle; a text-style comparison of every board
+against its page (font size, weight, line height, colour and width of every text node, matched
+by text) plus side-by-side screenshots found the rest. Home, `/partners` and `/shop` matched; these
+were brought to the canvas:
+
+- **Both journey pages:** `AutoAccordion` in the canvas list style (§6a); `ReadMoreCard` for the
+  "read more" pairs; the external app links carry the arrow-top-right-on-square mark.
+- **Clinician:** figures band, quote list + sun-circle quote cards, clinical value (one ✓ for every
+  benefit, bold titles, a hairline under every row, 48px column gap, 44px caps side tabs on a
+  phone), real-world card (`DonutStat` beside its caption, label · bar · value rows), plain
+  implementation panes, 17px bridge lead and closing body, bold next-step links.
+- **Patient:** `IndicationsStrip` pills, `StatCard` (mist-35, light 30px), research panes
+  (`OutcomesChart`, consensus and quotes cards), benefit and story accordions (blush tone, round).
+- **Support Center:** the UroDapter cross faint in the hero corner; the Web App and real-life
+  video cards navy with a radial highlight and aqua pill buttons (the video preview hidden below
+  600px); PDF cards with bold teal text links; group labels ("Published studies", "Guidelines and
+  consensus", "More videos", "Clinical partners", "Distributors") as 13px teal caps; guideline
+  cards navy with a corner disc and aqua links; testimonials on mist-45 / aqua-20 cards with the
+  sun-circle quote mark, 17px quotes and a plain teal "Show all" link; the feature video on a
+  navy-950 card with a white play disc in its corner, the webinar parts as rows, the other videos
+  as a plain list under hairlines with 128px thumbnails; FAQ items white with a chevron disc and
+  the short answer in a mist-35 box; the FAQ aside and the strategic partner (IBSA) navy, the
+  latter with the product shot tipped over its corner; partner cards 4 across (240px minimum),
+  19px names; the distributor invitation on lilac-20 with a plum pill.
+- **Explicit-content pills are sun, not coral** (Using and Videos), as on the canvas.
+- **Deliberately not changed:** the header stays one shared component (the boards each draw their
+  own); `--ink` stays navy-900 (the clinician board sets its text in navy-950); the clinician hero
+  eyebrow stays mist (aqua on pine is below AA, see above).

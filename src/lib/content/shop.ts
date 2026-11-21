@@ -18,7 +18,7 @@
 //   · at most 5 packs per order.
 
 import { resolve } from '$app/paths';
-import { contactHref, supportHref } from '$lib/content/site';
+import { firstPackContactHref, supportHref } from '$lib/content/site';
 
 const tick = 'm4.5 12.75 6 6 9-13.5'; // heroicons: check
 
@@ -40,7 +40,7 @@ export const shop = {
 		heading: 'Our offer for first-time patients and doctors',
 		// The old page's "This exclusive offer" lost "exclusive" (no pressure wording).
 		body: 'Contact us to get your first pack of 10 UroDapter® at a 50% discount. This offer lets you try UroDapter® at half the regular price.',
-		link: { label: 'Contact us for the first-pack offer', href: contactHref },
+		link: { label: 'Contact us for the first-pack offer', href: firstPackContactHref },
 		// heroicons: tag
 		icon: 'M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z',
 		iconDot: 'M6 6h.008v.008H6V6Z'
@@ -62,9 +62,13 @@ export const shop = {
 		maxPacks: 5,
 		maxNote: 'Up to 5 packs per order',
 		productsLabel: (adapters: number) => `Products (${adapters} adapters)`,
-		/** Shipping per order: €10 for 1 pack, €25 for 2–5 packs. */
-		shippingFor: (packs: number) => (packs === 1 ? 10 : 25),
-		shippingLabel: (packs: number) => `Shipping (${packs} ${packs === 1 ? 'pack' : 'packs'})`,
+		/** Shipping per order: €10 for 1 pack, €25 for 2–5 packs. Both rates are
+		 *  listed; the one that applies to the chosen quantity is marked. */
+		shippingRates: [
+			{ label: 'Shipping, 1 pack', min: 1, max: 1, price: 10 },
+			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 25 }
+		],
+		appliesNote: ' — applies to your order',
 		pricesNote: 'Prices exclude VAT. For orders within Europe, 27% VAT is added.',
 		checkout: 'Continue to secure checkout',
 		/** Shopify cart permalink: goes straight to checkout with `packs` in the cart. */
@@ -75,7 +79,10 @@ export const shop = {
 		checkoutNote: 'You will see the full amount, VAT and shipping included, before you pay.',
 		acceptLabel: 'We accept',
 		cards: ['Visa', 'Mastercard', 'American Express', 'Apple Pay'],
+		// Both first-pack links open the contact form with its subject chosen
+		// (owner direction 2026-11-21; the nudge used to jump to the offer card).
 		firstPackNudge: {
+			href: firstPackContactHref,
 			strong: 'Ordering for the first time?',
 			rest: 'Ask us about 50% off your first pack before you buy.'
 		}

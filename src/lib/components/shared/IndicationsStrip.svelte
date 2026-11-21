@@ -2,22 +2,22 @@
   let {
     text,
     items,
-  }: { text: string; items: { label: string; icon: string }[] } = $props();
+  }: { text: string; items: { label: string; icon?: string }[] } = $props();
+
+  // Canvas (patient board, 2026-11-21): each condition a white pill with a
+  // small dot — aqua, aqua, cerulean, steel, in that order.
+  const dots = ['bg-aqua', 'bg-aqua', 'bg-cerulean', 'bg-steel'];
 </script>
 
-<div class="rounded-2xl surface-panel p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-x-10 gap-y-6 items-center">
-  <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 max-w-2xl text-pretty">{text}</p>
-
-  <ul class="grid grid-cols-2 sm:flex sm:items-start gap-x-8 gap-y-5">
-    {#each items as item (item.label)}
-      <li class="flex flex-col items-center gap-2 text-center">
-        <span
-          class="w-11 h-11 rounded-full bg-white dark:bg-navy-800 border border-(--accent-ink)/20 dark:border-(--accent-ink)/25 text-(--accent-ink) flex items-center justify-center"
-          aria-hidden="true"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={item.icon} /></svg>
-        </span>
-        <span class="text-xs font-medium text-slate-700 dark:text-slate-200">{item.label}</span>
+<!-- The indications line beside the conditions it names, straight on the
+     band (no panel), the pills wrapping under the sentence when narrow. -->
+<div class="flex flex-wrap items-center gap-x-10 gap-y-5 pt-2">
+  <p class="flex-[1_1_30rem] text-[17px] leading-[1.6] text-(--ink-soft) text-pretty">{text}</p>
+  <ul class="flex flex-wrap gap-2.5">
+    {#each items as item, i (item.label)}
+      <li class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white dark:bg-navy-900 text-[15px] font-semibold text-(--ink)">
+        <span aria-hidden="true" class="size-2 rounded-full {dots[i % dots.length]}"></span>
+        {item.label}
       </li>
     {/each}
   </ul>

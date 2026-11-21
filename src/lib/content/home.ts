@@ -19,7 +19,7 @@
 import { resolve } from '$app/paths';
 import type { ResolvedPathname } from '$app/types';
 // The Support Center page (/support); until 2026-11-18 a card on the home page (#support).
-import { contactHref, supportHref } from '$lib/content/site';
+import { contactAbout, contactHref, supportHref } from '$lib/content/site';
 
 const patientsHref = resolve('/patients');
 const cliniciansHref = resolve('/clinicians');
@@ -742,6 +742,6 @@ export const partnerPage = {
 		// Owner direction 2026-11-18: a B2B reader is sent to the contact form
 		// (Support Center → Help and Contact), not back to the home page.
 		linkLabel: 'Contact us',
-		href: contactHref,
+		href: contactAbout('distribution'),
 	},
 };

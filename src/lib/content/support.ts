@@ -233,7 +233,8 @@ export const evidence = {
 		}
 	],
 	guidelinesHeading: "Guidelines and consensus",
-	// OPEN: "completely painless" (Global Consensus summary) is flagged to the client — never strengthen a claim.
+	// "completely painless" (Global Consensus summary) is the consensus paper's own wording —
+	// confirmed by the owner 2026-11-21; keep it verbatim, never strengthen it.
 	guidelines: [
 		{
 			type: "Guideline · consensus",
@@ -486,7 +487,7 @@ export const videos = {
 			duration: "45 min",
 			explicit: true,
 			title: "A detailed instructional video on the use of the UroDapter® by Sándor Lovász MD, PhD, the inventor of the UroDapter®",
-			href: "https://new.holyagfajdalom.hu/urosystem_large_files/Urodapter_Dr.Lovasz_Final_JAV.mp4",
+			href: "https://www.holyagfajdalom.hu/urosystem_large_files/Urodapter_Dr.Lovasz_Final_JAV.mp4",
 			thumb: thumbLovaszInstruction,
 		},
 		{
@@ -523,6 +524,9 @@ export const videos = {
 		}
 	],
 	explicitLabel: "Explicit medical content · 18+",
+	// The 45-minute instruction video plays in place once the 18+ warning is accepted.
+	instructionVideoLabel: "Instructional video by Sándor Lovász MD, PhD",
+	newTab: "Open the video in a new tab",
 	icons: {
 		play: "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z",
 		clock: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
@@ -543,7 +547,8 @@ export const faq: {
 	intro: "Answers to the most important questions coming to mind.",
 	shortLabel: "Short answer",
 	detailLabel: "Detailed answer",
-	// OPEN: the leakage answer's "absolutely no leakage" wording is flagged to the client.
+	// The leakage answer's "absolutely no leakage" wording is confirmed by the owner
+	// (2026-11-21); keep it verbatim, never strengthen it.
 	items: [
 		{
 			question: "Who can use the UroDapter®?",
@@ -729,12 +734,24 @@ export const contact = {
 		'UroDapter – Medical Question',
 		'Purchasing UroDapter – Private Person or Clinic',
 		'Purchasing UroDapter – Institution',
+		// Owner direction 2026-11-21: the Shop's first-pack offer (50% off the first pack of 10).
+		'First-Pack Offer – 50% Discount',
+		// Owner direction 2026-11-21: the clinician page's "Request a Free Sample Kit".
+		'Free Sample Kit Request',
 		'Bulk Purchase or Distribution',
 		'Shipping Question',
 		'Feedback',
 		'Issues Related To Use',
 		'Other'
 	],
+	// `?subject=<key>` on the Support Center URL preselects that subject.
+	presetSubjects: {
+		'first-pack': 'First-Pack Offer – 50% Discount',
+		distribution: 'Bulk Purchase or Distribution',
+		question: 'UroDapter – General Question',
+		medical: 'UroDapter – Medical Question',
+		sample: 'Free Sample Kit Request'
+	} as Record<string, string>,
 	privacy: { before: 'I’ve read and accept the ', link: 'privacy policy', after: '.', href: siteFooter.legal.links[0].href },
 	required: 'Required field',
 	submit: 'Send message',
@@ -750,7 +767,26 @@ export const contact = {
 	chevron: 'm19.5 8.25-7.5 7.5-7.5-7.5'
 };
 
-export type Partner = { name: string; country: string; logo: typeof ibsaLogo; logoAlt: string; href: string | null };
+export type PartnerContact = {
+	person: string;
+	email: string;
+	/** As the partner writes it. */
+	phone: string;
+	/** E.164 digits for the tel: link. */
+	tel: string;
+};
+export type Partner = {
+	name: string;
+	country: string;
+	logo: typeof ibsaLogo;
+	logoAlt: string;
+	/** Max height of the logo in its tile (Tailwind class) — each logo's own proportions. */
+	logoFit: string;
+	/** Logo artwork on a black ground (Apex): a navy tile with screen blending. */
+	logoOnDark?: boolean;
+	href: string | null;
+	contact?: PartnerContact;
+};
 
 export const partners = {
 	heading: 'Partners',
@@ -764,17 +800,44 @@ export const partners = {
 		image: productImage
 	},
 	visitWebsite: 'Visit website',
+	contactLabels: { person: 'Contact person', email: 'Email', phone: 'Phone' },
 	// OPEN: the Infuserve America and Dawa Medical website addresses are still to
 	// come from the client; until then their cards have no link.
 	clinicalHeading: 'Clinical partners',
 	clinical: [
-		{ name: 'Infuserve America', country: 'United States', logo: infuserveLogo, logoAlt: 'Infuserve America logo', href: null }
+		{ name: 'Infuserve America', country: 'United States', logo: infuserveLogo, logoAlt: 'Infuserve America logo', logoFit: 'max-h-11', href: null }
 	] satisfies Partner[],
 	distributorsHeading: 'Distributors',
 	distributors: [
-		{ name: 'Morulaa Healthtech', country: 'India', logo: morulaaLogo, logoAlt: 'Morulaa HealthTech logo', href: 'https://www.morulaa.com' },
-		{ name: 'Apex Medical Products, Inc', country: 'United States', logo: apexLogo, logoAlt: 'Apex Medical Products logo', href: 'https://www.apexmedicalproducts.com' },
-		{ name: 'Dawa Medical', country: 'United States', logo: dawaLogo, logoAlt: 'Dawa Medical logo', href: null }
+		// Contact details: owner direction 2026-11-21.
+		{
+			name: 'Morulaa Healthtech Pvt Ltd',
+			country: 'India',
+			logo: morulaaLogo,
+			logoAlt: 'Morulaa HealthTech logo',
+			logoFit: 'max-h-12',
+			href: 'https://www.morulaa.com',
+			contact: { person: 'Mr. Ravi Sharma', email: 'distributor.sales@morulaa.com', phone: '+91 9003242613', tel: '+919003242613' }
+		},
+		{
+			name: 'Apex Medical Products, Inc',
+			country: 'United States',
+			logo: apexLogo,
+			logoAlt: 'Apex Medical Products logo',
+			logoFit: 'max-h-10',
+			logoOnDark: true,
+			href: 'https://www.apexmedicalproducts.com',
+			contact: { person: 'Bryan Eckard', email: 'info@apexmedicalproducts.com', phone: '888-585-5650', tel: '+18885855650' }
+		},
+		{
+			name: 'Dawa Medical LLC',
+			country: 'United States',
+			logo: dawaLogo,
+			logoAlt: 'Dawa Medical logo',
+			logoFit: 'max-h-[30px]',
+			href: null,
+			contact: { person: 'Matthew Frizzell', email: 'marketing@dawamedical.com', phone: '(305) 599-9373', tel: '+13055999373' }
+		}
 	] satisfies Partner[],
 	cta: { text: 'Interested in becoming our distributor?', link: 'For distributors', href: resolve('/partners') },
 	icons: {

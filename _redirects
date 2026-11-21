@@ -1,0 +1,6 @@
+# Netlify redirect rules. @sveltejs/adapter-netlify copies this file into the
+# publish directory (build/) at build time: it has to live in the project
+# root — the adapter stops the build if it finds one in static/.
+
+# The short contact address → the "Help and Contact" section of the Support Center.
+/contact    /support#contact    301

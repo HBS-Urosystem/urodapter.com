@@ -44,8 +44,15 @@
   <h3 class="relative text-2xl leading-tight font-semibold">{cta.title}</h3>
   <p class="relative grow leading-relaxed text-(--ink-soft)">{cta.body}</p>
   <span class="relative self-start inline-flex items-center gap-2 font-semibold {l.link}">
-    {cta.linkLabel}{#if cta.externalHref}<span class="sr-only"> (opens in a new tab)</span>{/if}
-    <span class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true">→</span>
+    {cta.linkLabel}{#if cta.externalHref}<span class="sr-only"> (opens in a new tab)</span>
+      <!-- Canvas: an off-site link carries the "opens elsewhere" mark
+           (heroicons: arrow-top-right-on-square), not the arrow. -->
+      <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"
+        ><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg
+      >
+    {:else}
+      <span class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true">→</span>
+    {/if}
   </span>
 {/snippet}
 

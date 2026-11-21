@@ -18,7 +18,7 @@
 
 import { resolve } from "$app/paths";
 import type { ResolvedPathname } from "$app/types";
-import { supportHref } from "$lib/content/site";
+import { contactAbout, supportAt, supportHref } from "$lib/content/site";
 
 // Placeholder target until the dedicated routes exist (webshop, UroDapter App,
 // publications, testimonials): everything pending points at the Support Center.
@@ -285,31 +285,25 @@ export const evidence = {
 
 // The Section 2 accordion reads these three in order (design system §6a).
 // Every string is one of the docx fields above — the header is each study's
-// own label, the summary line is its descriptor (Buford: its finding), and
-// the figures, footnotes and citation stay in the pane beside it. `seconds`
+// own label; the descriptor, figures, footnotes and citation stay in the pane
+// beside it, as on the canvas (2026-11-21). `seconds`
 // is presentation, not copy: how long an item holds before the next opens,
 // tuned to how much its pane asks the reader to take in.
 export const evidenceItems = [
   {
     id: "series",
     title: evidence.series.label,
-    body: evidence.series.title,
     icon: evidence.series.icon,
     seconds: 9,
   },
   {
     id: "real-world",
     title: evidence.realWorld.label,
-    body: evidence.realWorld.title,
     icon: evidence.realWorld.icon,
     seconds: 12,
   },
   {
     id: "review",
-    // No `body`: Buford's finding is a 22-word sentence, ~3 lines in this
-    // column against one line for the other two descriptors, and the list
-    // column is sized to its tallest body. It sits in the pane instead — the
-    // thinnest of the three panes, which has the room for it.
     title: evidence.review.label,
     icon: evidence.review.icon,
     seconds: 10,
@@ -381,7 +375,8 @@ export const socialProof = {
       heading: "Want to read more clinician experiences?",
       body: "Clinician testimonials and key opinion leader statements are collected in the Support Center.",
       linkLabel: "Explore clinician experiences",
-      href: supportHref,
+      // The professionals tab of the Support Center testimonials, expanded.
+      href: supportAt("#experience", "testimonials=professionals&all=1"),
     },
   },
   patients: {
@@ -504,13 +499,12 @@ export const implementation = {
 
 // Section 4's accordion (design system §6a). Each of the docx's three
 // implementation blocks becomes one item: its own title is the header — each
-// already reads as a claim the pane then answers — and only the indications
-// block has a lead sentence in the docx, so only that item reveals a body.
+// already reads as a claim the pane then answers. The indications block's lead
+// sentence opens its pane (canvas, 2026-11-21).
 export const implementationItems = [
   {
     id: "indications",
     title: implementation.indications.title,
-    body: implementation.indications.intro,
     icon: iconBladder,
     seconds: 9,
   },
@@ -530,8 +524,9 @@ export const implementationItems = [
 
 // ---------------------------------------------------------------------------
 // SECTION 5 — What happens next?
-// The three CTA tiers, docx verbatim. Targets are still placeholders: the
-// sample-kit request, the web app and the expert-contact form do not exist yet.
+// The three CTA tiers, docx verbatim. The sample-kit and expert-contact CTAs
+// open the Support Center contact form with their subject chosen (2026-11-21);
+// dedicated forms would replace them.
 // ---------------------------------------------------------------------------
 
 export const bridgeNextSteps = {
@@ -552,7 +547,8 @@ export const nextSteps = {
       body: "See how UroDapter fits into your own clinical workflow. Request a complimentary sample kit to evaluate the catheter-free approach in practice.",
       icon: iconCart,
       linkLabel: "Request a Free Sample Kit",
-      href: supportHref, // TODO: sample-kit request form
+      // The contact form with "Free Sample Kit Request" chosen (2026-11-21).
+      href: contactAbout("sample"),
       externalHref: null,
     },
     {
@@ -570,7 +566,8 @@ export const nextSteps = {
       body: "Have practical or clinical questions? Request contact with an experienced UroDapter clinician to discuss the procedure, patient selection, implementation or other questions relevant to your practice.",
       icon: iconChat,
       linkLabel: "Request Expert Contact",
-      href: supportHref, // TODO: expert-contact form
+      // The contact form with "UroDapter – Medical Question" chosen (2026-11-21).
+      href: contactAbout("medical"),
       externalHref: null,
     },
   ],

@@ -7,6 +7,11 @@
     ...topic,
     href: (resolve('/support') + topic.hash) as ResolvedPathname,
   }));
+
+  // The UroDapter mark's cross (UroDapterLogo), drawn large and faint in the
+  // top-right corner, as on the canvas.
+  const plus =
+    'm569.37 223.06h-34.87v-37.27c0-18.86-15.29-34.16-34.16-34.16h-.71c-18.86 0-34.16 15.29-34.16 34.16v37.27h-34.87c-18.86 0-34.15 15.29-34.15 34.15v.71c0 18.86 15.29 34.15 34.15 34.15h34.87v32.48c0 18.86 15.29 34.15 34.16 34.15h.71c18.86 0 34.16-15.29 34.16-34.15v-32.48h34.87c18.86 0 34.15-15.29 34.15-34.15v-.71c0-18.86-15.29-34.15-34.15-34.15z';
 </script>
 
 <!-- Support Center hero (canvas board 1/2): title, display line, intro and the
@@ -15,6 +20,7 @@
   aria-labelledby="s-hero"
   class="relative overflow-hidden bg-linear-to-b from-mist/35 to-mist/15 dark:from-[#041c29] dark:to-navy-950"
 >
+  <svg viewBox="397 151.5 207 207" aria-hidden="true" class="absolute -right-15 -top-20 size-[480px] fill-mist/55 dark:fill-white/4"><path d={plus} /></svg>
   <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20 flex flex-col gap-6">
     <span class="eyebrow self-start">{supportHero.eyebrow}</span>
     <h1 class="display-title text-(--brand-ink)!">{supportHero.title}</h1>

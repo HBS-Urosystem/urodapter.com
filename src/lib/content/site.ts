@@ -11,6 +11,24 @@ import type { ResolvedPathname } from '$app/types';
 // "Help and Contact" section.
 export const supportHref = resolve('/support');
 export const contactHref = (resolve('/support') + '#contact') as ResolvedPathname;
+/**
+ * The contact form with a subject chosen in advance — `key` is one of
+ * `contact.presetSubjects` in support.ts. For links whose context says what the
+ * message is about; generic "Contact us" links use `contactHref`.
+ */
+export const contactAbout = (key: 'first-pack' | 'distribution' | 'question' | 'medical' | 'sample') =>
+	(resolve('/support') + `?subject=${key}#contact`) as ResolvedPathname;
+/**
+ * A section of the Support Center, optionally with a query the section reads —
+ * e.g. `supportAt('#experience', 'testimonials=professionals&all=1')` opens the
+ * testimonials on the professionals tab, expanded.
+ */
+export const supportAt = (
+	section: '#use' | '#evidence' | '#experience' | '#videos' | '#faq' | '#partners',
+	query = ''
+) => (resolve('/support') + (query ? `?${query}` : '') + section) as ResolvedPathname;
+/** The Shop's two first-pack links. */
+export const firstPackContactHref = contactAbout('first-pack');
 
 export type NavLink = { href: ResolvedPathname; label: string };
 
@@ -19,7 +37,9 @@ export const siteNav: { links: NavLink[]; contact: NavLink } = {
 		{ href: resolve('/patients'), label: 'Patients' },
 		{ href: resolve('/clinicians'), label: 'Clinicians' },
 		{ href: resolve('/partners'), label: 'Distributors' },
-		{ href: supportHref, label: 'Support Center' }
+		{ href: supportHref, label: 'Support Center' },
+		// Owner direction 2026-11-21: the Webshop in the main menu, after Support.
+		{ href: resolve('/shop'), label: 'Shop' }
 	],
 	// The contact form is a section of the Support Center ("Help and Contact").
 	contact: { href: contactHref, label: 'Contact us' }
@@ -42,7 +62,7 @@ export const siteFooter = {
 	regulatory: 'CE marked · FDA listed · ISO 13485 certified QMS',
 	links: [
 		{ label: 'Support Center', href: supportHref },
-		{ label: 'Webshop', href: resolve('/shop') },
+		{ label: 'Shop', href: resolve('/shop') },
 		{ label: 'Contact us', href: contactHref }
 	] satisfies NavLink[],
 	// Task list row 11: the IFU is on the Support Center too, but belongs in the

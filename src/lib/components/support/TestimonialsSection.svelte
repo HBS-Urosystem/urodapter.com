@@ -1,10 +1,21 @@
 <script lang="ts">
+  import { page } from '$app/state';
   import { testimonials } from '$lib/content/support';
 
   type TabKey = 'patients' | 'professionals';
   const tabs: TabKey[] = ['patients', 'professionals'];
-  let active = $state<TabKey>('patients');
-  let expanded = $state(false);
+
+  // Links can open a tab, expanded: `?testimonials=professionals&all=1#experience`
+  // (the patient and clinician pages' "read all …" links). The URL sets the
+  // starting state; the visitor's own clicks override it (writable $derived)
+  // until the query itself changes. A hash-only move on this page (the topic
+  // links) leaves the strings unchanged, so it does not reset the tab.
+  const urlTab = $derived<TabKey>(
+    page.url.searchParams.get('testimonials') === 'professionals' ? 'professionals' : 'patients'
+  );
+  const urlAll = $derived(page.url.searchParams.get('all') === '1');
+  let active = $derived<TabKey>(urlTab);
+  let expanded = $derived(urlAll);
   const group = $derived(testimonials[active]);
 
   function select(key: TabKey) {
@@ -32,7 +43,7 @@
       <p class="max-w-3xl text-lg leading-relaxed text-(--ink-soft) text-pretty">{testimonials.intro}</p>
     </div>
 
-    <div role="tablist" aria-label={testimonials.tabsLabel} tabindex="-1" onkeydown={onKeydown} class="self-start inline-flex gap-1 p-1 rounded-full ring-1 ring-inset ring-mist/85 dark:ring-white/15">
+    <div role="tablist" aria-label={testimonials.tabsLabel} tabindex="-1" onkeydown={onKeydown} class="self-start inline-flex flex-wrap gap-1.5 p-1.5 rounded-[28px] bg-mist/15 ring-1 ring-inset ring-mist dark:bg-white/5 dark:ring-white/15">
       {#each tabs as key (key)}
         {@const selected = active === key}
         <button
@@ -50,29 +61,37 @@
             : 'text-(--ink) hover:bg-mist/35 dark:hover:bg-white/10'}"
         >
           {testimonials[key].tab}
-          <span class="text-sm opacity-80 tabular-nums">{testimonials[key].items.length}</span>
+          <span class="text-[13px] font-bold opacity-75 tabular-nums">{testimonials[key].items.length}</span>
         </button>
       {/each}
     </div>
 
     <div>
       <div id="clip-{active}" class="relative {expanded ? '' : 'max-h-[1000px] overflow-hidden'}">
-        <div role="tabpanel" id="panel-{active}" aria-labelledby="tab-{active}" class="columns-1 md:columns-2 xl:columns-3 gap-5">
+        <div role="tabpanel" id="panel-{active}" aria-labelledby="tab-{active}" class="columns-[3_20rem] gap-5">
           {#each group.items as item (item.name + item.details.join())}
-            <figure class="relative mb-5 break-inside-avoid rounded-[20px] p-6 bg-mist/15 ring-1 ring-inset ring-mist/55 dark:bg-white/5 dark:ring-white/10">
-              <span aria-hidden="true" class="block text-5xl leading-none font-semibold {active === 'patients' ? 'text-cerulean' : 'text-aqua'}">“</span>
-              <blockquote class="mt-1 flex flex-col gap-3 leading-relaxed text-(--ink-soft)">
+            <!-- Canvas (2026-11-21): mist-45 (patients) / aqua-20 (professionals)
+                 cards, the quote mark in a 44px sun circle, the quote at 17px in
+                 full ink, the name in navy (patients) or pine (professionals). -->
+            <figure
+              class="mb-5 break-inside-avoid rounded-2xl p-7 flex flex-col gap-4
+                     {active === 'patients'
+                ? 'bg-[color-mix(in_srgb,var(--color-mist)_45%,white)] dark:bg-white/5'
+                : 'bg-[color-mix(in_srgb,var(--color-aqua)_20%,white)] dark:bg-aqua/10'}"
+            >
+              <span aria-hidden="true" class="grid place-items-center size-11 shrink-0 rounded-full bg-sun pt-3.5 text-[36px] leading-none font-semibold text-navy-950">&ldquo;</span>
+              <blockquote class="flex flex-col gap-3 text-[17px] leading-[1.6] text-(--ink)">
                 {#each item.paras as para, i (i)}<p>{para}</p>{/each}
               </blockquote>
-              <figcaption class="mt-4 flex flex-col text-sm">
-                <span class="font-bold text-(--ink)">{item.name}</span>
-                {#each item.details as detail (detail)}<span class="text-(--ink-mute)">{detail}</span>{/each}
+              <figcaption class="flex flex-col gap-0.5 text-sm leading-[1.45] text-(--ink-mute)">
+                <span class="text-base font-bold {active === 'patients' ? 'text-(--ink)' : 'text-pine dark:text-aqua'}">{item.name}</span>
+                {#each item.details as detail (detail)}<span>{detail}</span>{/each}
               </figcaption>
             </figure>
           {/each}
         </div>
         {#if !expanded}
-          <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-white dark:to-navy-950"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-45 bg-linear-to-b from-transparent to-white dark:to-navy-950"></div>
         {/if}
       </div>
       <button
@@ -80,8 +99,8 @@
         aria-expanded={expanded}
         aria-controls="clip-{active}"
         onclick={() => (expanded = !expanded)}
-        class="mt-4 inline-flex items-center gap-2 min-h-12 px-5 rounded-full font-bold ring-[1.5px] ring-inset ring-navy-900 text-navy-900 hover:bg-navy-900/5
-               dark:ring-white/70 dark:text-white dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
+        class="mt-2 inline-flex items-center gap-2 min-h-11 font-bold text-(--brand-ink) rounded-sm cursor-pointer hover:underline underline-offset-4
+               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
       >
         {expanded ? testimonials.showFewer : group.showAll}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"

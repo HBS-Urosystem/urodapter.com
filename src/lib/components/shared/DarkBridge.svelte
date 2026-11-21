@@ -10,7 +10,7 @@
 <div class="relative overflow-hidden bg-[linear-gradient(45deg,var(--color-navy-950)_30%,var(--color-navy-900))]">
   <div aria-hidden="true" class="absolute right-0 top-0 w-[34%] h-full opacity-35 bg-linear-45 from-pine to-lagoon [clip-path:polygon(30%_0,100%_0,100%_100%,0_100%)]"></div>
   <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-[clamp(2.25rem,4vw,3.5rem)] flex flex-col items-start gap-3.5">
-    {#if lead}<p class="text-lg leading-normal text-mist">{lead}</p>{/if}
+    {#if lead}<p class="text-[17px] leading-normal text-mist">{lead}</p>{/if}
     <p class="max-w-[56.25rem] text-[clamp(1.5rem,2.6vw,2.125rem)] leading-tight font-light tracking-[-0.01em] text-white text-balance">{emphasis}</p>
     <a
       href="#{next}"

@@ -85,6 +85,9 @@
     root?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[target]?.focus();
   }
 
+  // The canvas marks every benefit with the same tick (heroicons: check).
+  const checkIcon = 'm4.5 12.75 6 6 9-13.5';
+
   // heroicons outline — pause / play
   const pauseIcon = 'M15.75 5.25v13.5m-7.5-13.5v13.5';
   const playIcon =
@@ -109,18 +112,20 @@
   <div
     bind:this={root}
     use:reveal
-    class="mt-10 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-3 md:block"
+    class="mt-10 grid grid-cols-[2.75rem_minmax(0,1fr)] gap-4 md:block"
     class:cv-suspended={!inView}
   >
-    <div class="md:hidden flex flex-col" role={compact ? 'tablist' : undefined} aria-orientation={compact ? 'vertical' : undefined} aria-label={compact ? clinicalValue.heading : undefined}>
+    <!-- Canvas (2026-11-21): 44px side tabs — the group name in bold caps,
+         turned vertical, with the 3px rail on the tab's inner edge — and a
+         square pause control under them. -->
+    <div class="md:hidden flex flex-col gap-2" role={compact ? 'tablist' : undefined} aria-orientation={compact ? 'vertical' : undefined} aria-label={compact ? clinicalValue.heading : undefined}>
       {#each groups as group, i (group.title)}
-        <div class="{group.accentClass} relative flex-1 flex pr-2.5" style="--cv-dwell: {group.seconds * 1000}ms">
-          <!-- Rail on the tab's inner edge: it reads as the join between the
-               open tab and its card. -->
-          <span class="cv-track" aria-hidden="true"></span>
-          {#if i === active}
-            <span class="cv-fill" class:cv-fill--timed={timed} aria-hidden="true" onanimationend={next}></span>
-          {/if}
+        <div class="{group.accentClass} relative flex-1 flex min-h-[190px]" style="--cv-dwell: {group.seconds * 1000}ms">
+          <span class="cv-track" aria-hidden="true">
+            {#if i === active}
+              <span class="cv-fill" class:cv-fill--timed={timed} onanimationend={next}></span>
+            {/if}
+          </span>
           <button
             type="button"
             id="{uid}-tab{i}"
@@ -128,45 +133,31 @@
             aria-selected={compact ? i === active : undefined}
             aria-controls={compact ? `${uid}-panel${i}` : undefined}
             tabindex={compact && i !== active ? -1 : undefined}
-            class="flex-1 flex flex-col items-center gap-3 py-2 rounded-lg cursor-pointer transition-colors
-                   focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)
-                   {i === active
-              ? 'text-navy-950 dark:text-white'
-              : 'text-slate-500 dark:text-slate-400 hover:text-navy-950 dark:hover:text-white'}"
+            class="flex-1 grid place-items-center py-3 pr-1.5 cursor-pointer transition-colors
+                   text-[13px] font-bold tracking-[0.12em] uppercase
+                   focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--brand-ink)
+                   {i === active ? 'text-(--ink)' : 'text-(--ink-mute) hover:text-(--ink)'}"
             onclick={() => open(i)}
             onkeydown={(event) => onTabKeydown(event, i)}
           >
-            <span
-              class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors
-                     {i === active ? 'bg-(--accent-solid) text-white' : 'bg-(--accent-soft) text-(--accent-ink)'}"
-              aria-hidden="true"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
-                ><path stroke-linecap="round" stroke-linejoin="round" d={group.icon} /></svg
-              >
-            </span>
-            <span class="[writing-mode:vertical-rl] rotate-180 text-sm font-semibold leading-none whitespace-nowrap">
-              {group.title}
-            </span>
+            <span class="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap">{group.title}</span>
           </button>
         </div>
       {/each}
 
       {#if !reduceMotion}
-        <div class="pt-3 pr-2.5 flex justify-center">
-          <button
-            type="button"
-            class="w-8 h-8 rounded-full bg-(--brand-soft) border border-(--brand-ink)/20 dark:border-(--brand-ink)/25
-                   text-(--brand-ink) flex items-center justify-center cursor-pointer transition-colors
-                   hover:bg-(--brand-ink)/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
-            aria-label={paused ? 'Play the clinical benefits' : 'Pause the clinical benefits'}
-            onclick={() => (paused = !paused)}
+        <button
+          type="button"
+          class="size-11 grid place-items-center rounded-[3px] bg-white ring-1 ring-inset ring-mist text-(--brand-ink) cursor-pointer transition-colors
+                 hover:bg-mist/20 dark:bg-navy-900 dark:ring-white/15 dark:hover:bg-white/10
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
+          aria-label={paused ? 'Play the clinical benefits' : 'Pause the clinical benefits'}
+          onclick={() => (paused = !paused)}
+        >
+          <svg class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"
+            ><path stroke-linecap="round" stroke-linejoin="round" d={paused ? playIcon : pauseIcon} /></svg
           >
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"
-              ><path stroke-linecap="round" stroke-linejoin="round" d={paused ? playIcon : pauseIcon} /></svg
-            >
-          </button>
-        </div>
+        </button>
       {/if}
     </div>
 
@@ -188,17 +179,17 @@
               {#each group.items as benefit (benefit.title)}
                 <!-- Chip + title on one row; on a phone the body runs full
                      width under both, from md it aligns under the title. -->
-                <li class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 items-start py-5 border-b border-mist last:border-b-0 dark:border-white/10">
+                <li class="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 items-start py-5 border-b border-mist dark:border-white/10">
                   <span
                     class="grid place-items-center size-7 shrink-0 rounded-[3px] bg-white ring-1 ring-inset ring-mist text-(--accent-ink) dark:bg-white/10 dark:ring-white/15 row-span-2"
                     aria-hidden="true"
                   >
-                    <svg class="w-[1.125rem] h-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
-                      ><path stroke-linecap="round" stroke-linejoin="round" d={benefit.icon} /></svg
+                    <svg class="size-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                      ><path stroke-linecap="round" stroke-linejoin="round" d={checkIcon} /></svg
                     >
                   </span>
-                  <h4 class="text-lg font-semibold leading-snug text-(--ink) text-pretty">{benefit.title}</h4>
-                  <p class="col-start-2 leading-relaxed text-(--ink-soft) text-pretty">
+                  <h4 class="text-lg font-bold leading-snug text-(--ink) text-pretty">{benefit.title}</h4>
+                  <p class="col-start-2 leading-[1.55] text-(--ink-soft) text-pretty">
                     {benefit.body}
                   </p>
                 </li>
@@ -234,7 +225,7 @@
   @media (min-width: 48rem) {
     .cv-panes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 2rem 3rem;
     }
     .cv-pane {
       grid-area: auto;
@@ -244,21 +235,25 @@
     }
   }
 
-  /* The rail — AutoAccordion's, turned to the tab's inner edge. The fill is
-     the timer: its `animationend` shows the next card. */
-  .cv-track,
-  .cv-fill {
+  /* The rail — AutoAccordion's 3px track, on the tab's inner edge. The fill
+     is the timer: its `animationend` shows the next card. */
+  .cv-track {
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
-    width: 2px;
-    border-radius: 999px;
-    background: var(--brand-ink);
+    width: 3px;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-mist) 55%, white);
   }
-  .cv-track {
-    opacity: 0.2;
+  @media (prefers-color-scheme: dark) {
+    .cv-track {
+      background: rgb(255 255 255 / 0.15);
+    }
   }
   .cv-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--brand-ink);
     transform-origin: top;
   }
   @keyframes cv-bar {

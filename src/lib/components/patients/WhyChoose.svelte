@@ -34,8 +34,14 @@
       >
         <svg class="size-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={benefit.icon} /></svg>
       </span>
-      {#if withTitle}<h3 class="text-[21px] leading-tight font-semibold text-(--ink)">{benefit.title}</h3>{/if}
-      <p class="leading-relaxed text-(--ink-soft) text-pretty">{benefit.body}</p>
+      {#if withTitle}
+        <h3 class="text-[21px] leading-tight font-semibold text-(--ink)">{benefit.title}</h3>
+      {:else}
+        <!-- In the accordion the header names it — except on a phone, where
+             the list is an icon rail. -->
+        <p class="min-[600px]:hidden text-[21px] leading-tight font-semibold text-(--ink)">{benefit.title}</p>
+      {/if}
+      <p class="leading-[1.55] text-(--ink-soft) text-pretty">{benefit.body}</p>
     </article>
   {/snippet}
 
@@ -46,7 +52,14 @@
   </ul>
 
   <div use:reveal class="mt-8 md:hidden">
-    <AutoAccordion items={whyChooseItems} controlLabel="the patient benefits">
+    <AutoAccordion
+      items={whyChooseItems}
+      controlLabel="the patient benefits"
+      seconds={7}
+      tone="blush"
+      round
+      listClass="rounded-[28px] bg-white px-1.5 pt-1 pb-2 min-[600px]:px-5 min-[600px]:pt-2 min-[600px]:pb-3.5 dark:bg-navy-900"
+    >
       {#snippet panel(item)}
         {@const benefit = benefitById.get(item.id)}
         {#if benefit}

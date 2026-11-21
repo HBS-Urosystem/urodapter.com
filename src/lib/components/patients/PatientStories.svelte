@@ -2,7 +2,7 @@
   import { reveal } from '$lib/actions/reveal';
   import { stories, storyItems } from '$lib/content/patients';
   import AutoAccordion from '$lib/components/shared/AutoAccordion.svelte';
-  import SupportCenterCard from '$lib/components/shared/SupportCenterCard.svelte';
+  import ReadMoreCard from '$lib/components/shared/ReadMoreCard.svelte';
   import storiesImage from '$lib/assets/patients/closing-hero.jpg?enhanced';
 
   // `storyItems` is built from `stories.testimonials` in order; the pane looks
@@ -44,12 +44,12 @@
      AutoAccordion (design system §6a), whose header carries the theme. -->
   {#snippet storyCard(story: (typeof stories.testimonials)[number], withTheme: boolean)}
     <div class="h-full rounded-[30px] p-7 flex flex-col gap-3.5 bg-[color-mix(in_srgb,var(--color-blush)_40%,white)] dark:bg-navy-900 dark:ring-1 dark:ring-blush/20">
-      {#if withTheme}
-        <div class="accent-clinician flex items-center gap-2.5 text-[13px] font-bold tracking-[0.12em] uppercase text-(--accent-ink)">
+      <!-- The theme label; in the accordion the header names it, except on a
+           phone, where the list is an icon rail. -->
+      <div class="accent-clinician flex items-center gap-2.5 text-[13px] font-bold tracking-[0.12em] uppercase text-(--accent-ink) {withTheme ? '' : 'min-[600px]:hidden'}">
           <svg class="size-[18px] shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={story.icon} /></svg>
           {story.theme}
-        </div>
-      {/if}
+      </div>
       <figure class="grow flex flex-col gap-3.5">
         <blockquote class="text-[19px] leading-snug italic font-light text-(--ink) text-pretty">“{story.quote}”</blockquote>
         <figcaption class="mt-auto flex flex-col gap-0.5 text-sm text-(--ink-soft)">
@@ -72,7 +72,13 @@
   </ul>
 
   <div use:reveal class="mt-10 md:hidden">
-    <AutoAccordion items={storyItems} controlLabel="the patient stories">
+    <AutoAccordion
+      items={storyItems}
+      controlLabel="the patient stories"
+      tone="blush"
+      round
+      listClass="rounded-[28px] bg-[color-mix(in_srgb,var(--color-blush)_40%,white)] px-1.5 pt-1 pb-2 min-[600px]:px-5 min-[600px]:pt-2 min-[600px]:pb-3.5 dark:bg-navy-900"
+    >
       {#snippet panel(item)}
         {@const story = storyById.get(item.id)}
         {#if story}{@render storyCard(story, false)}{/if}
@@ -81,7 +87,10 @@
   </div>
 
   <div use:reveal class="mt-6">
-    <SupportCenterCard
+    <!-- Canvas: a pine card with a lagoon blob and a white pill button. -->
+    <ReadMoreCard
+      tone="pine"
+      round
       heading={stories.more.heading}
       body={stories.more.body}
       linkLabel={stories.more.linkLabel}

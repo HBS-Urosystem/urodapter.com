@@ -3,7 +3,6 @@
   import { evidence, evidenceItems } from '$lib/content/patients';
   import AutoAccordion from '$lib/components/shared/AutoAccordion.svelte';
   import OutcomesChart from '$lib/components/shared/OutcomesChart.svelte';
-  import ClinicianQuotes from './ClinicianQuotes.svelte';
   import researchImage from '$lib/assets/patients/research-urologist.jpg?enhanced';
   import StatCard from '$lib/components/shared/StatCard.svelte';
 </script>
@@ -34,7 +33,7 @@
   </div>
 
   <!-- Stat snippets: first word highlighted (docx spec) -->
-  <div use:reveal class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div use:reveal class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-5">
     {#each evidence.stats as stat (stat.highlight)}
       <StatCard highlight={stat.highlight} rest={stat.rest} source={stat.source} icon={stat.icon} />
     {/each}
@@ -42,25 +41,45 @@
 
   <!-- Chart, expert consensus and clinician quotes are three parallel answers
        to the section's question, so they are an AutoAccordion (design system
-       §6a) rather than three stacked blocks. The quotes pane keeps the existing
-       ClinicianQuotes slider: it is manual, it carries the disclaimer that has
-       to travel with the quotes, and the accordion pauses the moment anyone
-       touches it — but a slider inside a pane is a wrinkle worth revisiting. -->
+       §6a) rather than three stacked blocks. Canvas (2026-11-21): the list in
+       a white rounded card; the chart on a white card, the consensus on a
+       blush card with a blob, the clinicians' quotes on a near-square white
+       card, all three visible, each under a hairline (the first under pine). -->
   <div use:reveal class="mt-6">
-    <AutoAccordion items={evidenceItems} controlLabel="the research findings">
+    <AutoAccordion
+      items={evidenceItems}
+      controlLabel="the research findings"
+      seconds={12}
+      round
+      listClass="rounded-[28px] bg-white ring-1 ring-inset ring-mist px-1.5 pt-1 pb-2 min-[600px]:px-5 min-[600px]:pt-2 min-[600px]:pb-3.5 dark:bg-navy-900 dark:ring-white/10"
+    >
       {#snippet panel(item)}
         {#if item.id === 'chart'}
-          <!-- No heading/intro: the accordion header and body carry both. -->
-          <OutcomesChart columns={evidence.chart.columns} source={evidence.chart.source} />
+          <article class="h-full rounded-[28px] bg-white ring-1 ring-inset ring-mist p-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-5 dark:bg-navy-900 dark:ring-white/10">
+            <p class="min-[600px]:hidden text-[22px] font-semibold text-(--ink)">{item.title}</p>
+            <OutcomesChart intro={evidence.chart.intro} columns={evidence.chart.columns} source={evidence.chart.source} />
+          </article>
         {:else if item.id === 'consensus'}
-          <div class="rounded-2xl surface-card p-6 sm:p-8 h-full">
-            <p class="text-base leading-relaxed text-slate-700 dark:text-slate-200 text-pretty">
-              {evidence.consensus.body}
-            </p>
-            <p class="mt-5 text-xs text-slate-500 dark:text-slate-400">{evidence.consensus.source}</p>
-          </div>
+          <article class="relative overflow-hidden h-full rounded-[28px] bg-[color-mix(in_srgb,var(--color-blush)_40%,white)] p-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-4.5 dark:bg-navy-900 dark:ring-1 dark:ring-blush/20">
+            <div aria-hidden="true" class="absolute -right-15 -bottom-[70px] w-55 h-50 rounded-[58%_42%_55%_45%/52%_60%_40%_48%] bg-blush dark:bg-blush/15"></div>
+            <span aria-hidden="true" class="relative grid place-items-center size-13 rounded-full bg-white text-navy-900 dark:bg-white/10 dark:text-white">
+              <svg class="size-[26px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d={evidence.consensus.icon} /></svg>
+            </span>
+            <p class="relative min-[600px]:hidden text-[22px] font-semibold text-(--ink)">{item.title}</p>
+            <p class="relative text-[17px] leading-[1.6] text-(--ink) text-pretty">{evidence.consensus.body}</p>
+            <p class="relative mt-auto text-[13px] leading-normal text-(--ink-soft)">{evidence.consensus.source}</p>
+          </article>
         {:else}
-          <ClinicianQuotes quotes={evidence.clinicians.quotes} disclaimer={evidence.clinicians.disclaimer} />
+          <article class="h-full rounded-[4px] bg-white ring-1 ring-inset ring-mist p-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-5 dark:bg-navy-900 dark:ring-white/10">
+            <p class="min-[600px]:hidden text-[22px] font-semibold text-(--ink)">{item.title}</p>
+            {#each evidence.clinicians.quotes as quote, i (quote.author)}
+              <figure class="pt-4 flex flex-col gap-2 {i === 0 ? 'border-t-2 border-pine dark:border-aqua' : 'border-t border-mist dark:border-white/10'}">
+                <blockquote class="leading-[1.55] text-(--ink) text-pretty">“{quote.quote}”</blockquote>
+                <figcaption class="text-sm text-(--ink-soft)"><strong class="text-(--ink)">{quote.author}</strong> · {quote.org}</figcaption>
+              </figure>
+            {/each}
+            <p class="mt-auto text-[13px] text-(--ink-soft)">{evidence.clinicians.disclaimer}</p>
+          </article>
         {/if}
       {/snippet}
     </AutoAccordion>
