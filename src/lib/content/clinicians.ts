@@ -362,7 +362,7 @@ export const socialProof = {
       },
       {
         theme: "Practical adoption",
-        icon: iconPuzzle,
+        icon: iconCheckBadge,
         quote:
           "The device is a good alternative to conventional catheterization for intravesical therapy with patients experiencing less pain and a low risk of UTI development.",
         author: "Ria Pothoven",
@@ -505,19 +505,21 @@ export const implementationItems = [
   {
     id: "indications",
     title: implementation.indications.title,
-    icon: iconBladder,
+    // Header icons as on the canvas (2026-11-22): users, wrench-screwdriver,
+    // academic-cap.
+    icon: iconUsers,
     seconds: 9,
   },
   {
     id: "workflow",
     title: implementation.workflow.title,
-    icon: iconArrowPath,
+    icon: iconWrench,
     seconds: 11,
   },
   {
     id: "learning",
     title: implementation.learning.title,
-    icon: iconBook,
+    icon: iconAcademicCap,
     seconds: 10,
   },
 ];
