@@ -15,7 +15,7 @@
   <p class="flex-[1_1_30rem] text-[17px] leading-[1.6] text-(--ink-soft) text-pretty">{text}</p>
   <ul class="flex flex-wrap gap-2.5">
     {#each items as item, i (item.label)}
-      <li class="inline-flex items-center gap-2 h-10 px-4 rounded-full bg-white dark:bg-navy-900 text-[15px] font-semibold text-(--ink)">
+      <li class="inline-flex items-center gap-2 min-h-10 py-1.5 leading-snug px-4 rounded-full bg-white dark:bg-navy-900 text-[15px] font-semibold text-(--ink)">
         <span aria-hidden="true" class="size-2 rounded-full {dots[i % dots.length]}"></span>
         {item.label}
       </li>

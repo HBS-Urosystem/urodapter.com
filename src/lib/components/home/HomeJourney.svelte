@@ -78,7 +78,7 @@
     </div>
     <a
       href={journey.support.href}
-      class="group relative inline-flex items-center gap-2.5 h-12 px-[22px] rounded-full font-semibold bg-white text-navy-900 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
+      class="group relative inline-flex items-center gap-2.5 min-h-12 py-2.5 leading-snug px-[22px] rounded-full font-semibold bg-white text-navy-900 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
     >
       {journey.support.linkLabel} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
     </a>

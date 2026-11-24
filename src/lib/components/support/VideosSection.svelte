@@ -22,8 +22,9 @@
 
   const { feature, howTo, webinar, icons } = videos;
   // Canvas (2026-11-21): the feature video as a navy-950 card with a white
-  // play disc in its corner and aqua link; white cards for the how-to and the
-  // webinar; the other videos as a plain list under hairlines.
+  // play disc in its corner and aqua link; white cards for the overview video
+  // and the webinar (presenter portrait, a still per part); the other videos
+  // as a plain list under hairlines.
   const pill =
     'inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap';
   const tagClass = `${pill} bg-mist/55 text-navy-900 dark:bg-white/10 dark:text-mist`;
@@ -55,34 +56,37 @@
       <p class="max-w-3xl text-lg leading-relaxed text-(--ink-soft) text-pretty">{videos.intro}</p>
     </div>
 
-    <div use:reveal class="grid gap-5 items-stretch grid-cols-[repeat(auto-fit,minmax(min(100%,21.25rem),1fr))] min-[1100px]:grid-cols-3">
-      <article class="relative overflow-hidden rounded-2xl bg-navy-950 text-white flex flex-col min-[1100px]:col-span-2 dark:ring-1 dark:ring-white/10">
-        <div class="relative">
-          <enhanced:img src={feature.image} alt={feature.imageAlt} sizes="(min-width: 1100px) 800px, 100vw" loading="lazy" class="block w-full aspect-video object-cover" />
-          <a
-            href={feature.href}
-            target="_blank"
-            rel="external noopener noreferrer"
-            aria-label="{feature.play} (opens in a new tab)"
-            class="absolute right-5 bottom-5 grid place-items-center size-16 rounded-full bg-white text-navy-900 shadow-[0_12px_30px_rgba(7,44,63,0.35)]
-                   transition-transform hover:scale-105 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            {@render icon(icons.play, 'size-7 ml-0.5')}
-          </a>
-        </div>
-        <div class="px-7 pt-6 pb-7 flex flex-col items-start gap-2.5">
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span class="{pill} bg-powder text-navy-950">{feature.tag}</span>
-            <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-mist tabular-nums">{@render icon(icons.clock)}{feature.duration}</span>
-          </div>
-          <h3 class="text-2xl leading-tight font-light">{feature.heading}</h3>
-          <a href={feature.href} target="_blank" rel="external noopener noreferrer" class="inline-flex items-center gap-2 min-h-11 font-bold text-aqua underline-offset-4 hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-            {feature.link}<span class="sr-only"> (opens on YouTube in a new tab)</span> {@render icon(icons.external)}
-          </a>
-        </div>
-      </article>
-
+    <!-- Two columns (11:12) from 1100px (2026-11-24): the feature video and the
+         short overview stacked on the left, the webinar on the right, so the
+         feature card is no longer stretched to the height of the webinar list. -->
+    <div use:reveal class="grid gap-5 items-stretch min-[1100px]:grid-cols-[minmax(0,11fr)_minmax(0,12fr)]">
       <div class="flex flex-col gap-5">
+        <article class="grow relative overflow-hidden rounded-2xl bg-navy-950 text-white flex flex-col dark:ring-1 dark:ring-white/10">
+          <div class="relative">
+            <enhanced:img src={feature.image} alt={feature.imageAlt} sizes="(min-width: 1100px) 600px, 100vw" loading="lazy" class="block w-full aspect-video object-cover" />
+            <a
+              href={feature.href}
+              target="_blank"
+              rel="external noopener noreferrer"
+              aria-label="{feature.play} (opens in a new tab)"
+              class="absolute right-4 bottom-4 grid place-items-center size-14 rounded-full bg-white text-navy-900 shadow-[0_12px_30px_rgba(7,44,63,0.35)]
+                     transition-transform hover:scale-105 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {@render icon(icons.play, 'size-6 ml-0.5')}
+            </a>
+          </div>
+          <div class="grow px-6 pt-5 pb-6 flex flex-col justify-center items-start gap-2.5">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span class="{pill} bg-powder text-navy-950">{feature.tag}</span>
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-mist tabular-nums">{@render icon(icons.clock)}{feature.duration}</span>
+            </div>
+            <h3 class="text-xl leading-snug font-light text-pretty">{feature.heading}</h3>
+            <a href={feature.href} target="_blank" rel="external noopener noreferrer" class="inline-flex items-center gap-2 min-h-11 font-bold text-aqua underline-offset-4 hover:underline rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              {feature.link}<span class="sr-only"> (opens on YouTube in a new tab)</span> {@render icon(icons.external)}
+            </a>
+          </div>
+        </article>
+
         <article class="{cardClass} p-6 flex items-center gap-[18px]">
           <a
             href={howTo.href}
@@ -95,29 +99,42 @@
           </a>
           <div class="flex flex-col gap-1.5">
             {@render meta(howTo.tag, howTo.duration)}
-            <h3 class="text-lg leading-[1.35] font-semibold text-(--ink)">{howTo.heading}</h3>
+            <h3 class="text-lg leading-[1.35] font-semibold text-(--ink) text-pretty">{howTo.heading}</h3>
           </div>
         </article>
+      </div>
 
-        <article class="{cardClass} grow px-7 py-6 flex flex-col gap-1.5">
-          {@render meta(webinar.tag, webinar.count)}
-          <h3 class="mt-1.5 text-lg leading-[1.35] font-semibold text-(--ink)">{webinar.heading}</h3>
-          <ol class="mt-1">
-            {#each webinar.parts as part (part.href)}
-              <li class="grid grid-cols-[100px_minmax(0,1fr)] items-center gap-3 py-3 shadow-[inset_0_-1px_0_var(--color-mist)] dark:shadow-[inset_0_-1px_0_rgb(255_255_255/0.1)]">
-                <a href={part.href} target="_blank" rel="external noopener noreferrer" class="flex items-center gap-3 min-h-11 text-sm font-bold text-(--brand-ink) rounded-sm {focusRing}">
-                  <span aria-hidden="true" class="grid place-items-center size-11 shrink-0 rounded-full bg-navy-900 text-white dark:bg-white dark:text-navy-950">{@render icon(icons.play, 'size-5 ml-0.5')}</span>
-                  <span class="flex flex-col gap-0.5">
-                    Part {part.part}<span class="sr-only">: {part.title} (opens on YouTube in a new tab)</span>
+      <article class="{cardClass} px-6 sm:px-7 py-6 flex flex-col gap-1.5">
+        {@render meta(webinar.tag, webinar.count)}
+        <h3 class="mt-1.5 text-lg leading-[1.35] font-semibold text-(--ink) text-pretty">{webinar.heading}</h3>
+        <div class="mt-2 flex items-center gap-3.5">
+          <enhanced:img src={webinar.presenter.image} alt="" sizes="56px" loading="lazy" class="size-14 shrink-0 rounded-full object-cover" />
+          <p class="flex flex-col">
+            <span class="font-bold text-(--ink)">{webinar.presenter.name}</span>
+            <span class="text-sm text-(--ink-soft)">{webinar.presenter.role}</span>
+          </p>
+        </div>
+        <ol class="mt-2">
+          {#each webinar.parts as part (part.href)}
+            <li class="py-3.5 shadow-[inset_0_-1px_0_var(--color-mist)] last:shadow-none dark:shadow-[inset_0_-1px_0_rgb(255_255_255/0.1)]">
+              <a href={part.href} target="_blank" rel="external noopener noreferrer" class="group flex items-start sm:items-center gap-4 rounded-[10px] {focusRing}">
+                <span class="relative shrink-0 w-24 min-[480px]:w-32">
+                  <enhanced:img src={part.thumb} alt="" sizes="128px" loading="lazy" class="block w-full aspect-video object-cover rounded-[10px] ring-1 ring-inset ring-mist dark:ring-white/10" />
+                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-9 rounded-full bg-navy-900/85 text-white transition-transform group-hover:scale-110 motion-reduce:transition-none dark:bg-white/90 dark:text-navy-950">{@render icon(icons.play, 'size-4 ml-0.5')}</span>
+                </span>
+                <span class="min-w-0 flex flex-col gap-0.5">
+                  <span class="flex items-baseline gap-2.5 text-sm font-bold text-(--brand-ink)">
+                    Part {part.part}<span class="sr-only">:</span>
                     <span class="text-[13px] font-semibold text-(--ink-mute) tabular-nums">{part.duration}</span>
                   </span>
-                </a>
-                <span class="text-[15px] leading-normal text-(--ink-soft)">{part.body}</span>
-              </li>
-            {/each}
-          </ol>
-        </article>
-      </div>
+                  <span class="font-semibold text-(--ink)">{part.title}<span class="sr-only"> (opens on YouTube in a new tab)</span></span>
+                  <span class="text-[15px] leading-normal text-(--ink-soft)">{part.body}</span>
+                </span>
+              </a>
+            </li>
+          {/each}
+        </ol>
+      </article>
     </div>
 
     <div class="flex flex-col gap-1">

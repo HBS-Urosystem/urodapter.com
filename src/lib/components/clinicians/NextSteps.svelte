@@ -32,7 +32,7 @@
   <p class="relative grow leading-relaxed text-pretty {primary ? 'text-white/90' : 'text-(--ink-soft)'}">
     {cta.body}
   </p>
-  <span class="relative self-start inline-flex items-center gap-2 font-bold {primary ? 'h-11 px-4 rounded-[3px] bg-white text-pine' : 'text-(--accent-ink)'}">
+  <span class="relative self-start inline-flex items-center gap-2 font-bold {primary ? 'min-h-11 py-2 leading-snug px-4 rounded-[3px] bg-white text-pine' : 'text-(--accent-ink)'}">
     {cta.linkLabel}{#if cta.externalHref}<span class="sr-only"> (opens in a new tab)</span>
       <!-- Canvas: an off-site link carries the "opens elsewhere" mark
            (heroicons: arrow-top-right-on-square), not the arrow. -->

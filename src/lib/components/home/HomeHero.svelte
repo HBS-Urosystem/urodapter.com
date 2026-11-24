@@ -47,14 +47,14 @@
     <div class="flex flex-wrap gap-3">
       <a
         href={hero.primaryCta.href}
-        class="group inline-flex items-center gap-2.5 h-13 px-6.5 rounded-full font-semibold bg-navy-900 text-white hover:bg-navy-950
+        class="group inline-flex items-center gap-2.5 min-h-13 py-3 leading-snug px-6.5 rounded-full font-semibold bg-navy-900 text-white hover:bg-navy-950
                dark:bg-white dark:text-navy-950 dark:hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
       >
         {hero.primaryCta.label} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
       </a>
       <a
         href={hero.secondaryCta.href}
-        class="inline-flex items-center h-13 px-6 rounded-full font-semibold ring-[1.5px] ring-inset ring-navy-900 text-navy-900 hover:bg-navy-900/5
+        class="inline-flex items-center min-h-13 py-3 leading-snug px-6 rounded-full font-semibold ring-[1.5px] ring-inset ring-navy-900 text-navy-900 hover:bg-navy-900/5
                dark:ring-white/70 dark:text-white dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
       >
         {hero.secondaryCta.label}

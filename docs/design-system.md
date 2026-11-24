@@ -496,6 +496,13 @@ Only `rounded-2xl` + padding utilities stay inline on these elements; the class 
 border (+ shadow). Cards that aren't links get **no hover lift** — hover belongs to interactive
 things. Icon chips inside cards stay `bg-(--color-patient-soft)` / white as before.
 
+**Filled buttons and chips never get a fixed height** *(2026-11-24)*. A label can wrap (the
+clinician page's "Request a Free Sample Kit" went to two lines around 900px and its fixed `h-11`
+pressed both lines against the edges). Use `min-h-N` for the one-line size and the touch target,
+plus vertical padding and `leading-snug`: `min-h-10 py-1.5` for chips, `min-h-11 py-2`,
+`min-h-12 py-2.5`, `min-h-13`/`min-h-14 py-3` for buttons. Text-only links (no fill, no ring)
+keep a bare `min-h-11`.
+
 ---
 
 ## 5. Icons
@@ -1067,9 +1074,12 @@ white, mist-15) instead of §2's sections-on-one-canvas with `SectionBridge`s; c
 navy-950, cards navy-900 with a white/10 ring, no shadow.
 
 **`/shop` (`src/lib/components/shop/`, copy in `src/lib/content/shop.ts`).** `ShopHero` — title,
-display line, facts with brand-teal ticks, the first-pack offer card (blush), and the purchase
-card: price + the European VAT line (€99 + 27%), pack stepper (1–5, `<output aria-live>`), subtotal
-and the order's shipping (€10 for 1 pack, €25 for 2–5) **before** the checkout button, accepted cards, a blush nudge back to the offer. "Continue to secure checkout"
+display line, facts with brand-teal ticks, the first-pack offer card (blush, heading "Ordering for the first time?"), the "For Clinicians"
+sample-kit card under it (`.accent-clinician`, aqua ring, `accent-pill` button → `contactAbout('sample')`;
+2026-11-24), and the purchase
+card: the product photo with the adapter at the frame's centre and the syringe cut off by the
+right edge (2026-11-24), price + the European VAT line (€99 + 27%), pack stepper (1–5, `<output aria-live>`), subtotal
+and the order's shipping (€10 for 1 pack, €25 for 2–5) **before** the checkout button, accepted cards (the blush nudge back to the offer was removed 2026-11-24). "Continue to secure checkout"
 opens the Shopify cart permalink of the old shop's product (`ify.urosystem.com/cart/
 39737392300192:<packs>`) in the same tab. `ShopInfo` — shipping cost, delivery time, and right of
 withdrawal **with** "Manage my orders" (`shop.urosystem.com`) in one card, then two equal link
@@ -1103,7 +1113,7 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   deploy-time scan, and the form posts there (`fetch` with JS, a plain POST without).
   `?subject=<key>` on the URL preselects a subject (`contact.presetSubjects`); links build it with
   `contactAbout(key)` from `site.ts`. Links whose context says what the message is about use it:
-  the Shop's two first-pack links → `first-pack` ("First-Pack Offer – 50% Discount", added
+  the Shop's first-pack link → `first-pack` ("First-Pack Offer – 50% Discount", added
   2026-11-21), the distributor B2B invitation → `distribution` ("Bulk Purchase or Distribution"),
   the FAQ's "Contact the team" → `question` ("UroDapter – General Question"), the Global
   Consensus "Contact us for the full publication" → `medical` ("UroDapter – Medical Question").
@@ -1256,7 +1266,10 @@ were brought to the canvas:
   cards navy with a corner disc and aqua links; testimonials on mist-45 / aqua-20 cards with the
   sun-circle quote mark, 17px quotes and a plain teal "Show all" link; the feature video on a
   navy-950 card with a white play disc in its corner, the webinar parts as rows, the other videos
-  as a plain list under hairlines with 128px thumbnails; FAQ items white with a chevron disc and
+  as a plain list under hairlines with 128px thumbnails (2026-11-24, client request: two columns
+  (11:12) from 1100px — feature video + 1:13 overview card on the left, the webinar card on the
+  right with the presenter's round portrait (Béla Köves MD, PhD) and a 128px still with a play
+  disc, title and summary per part — so the feature card no longer stretches to the webinar's height); FAQ items white with a chevron disc and
   the short answer in a mist-35 box; the FAQ aside and the strategic partner (IBSA) navy, the
   latter with the product shot tipped over its corner; partner cards 4 across (240px minimum),
   19px names; the distributor invitation on lilac-20 with a plum pill.

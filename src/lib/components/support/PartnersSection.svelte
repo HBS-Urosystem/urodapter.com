@@ -103,7 +103,7 @@
     </ul>
     <div class="accent-distributor flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-2xl px-7 py-6 bg-[color-mix(in_srgb,var(--color-lilac)_20%,white)] dark:bg-lilac/10">
       <span class="text-lg leading-[1.45] text-(--ink)">{partners.cta.text}</span>
-      <a href={partners.cta.href} class="group inline-flex items-center gap-2 h-12 px-[22px] rounded-full font-bold bg-[#695e82] text-white hover:bg-[#5a5070] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-ink)">
+      <a href={partners.cta.href} class="group inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-[22px] rounded-full font-bold bg-[#695e82] text-white hover:bg-[#5a5070] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-ink)">
         {partners.cta.link} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
       </a>
     </div>

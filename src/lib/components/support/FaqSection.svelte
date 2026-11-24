@@ -60,7 +60,7 @@
         </span>
         <h3 class="relative text-[22px] leading-tight font-semibold">{faq.aside.heading}</h3>
         <p class="relative leading-[1.55]">{faq.aside.body}</p>
-        <a href={askHref} class="relative inline-flex items-center gap-2 h-12 px-[22px] rounded-full font-bold bg-white text-navy-900 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua">
+        <a href={askHref} class="relative inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-[22px] rounded-full font-bold bg-white text-navy-900 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua">
           {faq.aside.link} <span aria-hidden="true">→</span>
         </a>
       </aside>

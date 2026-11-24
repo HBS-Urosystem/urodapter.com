@@ -150,7 +150,7 @@
         <li>
           <a
             href={contactLink.href}
-            class="inline-flex h-11 px-5 items-center rounded-full transition-colors
+            class="inline-flex min-h-11 py-2 leading-snug px-5 items-center rounded-full transition-colors
                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)
                    {onPage
               ? 'bg-navy-900 text-white hover:bg-navy-950 dark:bg-transparent dark:text-white dark:shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.7)] dark:hover:bg-white/10'

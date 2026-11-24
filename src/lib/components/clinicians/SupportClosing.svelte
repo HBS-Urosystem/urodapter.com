@@ -18,7 +18,7 @@
       </div>
       <a
         href={closing.href}
-        class="group inline-flex items-center gap-2.5 h-13 px-6 rounded-[3px] font-bold bg-aqua text-navy-950 hover:bg-white
+        class="group inline-flex items-center gap-2.5 min-h-13 py-3 leading-snug px-6 rounded-[3px] font-bold bg-aqua text-navy-950 hover:bg-white
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua"
       >
         {closing.linkLabel} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
@@ -26,7 +26,7 @@
     </div>
     <ul use:reveal class="flex flex-wrap gap-2.5">
       {#each closing.items as item (item.label)}
-        <li class="inline-flex items-center gap-2 h-10 px-3.5 rounded-[2px] ring-1 ring-inset ring-mist/30 text-sm font-semibold text-white">
+        <li class="inline-flex items-center gap-2 min-h-10 py-1.5 leading-snug px-3.5 rounded-[2px] ring-1 ring-inset ring-mist/30 text-sm font-semibold text-white">
           <svg class="size-[18px] text-aqua" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={item.icon} /></svg>
           {item.label}
         </li>

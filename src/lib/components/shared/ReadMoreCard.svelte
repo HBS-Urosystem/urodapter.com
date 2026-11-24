@@ -46,7 +46,7 @@
   </div>
   <a
     {href}
-    class="group relative inline-flex items-center gap-2 h-12 transition-colors
+    class="group relative inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug transition-colors
            focus-visible:outline-2 focus-visible:outline-offset-2
            {round ? 'px-[22px] rounded-full font-semibold' : 'px-5 rounded-[3px] text-[15px] font-bold'}
            {pine

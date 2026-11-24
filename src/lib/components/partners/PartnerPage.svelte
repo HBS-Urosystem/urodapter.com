@@ -59,7 +59,7 @@
             <p class="relative mr-0 sm:mr-[164px] leading-relaxed">{page.cta.body}</p>
             <a
               href={page.cta.href}
-              class="group relative self-start mt-1.5 inline-flex items-center gap-2 h-12 px-5 rounded-[14px] font-semibold bg-white text-navy-900 hover:bg-mist
+              class="group relative self-start mt-1.5 inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-5 rounded-[14px] font-semibold bg-white text-navy-900 hover:bg-mist
                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {page.cta.linkLabel} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>

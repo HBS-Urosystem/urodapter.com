@@ -104,7 +104,7 @@
           <button
             type="submit"
             disabled={status === 'sending'}
-            class="inline-flex items-center gap-2 min-h-12 px-6 rounded-full font-bold bg-navy-900 text-white hover:bg-navy-950 disabled:opacity-60 dark:bg-white dark:text-navy-950 dark:hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
+            class="inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-6 rounded-full font-bold bg-navy-900 text-white hover:bg-navy-950 disabled:opacity-60 dark:bg-white dark:text-navy-950 dark:hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
           >
             {status === 'sending' ? contact.sending : contact.submit} <span aria-hidden="true">→</span>
           </button>

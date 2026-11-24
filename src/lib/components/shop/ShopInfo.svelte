@@ -56,7 +56,7 @@
           href={info.withdrawal.link.href}
           target="_blank"
           rel="external noopener noreferrer"
-          class="mt-auto self-start inline-flex items-center gap-2 min-h-12 px-[22px] rounded-full font-bold transition-colors
+          class="mt-auto self-start inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-[22px] rounded-full font-bold transition-colors
                  ring-[1.5px] ring-inset ring-navy-900 text-navy-900 hover:bg-navy-900/5
                  dark:ring-white/70 dark:text-white dark:hover:bg-white/10
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"

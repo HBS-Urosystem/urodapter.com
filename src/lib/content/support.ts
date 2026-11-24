@@ -22,6 +22,14 @@ import thumbLovaszInterview from '$lib/assets/support/video-lovasz-interview.jpg
 import thumbDawaPodcast from '$lib/assets/support/video-dawa-podcast.jpg?enhanced';
 import thumbIcaWebinar from '$lib/assets/support/video-ica-webinar.jpg?enhanced';
 import thumbSunaKarabinos from '$lib/assets/support/video-suna-karabinos.jpg?enhanced';
+// Webinar part stills: slides from each part, supplied by the client 2026-11-24
+// (2000×972), centre-cropped to 16:9 and scaled to 640px. Portrait: the same
+// delivery, cropped to the round photo.
+import thumbWebinarPart1 from '$lib/assets/support/video-webinar-part-1.jpg?enhanced';
+import thumbWebinarPart2 from '$lib/assets/support/video-webinar-part-2.jpg?enhanced';
+import thumbWebinarPart3 from '$lib/assets/support/video-webinar-part-3.jpg?enhanced';
+import thumbWebinarPart4 from '$lib/assets/support/video-webinar-part-4.jpg?enhanced';
+import kovesPortrait from '$lib/assets/support/koves-bela.jpg?enhanced';
 import productImage from '$lib/assets/product/urodapter-on-syringe.png?enhanced';
 import ibsaLogo from '$lib/assets/partners/ibsa.png?enhanced';
 import infuserveLogo from '$lib/assets/partners/infuserve.png?enhanced';
@@ -440,15 +448,20 @@ export const videos = {
 		link: "Watch on YouTube",
 	},
 	howTo: {
-		tag: "How to use",
+		tag: "Overview",
 		duration: "1:13",
-		heading: "A short instructive video on the use of UroDapter",
+		heading: "A short informative video on the clinical concept of the UroDapter®",
 		href: "https://www.youtube.com/watch?v=MONZqHMJv7Q",
 	},
 	webinar: {
 		tag: "Webinar",
 		count: "4 videos",
 		heading: "A full-scale webinar on the device in four parts: Benefits, How it works, Indications, FAQ.",
+		presenter: {
+			name: "Béla Köves MD, PhD",
+			role: "Chief Medical Officer, UroSystem Zrt.",
+			image: kovesPortrait,
+		},
 		parts: [
 			{
 				part: 1,
@@ -456,6 +469,7 @@ export const videos = {
 				title: "What is the UroDapter?",
 				body: "On the disadvantages of performing an instillation with a catheter, and on the basics of the UroDapter.",
 				href: "https://www.youtube.com/watch?v=dQtB2cPLD-w",
+				thumb: thumbWebinarPart1,
 			},
 			{
 				part: 2,
@@ -463,6 +477,7 @@ export const videos = {
 				title: "How does the UroDapter work",
 				body: "Detailed instructions on the use of the UroDapter, with video animations and step-by-step instructions.",
 				href: "https://www.youtube.com/watch?v=CEGjtWhIMKI",
+				thumb: thumbWebinarPart2,
 			},
 			{
 				part: 3,
@@ -470,6 +485,7 @@ export const videos = {
 				title: "Main indications",
 				body: "On the indications and medical fields the UroDapter can be applied in.",
 				href: "https://www.youtube.com/watch?v=s_urKNb2Fa0",
+				thumb: thumbWebinarPart3,
 			},
 			{
 				part: 4,
@@ -477,6 +493,7 @@ export const videos = {
 				title: "Frequently Asked Questions",
 				body: "Answering the most frequently asked questions regarding the UroDapter.",
 				href: "https://www.youtube.com/watch?v=qyPv5P9SClE",
+				thumb: thumbWebinarPart4,
 			}
 		],
 	},

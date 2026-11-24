@@ -2,7 +2,7 @@
   import { shop } from '$lib/content/shop';
   import productImage from '$lib/assets/product_features.png?enhanced';
 
-  const { buy, firstPack } = shop;
+  const { buy, firstPack, clinicians } = shop;
 
   let packs = $state(1);
 
@@ -19,8 +19,8 @@
 </script>
 
 <!-- Webshop hero (canvas "Webshop" board): the offer on the left — title,
-     display line, facts and the first-pack offer, which shows before anyone
-     reaches the checkout — and the purchase card on the right, where the
+     display line, facts, the first-pack offer, which shows before anyone
+     reaches the checkout, and the clinicians' sample-kit offer — and the purchase card on the right, where the
      shipping cost is listed before the checkout button (no hidden costs). -->
 <section
   aria-labelledby="shop-h"
@@ -72,6 +72,32 @@
           <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
         </a>
       </div>
+
+      <!-- The clinician page's sample-kit offer (owner direction 2026-11-24),
+           in the clinician persona colours via its accent scope. -->
+      <div
+        class="accent-clinician rounded-[20px] p-[clamp(1.375rem,2.6vw,1.875rem)] flex flex-col gap-3
+               bg-white ring-1 ring-inset ring-aqua shadow-[0_18px_40px_-28px_rgba(7,44,63,0.4)]
+               dark:bg-navy-900 dark:ring-aqua/30 dark:shadow-none"
+      >
+        <div class="flex items-center gap-3">
+          <span aria-hidden="true" class="grid place-items-center size-11 shrink-0 rounded-[14px] bg-(--accent-soft) text-(--accent-ink)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="size-[22px]">
+              <path d={clinicians.icon} />
+            </svg>
+          </span>
+          <h3 class="text-[21px] leading-tight font-semibold text-(--ink)">{clinicians.heading}</h3>
+        </div>
+        <p class="leading-relaxed text-(--ink-soft)">{clinicians.body}</p>
+        <a
+          href={clinicians.link.href}
+          class="accent-pill group self-start inline-flex items-center gap-2 min-h-11 py-2 leading-snug px-5 rounded-full font-bold text-white transition-colors
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent-ink)"
+        >
+          {clinicians.link.label}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>
+        </a>
+      </div>
     </div>
 
     <div
@@ -81,13 +107,17 @@
              bg-white ring-1 ring-inset ring-mist/85 shadow-[0_30px_60px_-36px_rgba(7,44,63,0.55)]
              dark:bg-navy-900 dark:ring-white/10 dark:shadow-none"
     >
-      <div class="h-[220px] rounded-2xl grid place-items-center overflow-hidden bg-linear-160 from-mist/55 to-mist/15 dark:from-white/12 dark:to-white/4">
+      <!-- The adapter sits at the frame's centre and the syringe runs out past
+           its right edge (owner direction 2026-11-24): the adapter's centre is
+           at 16.8% of the image width, so the image starts at 50% and shifts
+           back by that much of its own width. -->
+      <div class="relative h-[220px] rounded-2xl overflow-hidden bg-linear-160 from-mist/55 to-mist/15 dark:from-white/12 dark:to-white/4">
         <enhanced:img
           src={productImage}
           alt={buy.imageAlt}
-          sizes="(min-width: 1024px) 420px, 80vw"
+          sizes="600px"
           fetchpriority="high"
-          class="block max-h-[180px] max-w-[80%] w-auto h-auto"
+          class="absolute left-1/2 top-1/2 -translate-x-[16.8%] -translate-y-1/2 block h-[120px] w-auto max-w-none"
         />
       </div>
 
@@ -146,7 +176,7 @@
       <a
         href={checkoutHref}
         rel="external"
-        class="flex items-center justify-center gap-2.5 min-h-14 px-6 rounded-full text-lg font-bold transition-colors
+        class="flex items-center justify-center gap-2.5 min-h-14 py-3 leading-snug px-6 rounded-full text-lg font-bold transition-colors
                bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
       >
@@ -161,22 +191,13 @@
         <span class="mr-1 text-[13px] font-bold tracking-[0.08em] uppercase text-(--ink-mute)">{buy.acceptLabel}</span>
         <ul class="contents">
           {#each buy.cards as card (card)}
-            <li class="inline-flex items-center h-[30px] px-3 rounded-lg ring-1 ring-inset ring-mist/85 dark:ring-white/15 text-sm font-semibold text-(--ink)">
+            <li class="inline-flex items-center min-h-[30px] py-1 leading-snug px-3 rounded-lg ring-1 ring-inset ring-mist/85 dark:ring-white/15 text-sm font-semibold text-(--ink)">
               {card}
             </li>
           {/each}
         </ul>
       </div>
 
-      <a
-        href={buy.firstPackNudge.href}
-        class="flex items-center gap-2.5 min-h-11 px-4 py-2.5 rounded-[14px] text-[15px] leading-snug transition-colors
-               bg-blush/40 text-(--ink) hover:bg-blush/60 dark:bg-blush/12 dark:hover:bg-blush/20
-               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
-      >
-        <span class="flex-1"><strong>{buy.firstPackNudge.strong}</strong> {buy.firstPackNudge.rest}</span>
-        <span aria-hidden="true">→</span>
-      </a>
     </div>
   </div>
 </section>

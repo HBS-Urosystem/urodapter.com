@@ -13,7 +13,7 @@
       card: 'bg-mist dark:bg-navy-900 dark:ring-1 dark:ring-powder/25',
       chip: 'bg-navy-700 text-mist',
       blob: 'absolute -right-15 -bottom-[70px] w-[220px] h-50 rounded-[52%_48%_44%_56%/56%_44%_56%_44%] bg-powder dark:bg-powder/12',
-      link: 'h-12 px-[22px] rounded-full bg-white text-navy-900 dark:bg-white/10 dark:text-white',
+      link: 'min-h-12 py-2.5 leading-snug px-[22px] rounded-full bg-white text-navy-900 dark:bg-white/10 dark:text-white',
     },
     {
       card: 'bg-[color-mix(in_srgb,var(--color-blush)_40%,white)] dark:bg-navy-900 dark:ring-1 dark:ring-blush/20',
@@ -97,7 +97,7 @@
       <p class="leading-relaxed text-(--ink-soft)">{nextSteps.diveDeep.body}</p>
       <ul class="flex flex-wrap gap-2">
         {#each nextSteps.diveDeep.items as item (item.label)}
-          <li class="inline-flex items-center gap-2 h-[38px] px-3.5 rounded-full bg-white text-sm font-semibold text-navy-900 dark:bg-white/10 dark:text-white">
+          <li class="inline-flex items-center gap-2 min-h-[38px] py-1.5 leading-snug px-3.5 rounded-full bg-white text-sm font-semibold text-navy-900 dark:bg-white/10 dark:text-white">
             <svg class="size-4 text-(--brand-ink)" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d={item.icon} /></svg>
             {item.label}
           </li>
@@ -106,7 +106,7 @@
     </div>
     <a
       href={nextSteps.diveDeep.href}
-      class="group inline-flex items-center gap-2.5 h-12 px-[22px] rounded-full font-semibold bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist
+      class="group inline-flex items-center gap-2.5 min-h-12 py-2.5 leading-snug px-[22px] rounded-full font-semibold bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist
              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
     >
       {nextSteps.diveDeep.linkLabel} <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>

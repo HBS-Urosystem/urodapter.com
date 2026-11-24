@@ -54,7 +54,7 @@
           aria-selected={selected}
           tabindex={selected ? 0 : -1}
           onclick={() => select(key)}
-          class="inline-flex items-center gap-2 min-h-11 px-5 rounded-full font-semibold transition-colors
+          class="inline-flex items-center gap-2 min-h-11 py-2 leading-snug px-5 rounded-full font-semibold transition-colors
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)
                  {selected
             ? key === 'patients' ? 'bg-navy-900 text-white dark:bg-cerulean dark:text-navy-950' : 'bg-pine text-white dark:bg-aqua dark:text-navy-950'

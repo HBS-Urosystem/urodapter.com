@@ -18,7 +18,7 @@
 //   · at most 5 packs per order.
 
 import { resolve } from '$app/paths';
-import { firstPackContactHref, supportHref } from '$lib/content/site';
+import { contactAbout, firstPackContactHref, supportHref } from '$lib/content/site';
 
 const tick = 'm4.5 12.75 6 6 9-13.5'; // heroicons: check
 
@@ -37,13 +37,27 @@ export const shop = {
 	],
 
 	firstPack: {
-		heading: 'Our offer for first-time patients and doctors',
+		// Owner direction 2026-11-24: this heading replaced "Our offer for
+		// first-time patients and doctors", and the purchase card's
+		// "Ordering for the first time?" nudge was removed.
+		heading: 'Ordering for the first time?',
 		// The old page's "This exclusive offer" lost "exclusive" (no pressure wording).
 		body: 'Contact us to get your first pack of 10 UroDapter® at a 50% discount. This offer lets you try UroDapter® at half the regular price.',
 		link: { label: 'Contact us for the first-pack offer', href: firstPackContactHref },
 		// heroicons: tag
 		icon: 'M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z',
 		iconDot: 'M6 6h.008v.008H6V6Z'
+	},
+
+	// Owner direction 2026-11-24: under the first-pack card, the "Try UroDapter
+	// in your practice" card of the clinician page (content/clinicians.ts,
+	// nextSteps) with its text shortened and the same link.
+	clinicians: {
+		heading: 'For Clinicians',
+		body: 'Request a complimentary sample kit to evaluate the catheter-free approach in your own clinical workflow.',
+		link: { label: 'Request a Free Sample Kit', href: contactAbout('sample') },
+		// heroicons: shopping-cart (as on the clinician page card)
+		icon: 'M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z'
 	},
 
 	buy: {
@@ -78,14 +92,7 @@ export const shop = {
 			'M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z',
 		checkoutNote: 'You will see the full amount, VAT and shipping included, before you pay.',
 		acceptLabel: 'We accept',
-		cards: ['Visa', 'Mastercard', 'American Express', 'Apple Pay'],
-		// Both first-pack links open the contact form with its subject chosen
-		// (owner direction 2026-11-21; the nudge used to jump to the offer card).
-		firstPackNudge: {
-			href: firstPackContactHref,
-			strong: 'Ordering for the first time?',
-			rest: 'Ask us about 50% off your first pack before you buy.'
-		}
+		cards: ['Visa', 'Mastercard', 'American Express', 'Apple Pay']
 	},
 
 	info: {
