@@ -29,6 +29,9 @@ import thumbWebinarPart1 from '$lib/assets/support/video-webinar-part-1.jpg?enha
 import thumbWebinarPart2 from '$lib/assets/support/video-webinar-part-2.jpg?enhanced';
 import thumbWebinarPart3 from '$lib/assets/support/video-webinar-part-3.jpg?enhanced';
 import thumbWebinarPart4 from '$lib/assets/support/video-webinar-part-4.jpg?enhanced';
+// Still of Dr. Lovász from the 1:13 overview video, supplied by the client
+// 2026-11-25 (2000×1124), cropped to 16:9 and scaled to 640px.
+import thumbLovaszOverview from '$lib/assets/support/video-lovasz-overview.jpg?enhanced';
 import kovesPortrait from '$lib/assets/support/koves-bela.jpg?enhanced';
 import productImage from '$lib/assets/product/urodapter-on-syringe.png?enhanced';
 import ibsaLogo from '$lib/assets/partners/ibsa.png?enhanced';
@@ -444,14 +447,14 @@ export const videos = {
 		href: "https://www.youtube.com/watch?v=x10av1eP8L8",
 		image: videoIntroImage,
 		imageAlt: "Video still: Introducing the UroDapter",
-		play: "Play on YouTube: UroDapter in 3 minutes",
 		link: "Watch on YouTube",
 	},
 	howTo: {
 		tag: "Overview",
 		duration: "1:13",
-		heading: "A short informative video on the clinical concept of the UroDapter®",
+		heading: "A short informative video on the clinical concept of the UroDapter® by Dr. Lovász",
 		href: "https://www.youtube.com/watch?v=MONZqHMJv7Q",
+		thumb: thumbLovaszOverview,
 	},
 	webinar: {
 		tag: "Webinar",
@@ -541,13 +544,22 @@ export const videos = {
 		}
 	],
 	explicitLabel: "Explicit medical content · 18+",
-	// The 45-minute instruction video plays in place once the 18+ warning is accepted.
-	instructionVideoLabel: "Instructional video by Sándor Lovász MD, PhD",
+	// Every video plays in a modal player (owner direction 2026-11-25); the
+	// 45-minute instruction video only after the 18+ warning.
+	player: {
+		/** Accessible name of the play controls: the player opens in a modal, not a new tab. */
+		open: (title: string) => `Play: ${title}`,
+		explicitSuffix: " (explicit medical content: confirm first)",
+		close: "Close the video",
+		youtube: "Watch on YouTube",
+	},
 	newTab: "Open the video in a new tab",
 	icons: {
 		play: "M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z",
 		clock: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
 		external: "M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25",
+		// heroicons: x-mark
+		close: "M6 18 18 6M6 6l12 12",
 	},
 };
 

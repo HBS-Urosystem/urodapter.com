@@ -1265,11 +1265,22 @@ were brought to the canvas:
   consensus", "More videos", "Clinical partners", "Distributors") as 13px teal caps; guideline
   cards navy with a corner disc and aqua links; testimonials on mist-45 / aqua-20 cards with the
   sun-circle quote mark, 17px quotes and a plain teal "Show all" link; the feature video on a
-  navy-950 card with a white play disc in its corner, the webinar parts as rows, the other videos
+  navy-950 card with a play disc in its corner (2026-11-25: every play disc in the section is translucent
+  navy-900/85 with a white icon and a white/50 ring, white/90 with a navy icon in dark mode — except the feature video's, which stays
+  white because a navy disc vanishes on its navy still), the webinar parts as rows, the other videos
   as a plain list under hairlines with 128px thumbnails (2026-11-24, client request: two columns
-  (11:12) from 1100px — feature video + 1:13 overview card on the left, the webinar card on the
+  (11:12) from 1100px — feature video + 1:13 overview card (128px still of Dr. Lovász with a play disc, 2026-11-25) on the left, the webinar card on the
   right with the presenter's round portrait (Béla Köves MD, PhD) and a 128px still with a play
-  disc, title and summary per part — so the feature card no longer stretches to the webinar's height); FAQ items white with a chevron disc and
+  disc, title and summary per part — so the feature card no longer stretches to the webinar's height; 2026-11-25, owner
+  direction: every video — the feature video, the overview, the webinar parts and "More videos" — plays in
+  `support/VideoPlayerDialog`, rendered once by the Support page with its state in
+  `support/video-player.svelte.ts` (`VideoPlayer`, shared like `ExplicitGate`; the real-life
+  instillation videos in "Using UroDapter" open it too, from poster buttons once the 18+
+  warning is accepted) — a native modal `<dialog>` (navy-950 panel, title + close button,
+  16:9 player, a "Watch on YouTube" / "Open the video in a new tab" link; closes on the button,
+  Escape or a backdrop click, which removes the player and returns focus to the opener; YouTube as
+  a youtube-nocookie embed loaded only on the click, the 45-minute instruction video as its MP4
+  after the 18+ gate)); FAQ items white with a chevron disc and
   the short answer in a mist-35 box; the FAQ aside and the strategic partner (IBSA) navy, the
   latter with the product shot tipped over its corner; partner cards 4 across (240px minimum),
   19px names; the distributor invitation on lilac-20 with a plum pill.

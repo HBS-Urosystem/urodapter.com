@@ -10,11 +10,15 @@
   import PartnersSection from '$lib/components/support/PartnersSection.svelte';
   import ExplicitGateDialog from '$lib/components/support/ExplicitGateDialog.svelte';
   import { ExplicitGate } from '$lib/components/support/explicit-gate.svelte';
+  import VideoPlayerDialog from '$lib/components/support/VideoPlayerDialog.svelte';
+  import { VideoPlayer } from '$lib/components/support/video-player.svelte';
   import { faq } from '$lib/content/support';
 
   // One gate for the page: the real-life videos and the 45-minute instruction
   // video share it, so one confirmation unlocks both (for this visit only).
   const gate = new ExplicitGate();
+  // One modal video player for every video on the page (2026-11-25).
+  const videoPlayer = new VideoPlayer();
 
   // FAQPage + MedicalWebPage: the questions and short answers are
   // machine-readable. Locally built, static JSON-LD.
@@ -56,13 +60,14 @@
   <SiteHeader variant="page" />
   <main>
     <SupportHero />
-    <UsingSection {gate} />
+    <UsingSection {gate} {videoPlayer} />
     <EvidenceSection />
     <TestimonialsSection />
-    <VideosSection {gate} />
+    <VideosSection {gate} {videoPlayer} />
     <FaqSection />
     <ContactSection />
     <PartnersSection />
   </main>
   <ExplicitGateDialog {gate} />
+  <VideoPlayerDialog player={videoPlayer} />
 </div>

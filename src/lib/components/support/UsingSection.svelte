@@ -1,9 +1,10 @@
 <script lang="ts">
   import { reveal } from '$lib/actions/reveal';
-  import { using } from '$lib/content/support';
+  import { using, videos } from '$lib/content/support';
   import type { ExplicitGate } from './explicit-gate.svelte';
+  import type { VideoPlayer } from './video-player.svelte';
 
-  let { gate }: { gate: ExplicitGate } = $props();
+  let { gate, videoPlayer }: { gate: ExplicitGate; videoPlayer: VideoPlayer } = $props();
 
   const { webApp, realVideos, ifu, tips, icons } = using;
   let tipsOpen = $state(false);
@@ -97,18 +98,32 @@
             <span class="text-sm text-mist">{realVideos.body}</span>
           </div>
           <div class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))]">
+            <!-- Each poster opens the page's modal player (owner direction
+                 2026-11-25); the footage has no audio track. -->
             {#each realVideos.videos as video (video.base)}
-              <figure class="flex flex-col gap-2.5">
-                <!-- Real treatment footage with no audio track, so there is nothing to caption. -->
-                <video controls preload="none" playsinline poster="{video.base}-poster.jpg" aria-label="Real-life instillation video: {video.label}" class="w-full aspect-video rounded-xl bg-black">
-                  <source src="{video.base}.webm" type="video/webm" />
-                  <source src="{video.base}.mp4" type="video/mp4" />
-                </video>
-                <figcaption class="flex justify-between gap-3 text-sm">
+              {@const title = `${realVideos.heading}: ${video.label}`}
+              <button
+                type="button"
+                onclick={(event) =>
+                  videoPlayer.open(
+                    { title, href: `${video.base}.mp4`, embed: null, file: { mp4: `${video.base}.mp4`, webm: `${video.base}.webm`, poster: `${video.base}-poster.jpg` } },
+                    event.currentTarget,
+                  )}
+                aria-haspopup="dialog"
+                aria-label="{videos.player.open(title)}, {video.duration}"
+                class="group flex flex-col gap-2.5 text-left rounded-xl cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                <span class="relative block">
+                  <img src="{video.base}-poster.jpg" alt="" loading="lazy" class="block w-full aspect-video object-cover rounded-xl bg-black" />
+                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-12 rounded-full bg-navy-900/85 text-white ring-1 ring-white/50 dark:bg-white/90 dark:text-navy-950 dark:ring-0 transition-transform group-hover:scale-110 motion-reduce:transition-none">
+                    {@render icon(videos.icons.play, 'size-5 ml-0.5')}
+                  </span>
+                </span>
+                <span class="flex justify-between gap-3 text-sm">
                   <span class="font-semibold">{video.label}</span>
                   <span class="text-mist tabular-nums">{video.duration}</span>
-                </figcaption>
-              </figure>
+                </span>
+              </button>
             {/each}
           </div>
         </div>
