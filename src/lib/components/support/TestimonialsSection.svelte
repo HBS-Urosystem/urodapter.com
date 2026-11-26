@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte';
   import { page } from '$app/state';
   import { testimonials } from '$lib/content/support';
 
@@ -21,6 +22,20 @@
   function select(key: TabKey) {
     active = key;
     expanded = false;
+  }
+
+  // "Show fewer" takes the reader back up to the end of the collapsed block
+  // (owner direction 2026-11-25): without it the page stays where the long
+  // list ended, far below the now-short block. The toggle button sits right
+  // under the block, so it is brought to the middle of the viewport, with the
+  // faded last cards above it. Focus stays on the button.
+  async function toggle(event: MouseEvent) {
+    const button = event.currentTarget as HTMLElement;
+    expanded = !expanded;
+    if (expanded) return;
+    await tick();
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    button.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
   }
 
   // Arrow keys move between the two tabs (WAI-ARIA tabs pattern).
@@ -98,7 +113,7 @@
         type="button"
         aria-expanded={expanded}
         aria-controls="clip-{active}"
-        onclick={() => (expanded = !expanded)}
+        onclick={toggle}
         class="mt-2 inline-flex items-center gap-2 min-h-11 font-bold text-(--brand-ink) rounded-sm cursor-pointer hover:underline underline-offset-4
                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
       >

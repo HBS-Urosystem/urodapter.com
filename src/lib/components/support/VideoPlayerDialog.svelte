@@ -27,7 +27,7 @@
     if (event.target === event.currentTarget) event.currentTarget.close();
   }}
   class="m-auto p-0 w-[min(72rem,calc(100%-2rem),calc((100dvh-11rem)*16/9))] min-w-[min(20rem,calc(100%-2rem))]
-         overflow-hidden rounded-2xl bg-navy-950 text-white ring-1 ring-white/10 shadow-2xl backdrop:bg-navy-950/80"
+         overflow-hidden rounded-2xl bg-navy-950 text-white ring-1 ring-white/10 shadow-2xl backdrop:bg-navy-950/90"
 >
   {#if video}
     <div class="flex items-start justify-between gap-4 px-5 pt-4 pb-3">

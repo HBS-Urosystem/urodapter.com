@@ -21,10 +21,11 @@
   };
 
   const { feature, howTo, webinar, icons, player } = videos;
-  // Every play disc in this section is the same translucent navy-900/85 with
-  // a white icon (white/90 with a navy icon in dark mode; owner direction
+  // Every play disc in this section is the same translucent navy-900/80 with
+  // a white icon (white/80 with a navy icon in dark mode; owner direction
   // 2026-11-25), except the feature video's: a navy disc vanishes on its navy
-  // still, so it stays white. Canvas (2026-11-21): the feature video as a
+  // still, so it stays white (white/80). Every play disc is at least 20%
+  // transparent (owner direction 2026-11-25). Canvas (2026-11-21): the feature video as a
   // navy-950 card with the play disc in its corner and aqua link; white cards for the overview video
   // and the webinar (presenter portrait, a still per part); the other videos
   // as a plain list under hairlines.
@@ -32,8 +33,8 @@
     'inline-flex items-center h-6 px-2.5 rounded-full text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap';
   const tagClass = `${pill} bg-mist/55 text-navy-900 dark:bg-white/10 dark:text-mist`;
   const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)';
-  const playClass =
-    `grid place-items-center shrink-0 rounded-full bg-navy-900/85 text-white ring-1 ring-white/50 dark:bg-white/90 dark:text-navy-950 dark:ring-0 transition-transform hover:scale-105 motion-reduce:transition-none ${focusRing}`;
+  /** The play disc on every thumbnail (translucent navy; white in dark mode). */
+  const disc = 'bg-navy-900/80 text-white ring-1 ring-white/50 dark:bg-white/80 dark:text-navy-950 dark:ring-0';
   const cardClass = 'rounded-2xl bg-white ring-1 ring-inset ring-mist dark:bg-navy-900 dark:ring-white/10';
 </script>
 
@@ -71,7 +72,7 @@
               onclick={(event) => open(event, feature.heading, feature.href)}
               aria-haspopup="dialog"
               aria-label={player.open(feature.heading)}
-              class="absolute right-4 bottom-4 grid place-items-center size-14 rounded-full bg-white text-navy-900 shadow-[0_12px_30px_rgba(7,44,63,0.35)] cursor-pointer
+              class="absolute right-4 bottom-4 grid place-items-center size-14 rounded-full bg-white/80 text-navy-900 shadow-[0_12px_30px_rgba(7,44,63,0.35)] cursor-pointer
                      transition-transform hover:scale-105 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {@render icon(icons.play, 'size-6 ml-0.5')}
@@ -98,7 +99,7 @@
             class="group relative shrink-0 w-24 min-[480px]:w-32 rounded-[10px] cursor-pointer {focusRing}"
           >
             <enhanced:img src={howTo.thumb} alt="" sizes="128px" loading="lazy" class="block w-full aspect-video object-cover rounded-[10px] ring-1 ring-inset ring-mist dark:ring-white/10" />
-            <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-10 rounded-full bg-navy-900/85 text-white ring-1 ring-white/50 dark:bg-white/90 dark:text-navy-950 dark:ring-0 transition-transform group-hover:scale-110 motion-reduce:transition-none">{@render icon(icons.play, 'size-5 ml-0.5')}</span>
+            <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-10 rounded-full {disc} transition-transform group-hover:scale-110 motion-reduce:transition-none">{@render icon(icons.play, 'size-5 ml-0.5')}</span>
           </button>
           <div class="min-w-0 flex flex-col gap-1.5">
             {@render meta(howTo.tag, howTo.duration)}
@@ -128,7 +129,7 @@
               >
                 <span class="relative shrink-0 w-24 min-[480px]:w-32">
                   <enhanced:img src={part.thumb} alt="" sizes="128px" loading="lazy" class="block w-full aspect-video object-cover rounded-[10px] ring-1 ring-inset ring-mist dark:ring-white/10" />
-                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-9 rounded-full bg-navy-900/85 text-white ring-1 ring-white/50 dark:bg-white/90 dark:text-navy-950 dark:ring-0 transition-transform group-hover:scale-110 motion-reduce:transition-none">{@render icon(icons.play, 'size-4 ml-0.5')}</span>
+                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-9 rounded-full {disc} transition-transform group-hover:scale-110 motion-reduce:transition-none">{@render icon(icons.play, 'size-4 ml-0.5')}</span>
                 </span>
                 <span class="min-w-0 flex flex-col gap-0.5">
                   <span class="flex items-baseline gap-2.5 text-sm font-bold text-(--brand-ink)">
@@ -150,28 +151,29 @@
       <ul use:reveal>
         {#each videos.more as item (item.title)}
           <li class="py-[18px] shadow-[inset_0_-1px_0_var(--color-mist)] dark:shadow-[inset_0_-1px_0_rgb(255_255_255/0.1)]">
-            <div class="flex items-center gap-[18px]">
-              <enhanced:img src={item.thumb} alt="" sizes="128px" loading="lazy" class="hidden min-[600px]:block w-32 shrink-0 aspect-video object-cover rounded-[10px]" />
-              <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <!-- Like the webinar parts (owner direction 2026-11-25): the play
+                 disc sits on the thumbnail and the whole row opens the player. -->
+            <button
+              type="button"
+              onclick={(event) => open(event, item.title, item.href, item.explicit)}
+              aria-haspopup="dialog"
+              class="group w-full flex items-start sm:items-center gap-4 sm:gap-[18px] rounded-[10px] text-left cursor-pointer {focusRing}"
+            >
+              <span class="relative shrink-0 w-24 min-[480px]:w-32">
+                <enhanced:img src={item.thumb} alt="" sizes="128px" loading="lazy" class="block w-full aspect-video object-cover rounded-[10px] ring-1 ring-inset ring-mist dark:ring-white/10" />
+                <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-9 rounded-full {disc} transition-transform group-hover:scale-110 motion-reduce:transition-none">{@render icon(icons.play, 'size-4 ml-0.5')}</span>
+              </span>
+              <span class="flex-1 min-w-0 flex flex-col gap-1.5">
+                <span class="flex flex-wrap items-center gap-x-3 gap-y-2">
                   <span class={tagClass}>{item.tag}</span>
                   <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-(--ink-mute) tabular-nums">{@render icon(icons.clock)}{item.duration}</span>
                   {#if item.explicit}
                     <span class="{pill} bg-sun text-navy-950">{videos.explicitLabel}</span>
                   {/if}
-                </div>
-                <span class="text-[17px] leading-[1.45] text-(--ink)">{item.title}</span>
-              </div>
-              <button
-                type="button"
-                onclick={(event) => open(event, item.title, item.href, item.explicit)}
-                aria-haspopup="dialog"
-                aria-label="{player.open(item.title)}{item.explicit && !gate.unlocked ? player.explicitSuffix : ''}"
-                class="{playClass} size-12 cursor-pointer"
-              >
-                {@render icon(icons.play, 'size-5 ml-0.5')}
-              </button>
-            </div>
+                </span>
+                <span class="text-[17px] leading-[1.45] text-(--ink)">{item.title}{#if item.explicit && !gate.unlocked}<span class="sr-only">{player.explicitSuffix}</span>{/if}</span>
+              </span>
+            </button>
           </li>
         {/each}
       </ul>

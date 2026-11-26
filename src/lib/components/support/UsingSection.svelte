@@ -79,7 +79,7 @@
           </button>
         </div>
         <span aria-hidden="true" class="max-[600px]:hidden flex-[0_1_12.5rem] w-50 max-w-full aspect-[540/560] rounded-2xl bg-mist/12 ring-1 ring-inset ring-mist/25 grid place-items-center">
-          <span class="grid place-items-center size-24 rounded-full bg-white text-navy-900">
+          <span class="grid place-items-center size-24 rounded-full bg-white/80 text-navy-900">
             {@render icon(realVideos.icon, 'size-10')}
           </span>
         </span>
@@ -115,7 +115,7 @@
               >
                 <span class="relative block">
                   <img src="{video.base}-poster.jpg" alt="" loading="lazy" class="block w-full aspect-video object-cover rounded-xl bg-black" />
-                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-12 rounded-full bg-navy-900/85 text-white ring-1 ring-white/50 dark:bg-white/90 dark:text-navy-950 dark:ring-0 transition-transform group-hover:scale-110 motion-reduce:transition-none">
+                  <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center size-12 rounded-full bg-navy-900/80 text-white ring-1 ring-white/50 dark:bg-white/80 dark:text-navy-950 dark:ring-0 transition-transform group-hover:scale-110 motion-reduce:transition-none">
                     {@render icon(videos.icons.play, 'size-5 ml-0.5')}
                   </span>
                 </span>

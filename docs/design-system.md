@@ -1266,9 +1266,11 @@ were brought to the canvas:
   cards navy with a corner disc and aqua links; testimonials on mist-45 / aqua-20 cards with the
   sun-circle quote mark, 17px quotes and a plain teal "Show all" link; the feature video on a
   navy-950 card with a play disc in its corner (2026-11-25: every play disc in the section is translucent
-  navy-900/85 with a white icon and a white/50 ring, white/90 with a navy icon in dark mode — except the feature video's, which stays
-  white because a navy disc vanishes on its navy still), the webinar parts as rows, the other videos
-  as a plain list under hairlines with 128px thumbnails (2026-11-24, client request: two columns
+  navy-900/80 with a white icon and a white/50 ring, white/80 with a navy icon in dark mode — except the feature video's, which stays
+  white (white/80) because a navy disc vanishes on its navy still; every play disc on the site, `VideoFacade`'s included, is at
+  least 20% transparent), the webinar parts as rows, the other videos
+  as a plain list under hairlines with 128px thumbnails (96px on phones) carrying the play disc, the whole
+  row one button like the webinar parts (2026-11-25; the separate round button on the right is gone) (2026-11-24, client request: two columns
   (11:12) from 1100px — feature video + 1:13 overview card (128px still of Dr. Lovász with a play disc, 2026-11-25) on the left, the webinar card on the
   right with the presenter's round portrait (Béla Köves MD, PhD) and a 128px still with a play
   disc, title and summary per part — so the feature card no longer stretches to the webinar's height; 2026-11-25, owner
@@ -1276,7 +1278,7 @@ were brought to the canvas:
   `support/VideoPlayerDialog`, rendered once by the Support page with its state in
   `support/video-player.svelte.ts` (`VideoPlayer`, shared like `ExplicitGate`; the real-life
   instillation videos in "Using UroDapter" open it too, from poster buttons once the 18+
-  warning is accepted) — a native modal `<dialog>` (navy-950 panel, title + close button,
+  warning is accepted) — a native modal `<dialog>` (navy-950/90 backdrop — 2026-11-25, was /80: half as much page shows through —, navy-950 panel, title + close button,
   16:9 player, a "Watch on YouTube" / "Open the video in a new tab" link; closes on the button,
   Escape or a backdrop click, which removes the player and returns focus to the opener; YouTube as
   a youtube-nocookie embed loaded only on the click, the 45-minute instruction video as its MP4
