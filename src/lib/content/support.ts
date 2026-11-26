@@ -95,6 +95,16 @@ export const supportHero = {
 	],
 };
 
+/** One column of the Tips & Tricks "What's inside" panel. */
+export type TipsGroup = {
+	heading: string;
+	/** Numbered when the items are the PDF's own numbered chapters. */
+	numbered: boolean;
+	/** Optional line between the heading and the list. */
+	intro?: string;
+	items: string[];
+};
+
 export const using = {
 	heading: "Using UroDapter",
 	intro: "In this section, you can find not only the Instructions For Use and a detailed Tips And Tricks guide, but also an Application and short real-life videos to help you understand how to use UroDapter.",
@@ -153,14 +163,17 @@ export const using = {
 	tips: {
 		heading: "UroDapter Tips & Tricks",
 		tag: "PDF · 9 pages",
-		body: "Less technical, and more practical on the use of the device.",
+		body: "Practical tips for clinicians and assistants performing the instillation — less technical than the IFU.",
 		link: "Download Tips & Tricks",
 		href: "/docs/Using_UroDapter_Tips_and_Tricks_v4.pdf",
 		toggle: "What’s inside",
 		insideLabel: "Inside Tips & Tricks",
 		groups: [
 			{
-				heading: "UroDapter Web App An application that shows you step-by-step how to use the device. Open the Web App at app.urodapter.com (opens in a new tab) app.urodapter.com VideosExplicit medical content · 18+ Real-life Instillation Videos Real treatments on real patients. 4 short videos · female and male patients Watch the videos → Thank you. The real-life instillation videos are now available on this device.Real-life Instillation VideosReal treatments on real patients.Female patient 11:01Female patient 20:30Female patient 30:42Male patient1:20 Instructions For UsePDF The official UroDapter Instructions For Use (IFU). Download the IFU UroDapter Tips & TricksPDF · 9 pages Less technical, and more practical on the use of the device. Download Tips & Tricks What’s inside Inside Tips & Tricks Female patients",
+				heading: "Female patients",
+				// The eight items are the PDF's numbered chapter titles (1–8), in order —
+				// keep them verbatim so a reader can find each one in the document.
+				numbered: true,
 				items: [
 					"Identifying and exposing the orifice of the urethra",
 					"The proper method for disinfecting the orifice",
@@ -174,15 +187,19 @@ export const using = {
 			},
 			{
 				heading: "Male patients",
+				// The PDF's male section has no subheadings: these items summarise its
+				// paragraphs, and the intro restates its opening sentence.
+				numbered: false,
+				intro: "The general guidelines are the same as for female patients. What differs:",
 				items: [
-					"Disinfection of the glans and the urethral orifice",
+					"Disinfecting the whole penis, especially the glans and the urethral orifice",
 					"Holding the penis and fitting the adapter",
-					"Relaxed, slow and intermittent delivery",
-					"Delivering the solution left in the urethra with air"
+					"Delivering the solution slowly and in pauses, with the patient relaxed",
+					"Using air to push the solution left in the urethra into the bladder"
 				],
 			}
-		],
-		note: "This summary cannot replace personal experience. The more times you use the UroDapter, the more easily and effectively you can perform instillations with it.",
+		] satisfies TipsGroup[],
+		note: "The guide cannot replace personal experience. The more times you use the UroDapter, the more easily and effectively you can perform instillations with it.",
 	},
 	icons: {
 		download: "M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3",

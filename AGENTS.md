@@ -51,7 +51,9 @@ canvas — design system §15. Site chrome copy lives in `src/lib/content/site.t
 footer); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
 `/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`),
 `/support` (`components/support/`, `content/support.ts`; contact form = Netlify Forms via
-`static/__forms.html`; `/contact` redirects there via the root `_redirects` file, Netlify only). Home (`/`) is rebuilt too: `components/home/HomeHero`, `HomeWhyItMatters`,
+`static/__forms.html`; `/contact` redirects there via the root `_redirects` file, Netlify only;
+`/support#tips-inside` opens and scrolls to the Tips & Tricks "What's inside" panel — an `$effect`
+on `page.url.hash` in `support/UsingSection.svelte`, since the hidden panel can't be scrolled to). Home (`/`) is rebuilt too: `components/home/HomeHero`, `HomeWhyItMatters`,
 `HowItWorks`, `HomeJourney`; the old `UroDapterHero` and `ChooseJourney` are parked. `/patients` too: `PatientHero` + the
 shared `WaveBridge` between its four sections. `/clinicians` too: `ClinicianHero` (renders the
 header, `variant="dark"`) + the shared `DarkBridge`; `graph-paper` utility in `layout.css`. `/partners`: `components/partners/PartnerPage` (the old

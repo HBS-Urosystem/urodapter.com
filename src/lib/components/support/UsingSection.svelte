@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+  import { page } from '$app/state';
   import { reveal } from '$lib/actions/reveal';
   import { using, videos } from '$lib/content/support';
   import type { ExplicitGate } from './explicit-gate.svelte';
@@ -8,6 +10,23 @@
 
   const { webApp, realVideos, ifu, tips, icons } = using;
   let tipsOpen = $state(false);
+
+  // /support#tips-inside is a shareable link to the "What's inside" panel. The
+  // panel starts hidden, and a hidden element can't be scrolled to, so when the
+  // URL carries this fragment (on load or after an in-page hash change) open
+  // the panel first, then bring it into view. The layout's post-font scroll
+  // correction then lands on the open panel as well. On the first run (a page
+  // load) the jump is instant — html scrolls smoothly and would otherwise glide
+  // down the whole page; later in-page hash changes keep the smooth glide.
+  const insideId = 'tips-inside';
+  let firstRun = true;
+  $effect(() => {
+    const behavior: ScrollBehavior = firstRun ? 'instant' : 'auto';
+    firstRun = false;
+    if (page.url.hash !== `#${insideId}`) return;
+    tipsOpen = true;
+    tick().then(() => document.getElementById(insideId)?.scrollIntoView({ block: 'start', behavior }));
+  });
 
   // Canvas (2026-11-21): the Web App and the videos as navy cards with a soft
   // radial highlight and aqua pill buttons; the PDFs as white cards with text
@@ -151,7 +170,7 @@
                 <button
                   type="button"
                   aria-expanded={tipsOpen}
-                  aria-controls="tips-inside"
+                  aria-controls={insideId}
                   onclick={() => (tipsOpen = !tipsOpen)}
                   class={textLink}
                 >
@@ -167,9 +186,9 @@
     </div>
 
     <div
-      id="tips-inside"
+      id={insideId}
       hidden={!tipsOpen}
-      class="-mt-2 rounded-2xl bg-white ring-1 ring-inset ring-mist p-[clamp(1.5rem,3vw,2.25rem)] grid gap-x-12 gap-y-7 grid-cols-[repeat(auto-fit,minmax(min(100%,18.75rem),1fr))] dark:bg-navy-900 dark:ring-white/10"
+      class="-mt-2 scroll-mt-6 rounded-2xl bg-white ring-1 ring-inset ring-mist p-[clamp(1.5rem,3vw,2.25rem)] grid gap-x-12 gap-y-7 grid-cols-[repeat(auto-fit,minmax(min(100%,18.75rem),1fr))] dark:bg-navy-900 dark:ring-white/10"
     >
       {#each tips.groups as group, g (group.heading)}
         <div class="flex flex-col gap-2.5">
@@ -179,13 +198,22 @@
             <span aria-hidden="true" class="hidden sm:block h-[18px]"></span>
           {/if}
           <h3 class="text-[22px] leading-tight font-semibold text-(--ink)">{group.heading}</h3>
-          <ul class="leading-[1.4] text-(--ink-soft)">
-            {#each group.items as item (item)}
+          {#if group.intro}
+            <p class="text-[15px] leading-[1.55] text-(--ink-mute)">{group.intro}</p>
+          {/if}
+          <svelte:element this={group.numbered ? 'ol' : 'ul'} class="leading-[1.4] text-(--ink-soft)">
+            {#each group.items as item, i (item)}
               <li class="flex items-baseline gap-3 py-2.5 shadow-[inset_0_-1px_0_var(--color-mist)] dark:shadow-[inset_0_-1px_0_rgb(255_255_255/0.1)]">
-                <span aria-hidden="true" class="mt-0.5 size-2 shrink-0 rounded-full bg-brand"></span>{item}
+                {#if group.numbered}
+                  <!-- Preflight removes the ol's own marker, so this span is the number
+                       for sighted and screen-reader users alike (not aria-hidden). -->
+                  <span class="w-5 shrink-0 text-right text-sm font-bold tabular-nums text-(--brand-ink)">{i + 1}.</span>
+                {:else}
+                  <span aria-hidden="true" class="mt-0.5 size-2 shrink-0 rounded-full bg-brand"></span>
+                {/if}{item}
               </li>
             {/each}
-          </ul>
+          </svelte:element>
           {#if g === tips.groups.length - 1}
             <p class="mt-2 text-[15px] leading-[1.55] text-(--ink-mute)">{tips.note}</p>
           {/if}
