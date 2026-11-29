@@ -1,9 +1,20 @@
 <script lang="ts">
   import { reveal } from '$lib/actions/reveal';
-  import { shop } from '$lib/content/shop';
+  import { shop, shownPrice } from '$lib/content/shop';
+
+  /** `eu`: the visitor is in the EU, so the shipping rates include 27% VAT. */
+  let { eu = false }: { eu?: boolean } = $props();
 
   const { info } = shop;
-  const tables = [info.shipping, info.delivery];
+  const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
+  const tables = $derived([
+    {
+      ...info.shipping,
+      rows: info.shipping.rows.map((row) => ({ label: row.label, value: euro.format(shownPrice(row.price, eu)) })),
+      note: eu ? `${info.shipping.note} ${info.shipping.noteEu}` : info.shipping.note
+    },
+    info.delivery
+  ]);
 
   const cardClass =
     'rounded-[20px] p-[clamp(1.375rem,2.6vw,2rem)] flex flex-col gap-3.5 ' +
@@ -22,7 +33,7 @@
 {/snippet}
 
 <!-- "Shipping, delivery and your rights" (canvas "Webshop" board). The right of
-     withdrawal and "Manage my orders" share one card: the button is how an
+     withdrawal and "Go to my orders" share one card: the button is how an
      order is withdrawn. Below, two equal link cards — the Support Center and,
      in place of the old B2B text, "For distributors" (task list rows 4–5). -->
 <section aria-labelledby="ship-h" class="bg-white dark:bg-navy-950">

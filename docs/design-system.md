@@ -1052,12 +1052,41 @@ hero band below and the bar looked off-centre). "Support Center" → `/support`,
 **Footer (`SiteFooter`, rendered once in `src/routes/+layout.svelte`).** Navy-950 in both schemes
 (a white/10 hairline on top in dark mode, where the canvas ends in the same colour). Left: the
 **UroSystem** company logo (`UroSystemLogo.svelte` — mist → cerulean gradient mark, mist
-wordmark) with a "Company" label beside it (client task list 2026-11-18, row 6) and "UroDapter®
-is a product of UroSystem Zrt.". Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
+wordmark; client task list 2026-11-18, row 6) and "UroDapter® is a product of UroSystem Zrt."
+below it. Row 6 also asked for a "Company" label beside the logo; it was removed on 2026-11-28
+because the "product of" line already says what the logo stands for, and a lone uppercase word
+after a divider read like a menu heading or a link to a page that does not exist. Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
 (`static/docs/UroDapter_Users_Manual.pdf`, the file the old urosystem.com served). Bottom row:
-the regulatory line and the legal documents, which stay on urosystem.com
-(`/en/privacy-policy`, `/en/terms-of-service`, `/en/shipping-policy`) — **launch-blocking until
-the client confirms they are current** (task list rows 10, 13–16).
+the regulatory line and the legal documents — **launch-blocking until the client confirms they
+are current** (task list rows 10, 13–16).
+
+**Legal pages (`/privacy-policy`, `/terms-of-service`, `/shipping-policy`, 2026-11-26).** Until
+2026-11-26 the footer linked to the copies on urosystem.com; now the three documents are pages of
+this site, ported **verbatim** (English only, as the old UroDapter site was) from the old CMS,
+`urosystem.kit1/cms/blocks/legal/*.en.md`, into typed blocks in `src/lib/content/legal.ts`
+(paragraph, `h3`, ordered/unordered list, term list; the conversion notes are in its header).
+One component renders all three: `components/legal/LegalPage.svelte` — canvas hero band with the
+"Legal" eyebrow, the title (`display-light`) and pill links between the three documents
+(`aria-current` on the open one), then the text on white at a 48rem reading width with
+"On this page" (the `h2` anchors) beside it from `lg`, sticky; stacked above the text below `lg`.
+"On this page" marks the section being read (2026-11-26, owner request): `aria-current="location"`,
+the brand-teal rail, full ink, semibold. The section is the last one whose `h2` has passed a line
+a quarter of the way down the window, recomputed on `scroll` / `resize` (no throttling: browsers
+send `scroll` once per frame); none above the first heading. At the bottom of the page the short
+last sections' headings never reach that line, so there the `#id` in the address (set by an
+"On this page" link) wins if its heading is in view, otherwise the last section. Below `lg` the
+list is not sticky, so the mark is only seen when scrolling back to it. Verification note: in a
+hidden Browser pane `scroll` events and `requestAnimationFrame` don't fire — dispatch
+`new Event('scroll')` after `scrollTo` to test it.
+No `use:reveal`: reference text. Web and e-mail addresses break anywhere (`overflow-wrap:anywhere`)
+so none can widen the page at 375px. The footer's legal links and the contact form's
+"privacy policy" link use `legalDocs`; `_redirects` sends the old `/en/…` addresses here.
+**Known mismatches the client has to settle** (the wording was not touched): the Shipping Policy
+lists €9.50 / €10.00 per-region rates, while the Shop (owner decision 2026-11-18) charges €10 for
+1 pack and €25 for 2–5; "Webshop" / "Website" are defined as urosystem.com addresses; the Terms
+say prices are exclusive of shipping "(EXW)" yet deliveries are "DDU". *Settled:* Dawa Medical
+LLC stays the US shipping partner named in the Shipping and Privacy policies (owner direction
+2026-11-26), although urosystem.kit1's partner page swapped Dawa for Apex on 2026-11-12.
 
 **Ink and display type (`layout.css`).** `--ink` / `--ink-soft` / `--ink-mute` are the canvas's
 three petrol inks (navy-900 at 100 / 88 / 72% in white: 11.9 / 8.4 / 5.2:1 on white, 11.4 / 8.0 / 4.9:1 on the mist-15 band — measured 2026-11-18); dark mode
@@ -1078,14 +1107,14 @@ display line, facts with brand-teal ticks, the first-pack offer card (blush, hea
 sample-kit card under it (`.accent-clinician`, aqua ring, `accent-pill` button → `contactAbout('sample')`;
 2026-11-24), and the purchase
 card: the product photo with the adapter at the frame's centre and the syringe cut off by the
-right edge (2026-11-24), price + the European VAT line (€99 + 27%), pack stepper (1–5, `<output aria-live>`), subtotal
+right edge (2026-11-24), price + the VAT line — visitors from the EU see the pack price **and the shipping rates** (here and in `ShopInfo`'s shipping table) with 27% VAT included (€125.73, "incl. 27% VAT (€99 + VAT)"; shipping €12.70 / €31.75), everyone else the net prices with "+ 27% VAT in the EU" (2026-11-26; one helper, `shownPrice()` in `shop.ts`, computes every shown price; the country is Netlify's geolocation, read in `routes/shop/+page.server.ts` with the EU list in `lib/server/eu.ts`; the page is sent `cache-control: private, no-store`; in `vite dev`, `/shop?country=HU` simulates a country), pack stepper (1–5, `<output aria-live>`), subtotal
 and the order's shipping (€10 for 1 pack, €25 for 2–5) **before** the checkout button, accepted cards (the blush nudge back to the offer was removed 2026-11-24). "Continue to secure checkout"
 opens the Shopify cart permalink of the old shop's product (`ify.urosystem.com/cart/
 39737392300192:<packs>`) in the same tab. `ShopInfo` — shipping cost, delivery time, and right of
-withdrawal **with** "Manage my orders" (`shop.urosystem.com`) in one card, then two equal link
+withdrawal (30 days, including the EU's 14) **with** "Go to my orders" (`shop.urosystem.com`, whose "Withdraw from order" button withdraws an order) in one card, then two equal link
 cards: the Support Center and "For distributors" (`/partners`, `.accent-distributor`), which
 replaced the old B2B text (task list rows 4–5). Every fact is sourced in the header comment of
-`shop.ts`, with the owner's decisions of 2026-11-18 (Shopify checkout stays, 27% VAT in Europe,
+`shop.ts`, with the owner's decisions of 2026-11-18 (Shopify checkout stays, 27% VAT in the EU, shown included in product and shipping prices for EU visitors since 2026-11-26,
 shipping €10 / €25, at most 5 packs).
 
 **`/support` — the Support Center (`src/lib/components/support/`, copy in

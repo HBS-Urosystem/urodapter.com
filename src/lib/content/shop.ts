@@ -12,7 +12,10 @@
 //
 // Owner decisions 2026-11-18 (client task list row 3):
 //   · checkout stays the Shopify buy link (the cart permalink below);
-//   · the €99 pack price is without VAT — in Europe 27% VAT is added;
+//   · the €99 pack price is without VAT — in the EU 27% VAT is added;
+//     owner direction 2026-11-26: visitors from the EU see the pack price and
+//     the shipping rates with the 27% included (€125.73, €12.70, €31.75); the
+//     country comes from Netlify geolocation in src/routes/shop/+page.server.ts;
 //   · shipping is €10 for 1 pack and €25 for 2–5 packs (1 pack = 10 adapters),
 //     which replaced the old per-region rates (€9.50 / €10.00);
 //   · at most 5 packs per order.
@@ -21,6 +24,15 @@ import { resolve } from '$app/paths';
 import { contactAbout, firstPackContactHref, supportHref } from '$lib/content/site';
 
 const tick = 'm4.5 12.75 6 6 9-13.5'; // heroicons: check
+
+/** EU VAT rate (owner directions 2026-11-18, 2026-11-26). */
+export const VAT_RATE = 0.27;
+
+/** The price a visitor sees, in euros: the net price for visitors outside the
+ *  EU, the net price + 27% VAT for EU visitors (pack price and shipping alike).
+ *  Computed in cents, so €99 → €125.73 and €10 → €12.70 exactly. */
+export const shownPrice = (net: number, eu: boolean): number =>
+	eu ? Math.round(net * 100 * (1 + VAT_RATE)) / 100 : net;
 
 export const shop = {
 	eyebrow: 'Webshop',
@@ -67,9 +79,10 @@ export const shop = {
 		pricePerPack: 99,
 		adaptersPerPack: 10,
 		perPack: 'per pack',
-		/** Europe: +27% VAT on the pack price (owner direction 2026-11-18). */
-		vatRate: 0.27,
-		vatNote: (perPackWithVat: string) => `+ 27% VAT in Europe (${perPackWithVat} per pack)`,
+		/** Under the price for visitors outside the EU: the net price is shown. */
+		vatNote: (perPackWithVat: string) => `+ 27% VAT in the EU (${perPackWithVat} per pack)`,
+		/** Under the price for visitors from the EU: the price shown includes VAT. */
+		vatIncludedNote: (perPackNet: string) => `incl. 27% VAT (${perPackNet} + VAT)`,
 		quantityLabel: 'Number of packs',
 		fewer: 'One pack fewer',
 		more: 'One pack more',
@@ -83,7 +96,9 @@ export const shop = {
 			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 25 }
 		],
 		appliesNote: ' — applies to your order',
-		pricesNote: 'Prices exclude VAT. For orders within Europe, 27% VAT is added.',
+		pricesNote: 'Prices exclude VAT. For orders within the EU, 27% VAT is added.',
+		/** EU visitors: the pack price and the shipping rates include VAT. */
+		pricesNoteEu: 'Prices include 27% VAT.',
 		checkout: 'Continue to secure checkout',
 		/** Shopify cart permalink: goes straight to checkout with `packs` in the cart. */
 		checkoutHref: (packs: number) => `https://ify.urosystem.com/cart/39737392300192:${packs}`,
@@ -102,11 +117,13 @@ export const shop = {
 			heading: 'Shipping cost',
 			// heroicons: truck
 			icon: 'M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12',
+			/** Net prices; EU visitors see them with VAT (`shownPrice`). */
 			rows: [
-				{ label: '1 pack (10 adapters)', value: '€10.00' },
-				{ label: '2–5 packs', value: '€25.00' }
+				{ label: '1 pack (10 adapters)', price: 10 },
+				{ label: '2–5 packs', price: 25 }
 			],
-			note: 'Per order, sent out by registered priority mail. Up to 5 packs per order.'
+			note: 'Per order, sent out by registered priority mail. Up to 5 packs per order.',
+			noteEu: 'Prices include 27% VAT.'
 		},
 		delivery: {
 			heading: 'Delivery time',
@@ -122,17 +139,24 @@ export const shop = {
 				},
 				{ label: 'Other countries', value: '15 days' }
 			],
-			note: 'Estimated by the customer’s country. For information only; may differ in certain cases.'
+			// Calendar days (owner, 2026-11-28; legal evaluation sheet, row S03).
+			note: 'Estimated in calendar days, by the customer’s country. For information only; may differ in certain cases.'
 		},
 		withdrawal: {
 			heading: 'Right of withdrawal',
 			// heroicons: arrow-uturn-left
 			icon: 'M9 15 3 9m0 0 6-6M3 9h12a6 6 0 0 1 0 12h-3',
-			body: 'EU consumers have the right to withdraw from a distance purchase within 14 days without giving any reason, in accordance with EU Directive 2023/2673.',
+			// Owner decision 2026-11-26: 30 days for every customer, which includes
+			// the EU's statutory 14 days (Directive 2011/83/EU; 2023/2673 only added
+			// the withdrawal button). The Shopify customer account's button reads
+			// "Withdraw from order" (owner, 2026-11-28); wording of the note and the
+			// link label: owner, 2026-11-28 (legal evaluation sheet, row T11). The
+			// label avoids "open … account", which reads as signing up for one.
+			body: 'You can withdraw from your order within 30 days of receiving it, without giving any reason. For consumers in the EU, this includes the statutory 14-day right of withdrawal (Directive 2011/83/EU).',
 			// The button is how a customer withdraws, so it sits in this card
 			// (owner direction 2026-11-18).
-			note: 'To withdraw from an order, or to check its status, open it in Manage my orders.',
-			link: { label: 'Manage my orders', href: 'https://shop.urosystem.com' }
+			note: 'To withdraw, open the order in your customer account and choose Withdraw from order. To check the status of an order, open it there as well.',
+			link: { label: 'Go to my orders', href: 'https://shop.urosystem.com' }
 		},
 		questions: {
 			title: 'Questions before or after you order?',

@@ -1,15 +1,26 @@
 <script lang="ts">
-  import { shop } from '$lib/content/shop';
+  import { shop, shownPrice } from '$lib/content/shop';
   import productImage from '$lib/assets/product_features.png?enhanced';
+
+  /** `eu`: the visitor is in the EU (Netlify geolocation, routes/shop/+page.server.ts),
+   *  so the pack price and the shipping rates are shown with the 27% VAT included. */
+  let { eu = false }: { eu?: boolean } = $props();
 
   const { buy, firstPack, clinicians } = shop;
 
   let packs = $state(1);
 
   const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
-  const euroWhole = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
-  const subtotal = $derived(euro.format(packs * buy.pricePerPack));
-  const perPackWithVat = euro.format(buy.pricePerPack * (1 + buy.vatRate));
+  // Whole euros only when the price has no cents (€99), else €125.73.
+  const euroShort = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
+  const packPrice = $derived(shownPrice(buy.pricePerPack, eu));
+  // In cents, so the subtotal has no float error (3 × €125.73 = €377.19).
+  const subtotal = $derived(euro.format((packs * Math.round(packPrice * 100)) / 100));
+  const priceNote = $derived(
+    eu
+      ? buy.vatIncludedNote(euroShort.format(buy.pricePerPack))
+      : buy.vatNote(euro.format(shownPrice(buy.pricePerPack, true)))
+  );
   const checkoutHref = $derived(buy.checkoutHref(packs));
 
   const stepClass =
@@ -128,10 +139,10 @@
         </div>
         <div class="flex flex-col items-end gap-1">
           <p class="flex items-baseline gap-1.5 text-(--ink)">
-            <span class="text-[40px] leading-none font-bold tracking-[-0.02em]">{euroWhole.format(buy.pricePerPack)}</span>
+            <span class="text-[40px] leading-none font-bold tracking-[-0.02em]">{euroShort.format(packPrice)}</span>
             <span class="text-[15px] text-(--ink-mute)">{buy.perPack}</span>
           </p>
-          <p class="text-sm text-(--ink-mute)">{buy.vatNote(perPackWithVat)}</p>
+          <p class="text-sm text-(--ink-mute)">{priceNote}</p>
         </div>
       </div>
 
@@ -166,10 +177,10 @@
           <dt class={applies ? 'text-(--ink-soft)' : 'text-(--ink-mute)'}>
             {rate.label}{#if applies}<span class="sr-only">{buy.appliesNote}</span>{/if}
           </dt>
-          <dd class="text-right tabular-nums {applies ? 'text-(--ink)' : 'text-(--ink-mute)'}">{euro.format(rate.price)}</dd>
+          <dd class="text-right tabular-nums {applies ? 'text-(--ink)' : 'text-(--ink-mute)'}">{euro.format(shownPrice(rate.price, eu))}</dd>
         {/each}
       </dl>
-      <p class="-mt-3 text-sm leading-normal text-(--ink-mute)">{buy.pricesNote}</p>
+      <p class="-mt-3 text-sm leading-normal text-(--ink-mute)">{eu ? buy.pricesNoteEu : buy.pricesNote}</p>
 
       <!-- Leaves the site for the Shopify checkout of urosystem.com: same tab,
            `rel="external"` so SvelteKit's router hands it to the browser. -->

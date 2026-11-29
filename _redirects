@@ -4,3 +4,8 @@
 
 # The short contact address → the "Help and Contact" section of the Support Center.
 /contact    /support#contact    301
+
+# The legal documents' addresses on the old site, which had an /en/ prefix too.
+/en/privacy-policy      /privacy-policy      301
+/en/terms-of-service    /terms-of-service    301
+/en/shipping-policy     /shipping-policy     301
