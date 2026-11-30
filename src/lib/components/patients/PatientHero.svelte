@@ -30,16 +30,23 @@
       <!-- The patient page's blob (the NextSteps / closing-band shape) behind the
            product, so the pale product does not melt into the sofa. It runs off
            the photo's top-left corner and is cut off there by the frame's
-           overflow-hidden (owner direction 2026-11-30). It still covers the whole
-           product: the smallest ellipse around the product as shown (flipped,
-           −6°) is 26° off horizontal, 1.5 : 1, centred at 50% / 53% of this box;
-           ×1.25 → 161% × 131%, centred at 34% / 50% (down and left of the
-           product, owner direction 2026-12-01), every product pixel ≥ 9% inside
-           it. Colour: navy-900 at 60% — translucent (owner direction 2026-12-01),
-           the photo shows through, the cream product still stands out. Fixed in
-           both schemes, because it sits on the photo. No drop shadow. -->
+           overflow-hidden (owner direction 2026-11-30). Shape as on ReadMoreCard
+           (240 × 200px): unrotated, 1.2 : 1 (owner direction 2026-12-01). Large,
+           so only part of its arc shows (≈ 61% of the blob is inside the
+           photo): 190% × 193.75% of this box, centred at 24.5% / 44.25% —
+           halfway between the first size, 152% × 155% at 38% / 58%, and the
+           228% × 232.5% at 11% / 30.5% tried after it (owner direction
+           2026-12-01). Then squashed 20% along its bottom-left → top-right
+           diagonal (owner direction 2026-12-01): rotate(−45°) scaleX(0.8)
+           rotate(45°) — the other diagonal is unchanged. Then nudged right and
+           up by 5% / 5% of this box, to 29.5% / 39.25% (owner direction
+           2026-12-01). It still covers the whole product (as shown: flipped,
+           −6°), every pixel ≥ 11% inside it. Re-measure if the product
+           image changes. Colour: --brand-ink, the "UroDapter®" title's colour in
+           both schemes (#096b6e light, aqua #6fc6ca dark), opaque (owner
+           direction 2026-12-01). No drop shadow. -->
       <div class="absolute left-[3%] top-[3%] w-[24%]">
-        <div aria-hidden="true" class="absolute left-[34%] top-[50%] w-[161%] h-[131%] -translate-1/2 rotate-[26deg] rounded-[52%_48%_44%_56%/56%_44%_56%_44%] bg-navy-900/60"></div>
+        <div aria-hidden="true" class="absolute left-[29.5%] top-[39.25%] w-[190%] h-[193.75%] -translate-1/2 [transform:rotate(-45deg)_scaleX(0.8)_rotate(45deg)] rounded-[52%_48%_44%_56%/56%_44%_56%_44%] bg-(--brand-ink)"></div>
         <enhanced:img
           src={product}
           alt={hero.productAlt}

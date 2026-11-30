@@ -1225,24 +1225,36 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
 **Patient page (`/patients`, canvas "Páciens oldal" board).** `accent-patient` on a white page
 with the light header. `PatientHero` (eyebrow, "UroDapter®", the docx headline as the
 `display-light` line, the docx intro; the sofa photo `patient-hero.jpg` with the product shot and
-an Edit K. quote card overlapping it). The product shot sits on a **navy-900 blob** — the
+an Edit K. quote card overlapping it). The product shot sits on a **blob in the title's colour** — the
 patient page's organic shape (`rounded-[52%_48%_44%_56%/56%_44%_56%_44%]`, as on the NextSteps
 card and the closing band) — and has **no drop shadow** (owner direction 2026-11-30): the pale
 product melted into the sofa, and the old shadow pointed upward anyway, because the
 `-scale-y-100` flip also flips a `drop-shadow` on the same element. **The blob covers the whole
 product** — a first, smaller powder blob left the product's ends hanging over the sofa, where
-they melted in again. Its size is measured from the PNG's alpha: the smallest ellipse around the
-product as shown (flipped, −6°) is 26° off horizontal, centred at 50% / 53% of the product box,
-1.5 : 1. Since 2026-11-30 the product sits higher (`left-[3%] top-[3%]`, was 4% / 12%) and the
-blob **runs off the photo's top-left corner and is cut off at its rounded edge**: the ellipse
-×1.25 (`w-[161%] h-[131%]`, `rotate-[26deg]`), centred at 34% / 50% of the product box (moved
-down and left from 44% / 36% on 2026-12-01), every product pixel ≥ 9% inside it. Since
-2026-12-01 it is **translucent, navy-900/60**: the photo shows through, the cream product still
-stands out. The photo's frame (`relative overflow-hidden rounded-[28px]`,
-the photo's own radius) does the cutting; the quote card is its sibling, so it still overlaps the
-photo. Re-measure if the product image changes. Colour: navy-900, the patient deep colour — the highest contrast with the cream
-product in the palette (≈ 9.7 : 1 when opaque; powder was ≈ 1.8 : 1), now at 60%; fixed in both
-schemes, because it sits on the photo. *The photo is AI-generated:* since
+they melted in again. **Shape as on `ReadMoreCard`** (its 240 × 200px blob): unrotated,
+1.2 : 1 (owner direction 2026-12-01; it was a 1.5 : 1 oval turned 26° along the product before).
+Since 2026-11-30 the product sits higher (`left-[3%] top-[3%]`, was 4% / 12%) and the blob
+**runs off the photo's top-left corner and is cut off at its rounded edge**. It is large, so
+only part of its arc shows (owner direction 2026-12-01; ≈ 61% of the blob is inside the photo):
+`w-[190%] h-[193.75%]` of the product box, centred at 24.5% / 44.25%. Reached by halving twice:
+the first size was 152% × 155% at 38% / 58% (86% inside), a 2× trial 304% × 310% at −16% / 3%
+(27%), then the midpoint 228% × 232.5% at 11% / 30.5% (44%), then the midpoint of that and the
+first size. Then **squashed 20% along its bottom-left → top-right diagonal** (owner direction
+2026-12-01) with `[transform:rotate(-45deg)_scaleX(0.8)_rotate(45deg)]` — computed
+`matrix(0.9, 0.1, 0.1, 0.9)`; the top-left → bottom-right diagonal is unchanged, and Tailwind's
+`-translate-1/2` (the separate `translate` property) still centres it. Measured from the product
+PNG's alpha (as shown: flipped, −6°). Last, nudged right and up by 5% / 5% of the product box
+to **29.5% / 39.25%** (owner direction 2026-12-01): every product pixel is ≥ 11% inside it. Growing the blob from a fixed bottom-right corner alone leaves the product's far
+end off it — a larger ellipse pulls its arc *away* from its box's corner — so check coverage
+whenever the size changes. The photo's
+frame (`relative overflow-hidden rounded-[28px]`, the photo's own radius) does the cutting; the
+quote card is its sibling, so it still overlaps the photo. Re-measure if the product image
+changes. **Colour: `bg-(--brand-ink)`, opaque** (owner direction 2026-12-01) — the
+"UroDapter®" title's colour in both schemes: `#096b6e` light, aqua `#6fc6ca` dark. Unlike the
+label, it follows the scheme, so it always matches the title beside it. It went opaque powder →
+opaque navy-900 → navy-900/60 → powder/60 → powder/80 (half the transparency) → aqua/80 →
+opaque aqua → `--brand-ink` on 2026-11-30/12-01; the owner chose a brand tint over the
+higher-contrast navy. *The photo is AI-generated:* since
 2026-11-30 it carries an "AI-generated image" pill turned 90° (`writing-mode: vertical-rl`,
 reads top to bottom) in the bottom-right corner (`navy-950/45`, white 11px — fixed colours, it
 sits on the photo). **45% is the minimum that keeps the text at 4.5:1:** measured on the lightest
