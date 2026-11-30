@@ -63,6 +63,14 @@
         <h3 class="text-[21px] leading-tight font-semibold text-(--ink)">{info.withdrawal.heading}</h3>
         <p class="leading-relaxed text-(--ink-soft)">{info.withdrawal.body}</p>
         <p class="text-[15px] leading-normal text-(--ink-mute)">{info.withdrawal.note}</p>
+        <p class="text-[15px] leading-normal text-(--ink-mute)">
+          {info.withdrawal.details.before}<a
+            href={info.withdrawal.details.href}
+            class="font-semibold text-(--brand-ink) underline underline-offset-2 decoration-(--brand-ink)/40 hover:decoration-(--brand-ink)
+                   rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
+            >{info.withdrawal.details.label}</a
+          >.
+        </p>
         <a
           href={info.withdrawal.link.href}
           target="_blank"

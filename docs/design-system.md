@@ -1081,12 +1081,21 @@ hidden Browser pane `scroll` events and `requestAnimationFrame` don't fire — d
 No `use:reveal`: reference text. Web and e-mail addresses break anywhere (`overflow-wrap:anywhere`)
 so none can widen the page at 375px. The footer's legal links and the contact form's
 "privacy policy" link use `legalDocs`; `_redirects` sends the old `/en/…` addresses here.
-**Known mismatches the client has to settle** (the wording was not touched): the Shipping Policy
-lists €9.50 / €10.00 per-region rates, while the Shop (owner decision 2026-11-18) charges €10 for
-1 pack and €25 for 2–5; "Webshop" / "Website" are defined as urosystem.com addresses; the Terms
-say prices are exclusive of shipping "(EXW)" yet deliveries are "DDU". *Settled:* Dawa Medical
-LLC stays the US shipping partner named in the Shipping and Privacy policies (owner direction
-2026-11-26), although urosystem.kit1's partner page swapped Dawa for Apex on 2026-11-12.
+**Revised texts (2026-11-30).** The three documents now carry the accepted changes of the legal
+evaluation sheet, `docs/jogi-dokumentumok-ertekeles.xlsx` (rows P01–P18, T01–T24, S01–S11; each
+change is tagged with its row in `legal.ts`). The earlier mismatches (per-region shipping rates,
+urosystem.com as "Webshop", "(EXW)" vs "DDU") are gone with them. Each document has an
+`effective` line under the title ("Effective from …"): the day the changes go live. The Purposes
+table of the Privacy Policy (row P05) is a list of purposes, each with a term list (Personal data /
+Legal basis / Retention period) — no table, so nothing scrolls sideways at 375px. Outside
+`legal.ts`: the contact form's consent checkbox reads as on app.urodapter.com (row P04); the Shop's
+purchase card has a separate order-consent checkbox before the checkout (row P05: order data may
+reveal health data, GDPR Art. 9(2)(a)) — not ticked by default; until it is ticked the checkout is
+a disabled button with a hint under the checkbox; the cart permalink then carries the cart
+attribute `Health data consent = yes`, which Shopify keeps on the cart (checked in `cart.js`,
+2026-11-30); the Shop's withdrawal card links to the Terms' "Returns and Right of Withdrawal"
+section (row R11). Pending: the Dawa transfer-safeguard sentence (row P10) goes in when the SCC
+with Dawa is signed — wording in the `legal.ts` header.
 
 **Ink and display type (`layout.css`).** `--ink` / `--ink-soft` / `--ink-mute` are the canvas's
 three petrol inks (navy-900 at 100 / 88 / 72% in white: 11.9 / 8.4 / 5.2:1 on white, 11.4 / 8.0 / 4.9:1 on the mist-15 band — measured 2026-11-18); dark mode
@@ -1107,7 +1116,7 @@ display line, facts with brand-teal ticks, the first-pack offer card (blush, hea
 sample-kit card under it (`.accent-clinician`, aqua ring, `accent-pill` button → `contactAbout('sample')`;
 2026-11-24), and the purchase
 card: the product photo with the adapter at the frame's centre and the syringe cut off by the
-right edge (2026-11-24), price + the VAT line — visitors from the EU see the pack price **and the shipping rates** (here and in `ShopInfo`'s shipping table) with 27% VAT included (€125.73, "incl. 27% VAT (€99 + VAT)"; shipping €12.70 / €31.75), everyone else the net prices with "+ 27% VAT in the EU" (2026-11-26; one helper, `shownPrice()` in `shop.ts`, computes every shown price; the country is Netlify's geolocation, read in `routes/shop/+page.server.ts` with the EU list in `lib/server/eu.ts`; the page is sent `cache-control: private, no-store`; in `vite dev`, `/shop?country=HU` simulates a country), pack stepper (1–5, `<output aria-live>`), subtotal
+right edge (2026-11-24), price + the VAT line — visitors from the EU see the pack price **and the shipping rates** (here and in `ShopInfo`'s shipping table) with 27% VAT included (€133.35, "incl. 27% VAT (€105 + VAT)" — pack price €105 since 2026-11-30, €99 before; shipping €12.70 / €31.75), everyone else the net prices with "+ 27% VAT in the EU" (2026-11-26; one helper, `shownPrice()` in `shop.ts`, computes every shown price; the country is Netlify's geolocation, read in `routes/shop/+page.server.ts` with the EU list in `lib/server/eu.ts`; the page is sent `cache-control: private, no-store`; in `vite dev`, `/shop?country=HU` simulates a country), pack stepper (1–5, `<output aria-live>`), subtotal
 and the order's shipping (€10 for 1 pack, €25 for 2–5) **before** the checkout button, accepted cards (the blush nudge back to the offer was removed 2026-11-24). "Continue to secure checkout"
 opens the Shopify cart permalink of the old shop's product (`ify.urosystem.com/cart/
 39737392300192:<packs>`) in the same tab. `ShopInfo` — shipping cost, delivery time, and right of

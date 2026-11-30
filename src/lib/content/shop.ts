@@ -12,9 +12,11 @@
 //
 // Owner decisions 2026-11-18 (client task list row 3):
 //   · checkout stays the Shopify buy link (the cart permalink below);
-//   · the €99 pack price is without VAT — in the EU 27% VAT is added;
+//   · the pack price is without VAT — in the EU 27% VAT is added; it is
+//     €105 since 2026-11-30 (owner direction, matching the Shopify product
+//     price), €99 before;
 //     owner direction 2026-11-26: visitors from the EU see the pack price and
-//     the shipping rates with the 27% included (€125.73, €12.70, €31.75); the
+//     the shipping rates with the 27% included (€133.35, €12.70, €31.75); the
 //     country comes from Netlify geolocation in src/routes/shop/+page.server.ts;
 //   · shipping is €10 for 1 pack and €25 for 2–5 packs (1 pack = 10 adapters),
 //     which replaced the old per-region rates (€9.50 / €10.00);
@@ -22,6 +24,7 @@
 
 import { resolve } from '$app/paths';
 import { contactAbout, firstPackContactHref, supportHref } from '$lib/content/site';
+import { privacyHref, withdrawalTermsHref } from '$lib/content/legal';
 
 const tick = 'm4.5 12.75 6 6 9-13.5'; // heroicons: check
 
@@ -30,7 +33,7 @@ export const VAT_RATE = 0.27;
 
 /** The price a visitor sees, in euros: the net price for visitors outside the
  *  EU, the net price + 27% VAT for EU visitors (pack price and shipping alike).
- *  Computed in cents, so €99 → €125.73 and €10 → €12.70 exactly. */
+ *  Computed in cents, so €105 → €133.35 and €10 → €12.70 exactly. */
 export const shownPrice = (net: number, eu: boolean): number =>
 	eu ? Math.round(net * 100 * (1 + VAT_RATE)) / 100 : net;
 
@@ -76,7 +79,7 @@ export const shop = {
 		imageAlt: 'The UroDapter device: a small conical syringe adapter with a short rounded tip',
 		heading: 'UroDapter® · pack of 10',
 		seller: 'Sold by UroSystem Zrt.',
-		pricePerPack: 99,
+		pricePerPack: 105,
 		adaptersPerPack: 10,
 		perPack: 'per pack',
 		/** Under the price for visitors outside the EU: the net price is shown. */
@@ -99,9 +102,23 @@ export const shop = {
 		pricesNote: 'Prices exclude VAT. For orders within the EU, 27% VAT is added.',
 		/** EU visitors: the pack price and the shipping rates include VAT. */
 		pricesNoteEu: 'Prices include 27% VAT.',
+		/** Legal evaluation sheet, row P05 (lawyer's answer 2026-11-30): the order data may
+		 *  reveal health data, so the order needs the customer's explicit consent
+		 *  (GDPR Art. 9(2)(a)). Separate checkbox, not ticked by default; the
+		 *  checkout button works only once it is ticked. */
+		consent: {
+			before: 'I explicitly consent to UroSystem Zrt. processing my order data, which may reveal information about my health, to fulfil my order, as described in the ',
+			link: 'Privacy Policy',
+			after: '.',
+			href: privacyHref
+		},
+		consentHint: 'Tick the box above to continue to the checkout.',
 		checkout: 'Continue to secure checkout',
-		/** Shopify cart permalink: goes straight to checkout with `packs` in the cart. */
-		checkoutHref: (packs: number) => `https://ify.urosystem.com/cart/39737392300192:${packs}`,
+		/** Shopify cart permalink: goes straight to checkout with `packs` in the cart.
+		 *  The consent is recorded on the order as a cart attribute (row P05); whether
+		 *  it shows on the order in Shopify has to be checked with a test order. */
+		checkoutHref: (packs: number) =>
+			`https://ify.urosystem.com/cart/39737392300192:${packs}?${encodeURIComponent('attributes[Health data consent]')}=yes`,
 		// heroicons: lock-closed
 		checkoutIcon:
 			'M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z',
@@ -156,7 +173,9 @@ export const shop = {
 			// The button is how a customer withdraws, so it sits in this card
 			// (owner direction 2026-11-18).
 			note: 'To withdraw, open the order in your customer account and choose Withdraw from order. To check the status of an order, open it there as well.',
-			link: { label: 'Go to my orders', href: 'https://shop.urosystem.com' }
+			link: { label: 'Go to my orders', href: 'https://shop.urosystem.com' },
+			// Legal evaluation sheet, row R11: the full terms are in the Terms of Service.
+			details: { before: 'Details: ', label: 'Terms of Service, Returns and Right of Withdrawal', href: withdrawalTermsHref }
 		},
 		questions: {
 			title: 'Questions before or after you order?',

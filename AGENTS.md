@@ -51,7 +51,8 @@ canvas — design system §15. Site chrome copy lives in `src/lib/content/site.t
 footer); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
 `/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`; rendered per request: `routes/shop/+page.server.ts` reads the visitor's country from Netlify geolocation and EU visitors see the pack price and shipping with 27% VAT via `shownPrice()` in `content/shop.ts`, EU list in `lib/server/eu.ts`),
 `/privacy-policy`, `/terms-of-service`, `/shipping-policy` (one `components/legal/LegalPage`,
-verbatim text in `content/legal.ts`, design system §15), `/support` (`components/support/`, `content/support.ts`; contact form = Netlify Forms via
+text in `content/legal.ts`, revised 2026-11-30 from `docs/jogi-dokumentumok-ertekeles.xlsx` — row numbers in its comments;
+the Shop's order-consent checkbox and the contact form's consent text belong to it; design system §15), `/support` (`components/support/`, `content/support.ts`; contact form = Netlify Forms via
 `static/__forms.html`; `/contact` redirects there via the root `_redirects` file, Netlify only;
 `/support#tips-inside` opens and scrolls to the Tips & Tricks "What's inside" panel — an `$effect`
 on `page.url.hash` in `support/UsingSection.svelte`, since the hidden panel can't be scrolled to). Home (`/`) is rebuilt too: `components/home/HomeHero`, `HomeWhyItMatters`,

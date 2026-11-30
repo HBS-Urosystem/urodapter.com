@@ -124,7 +124,11 @@
     <SiteHeader variant="page" />
     <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-10 sm:pb-14 flex flex-col gap-6">
       <span class="eyebrow self-start">{legalChrome.eyebrow}</span>
-      <h1 class="display-light text-balance">{doc.title}</h1>
+      <div class="flex flex-col gap-3">
+        <h1 class="display-light text-balance">{doc.title}</h1>
+        <!-- When the document took effect (legal evaluation sheet, rows P18, T04, S11). -->
+        <p class="text-[15px] leading-normal text-(--ink-soft)">{doc.effective}</p>
+      </div>
       <nav aria-label={legalChrome.docsLabel}>
         <ul class="flex flex-wrap gap-2.5">
           {#each legalDocs as other (other.href)}

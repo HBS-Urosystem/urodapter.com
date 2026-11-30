@@ -798,7 +798,14 @@ export const contact = {
 		medical: 'UroDapter – Medical Question',
 		sample: 'Free Sample Kit Request'
 	} as Record<string, string>,
-	privacy: { before: 'I’ve read and accept the ', link: 'privacy policy', after: '.', href: siteFooter.legal.links[0].href },
+	// Legal evaluation sheet, row P04 (wording of the app.urodapter.com contact form): one
+	// explicit consent, health data included; required and not ticked by default.
+	privacy: {
+		before: 'I explicitly consent to UroSystem Zrt. processing the data I give in this form, including any information about my health, to answer my message, as described in the ',
+		link: 'Privacy Policy',
+		after: '.',
+		href: siteFooter.legal.links[0].href
+	},
 	required: 'Required field',
 	submit: 'Send message',
 	sending: 'Sending…',

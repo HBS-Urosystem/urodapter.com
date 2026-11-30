@@ -9,12 +9,14 @@
   const { buy, firstPack, clinicians } = shop;
 
   let packs = $state(1);
+  /** The explicit consent to processing the order data (legal evaluation sheet, row P05). */
+  let consented = $state(false);
 
   const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' });
-  // Whole euros only when the price has no cents (€99), else €125.73.
+  // Whole euros only when the price has no cents (€105), else €133.35.
   const euroShort = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 });
   const packPrice = $derived(shownPrice(buy.pricePerPack, eu));
-  // In cents, so the subtotal has no float error (3 × €125.73 = €377.19).
+  // In cents, so the subtotal has no float error (3 × €133.35 = €400.05).
   const subtotal = $derived(euro.format((packs * Math.round(packPrice * 100)) / 100));
   const priceNote = $derived(
     eu
@@ -23,11 +25,22 @@
   );
   const checkoutHref = $derived(buy.checkoutHref(packs));
 
+  const checkoutClass =
+    'flex items-center justify-center gap-2.5 min-h-14 py-3 leading-snug px-6 rounded-full text-lg font-bold transition-colors ' +
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)';
+
   const stepClass =
     'grid place-items-center size-11 rounded-full transition-colors hover:bg-navy-900/8 dark:hover:bg-white/10 ' +
     'disabled:opacity-35 disabled:hover:bg-transparent disabled:cursor-not-allowed ' +
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)';
 </script>
+
+{#snippet checkoutLabel()}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px]">
+    <path d={buy.checkoutIcon} />
+  </svg>
+  {buy.checkout}
+{/snippet}
 
 <!-- Webshop hero (canvas "Webshop" board): the offer on the left — title,
      display line, facts, the first-pack offer, which shows before anyone
@@ -182,20 +195,41 @@
       </dl>
       <p class="-mt-3 text-sm leading-normal text-(--ink-mute)">{eu ? buy.pricesNoteEu : buy.pricesNote}</p>
 
+      <!-- The order data may reveal health data, so the order needs the
+           customer's explicit consent (row P05): a separate checkbox, not ticked
+           by default. Until it is ticked the checkout is a disabled button and
+           the hint under the checkbox says why. -->
+      <label class="flex items-start gap-3 text-[15px] leading-normal text-(--ink-soft)">
+        <input
+          type="checkbox"
+          bind:checked={consented}
+          aria-describedby={consented ? undefined : 'consent-hint'}
+          class="mt-0.5 size-5 shrink-0 rounded border-mist text-navy-900 focus:ring-(--brand-ink) dark:border-white/30 dark:bg-navy-950"
+        />
+        <span>
+          {buy.consent.before}<a
+            href={buy.consent.href}
+            target="_blank"
+            rel="external noopener noreferrer"
+            class="font-semibold text-(--brand-ink) underline underline-offset-2">{buy.consent.link}<span class="sr-only"> (opens in a new tab)</span></a
+          >{buy.consent.after}
+        </span>
+      </label>
+      {#if !consented}
+        <p id="consent-hint" class="-mt-3 text-sm leading-normal text-(--ink-mute)">{buy.consentHint}</p>
+      {/if}
+
       <!-- Leaves the site for the Shopify checkout of urosystem.com: same tab,
            `rel="external"` so SvelteKit's router hands it to the browser. -->
-      <a
-        href={checkoutHref}
-        rel="external"
-        class="flex items-center justify-center gap-2.5 min-h-14 py-3 leading-snug px-6 rounded-full text-lg font-bold transition-colors
-               bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist
-               focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px]">
-          <path d={buy.checkoutIcon} />
-        </svg>
-        {buy.checkout}
-      </a>
+      {#if consented}
+        <a href={checkoutHref} rel="external" class="{checkoutClass} bg-navy-900 text-white hover:bg-navy-950 dark:bg-white dark:text-navy-950 dark:hover:bg-mist">
+          {@render checkoutLabel()}
+        </a>
+      {:else}
+        <button type="button" disabled class="{checkoutClass} cursor-not-allowed bg-navy-900/35 text-white dark:bg-white/30 dark:text-navy-950">
+          {@render checkoutLabel()}
+        </button>
+      {/if}
       <p class="-mt-2 text-sm leading-normal text-center text-(--ink-mute)">{buy.checkoutNote}</p>
 
       <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2">
