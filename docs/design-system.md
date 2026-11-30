@@ -1225,10 +1225,33 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
 **Patient page (`/patients`, canvas "Páciens oldal" board).** `accent-patient` on a white page
 with the light header. `PatientHero` (eyebrow, "UroDapter®", the docx headline as the
 `display-light` line, the docx intro; the sofa photo `patient-hero.jpg` with the product shot and
-an Edit K. quote card overlapping it). *The photo is AI-generated:* since
-2026-11-30 it carries an "AI-generated image" pill top-left (`navy-950/75`, white 11px — fixed
-colours, it sits on the photo) and the product shot moved from `top-[12%]` to `top-[16%]` so the
-pill clears it at 375px (measured gap 5px). The Gemini sparkle watermark that showed bottom-right
+an Edit K. quote card overlapping it). The product shot sits on a **navy-900 blob** — the
+patient page's organic shape (`rounded-[52%_48%_44%_56%/56%_44%_56%_44%]`, as on the NextSteps
+card and the closing band) — and has **no drop shadow** (owner direction 2026-11-30): the pale
+product melted into the sofa, and the old shadow pointed upward anyway, because the
+`-scale-y-100` flip also flips a `drop-shadow` on the same element. **The blob covers the whole
+product** — a first, smaller powder blob left the product's ends hanging over the sofa, where
+they melted in again. Its size is measured from the PNG's alpha: the smallest ellipse around the
+product as shown (flipped, −6°) is 26° off horizontal, centred at 50% / 53% of the product box,
+1.5 : 1. Since 2026-11-30 the product sits higher (`left-[3%] top-[3%]`, was 4% / 12%) and the
+blob **runs off the photo's top-left corner and is cut off at its rounded edge**: the ellipse
+×1.25 (`w-[161%] h-[131%]`, `rotate-[26deg]`), centred at 34% / 50% of the product box (moved
+down and left from 44% / 36% on 2026-12-01), every product pixel ≥ 9% inside it. Since
+2026-12-01 it is **translucent, navy-900/60**: the photo shows through, the cream product still
+stands out. The photo's frame (`relative overflow-hidden rounded-[28px]`,
+the photo's own radius) does the cutting; the quote card is its sibling, so it still overlaps the
+photo. Re-measure if the product image changes. Colour: navy-900, the patient deep colour — the highest contrast with the cream
+product in the palette (≈ 9.7 : 1 when opaque; powder was ≈ 1.8 : 1), now at 60%; fixed in both
+schemes, because it sits on the photo. *The photo is AI-generated:* since
+2026-11-30 it carries an "AI-generated image" pill turned 90° (`writing-mode: vertical-rl`,
+reads top to bottom) in the bottom-right corner (`navy-950/45`, white 11px — fixed colours, it
+sits on the photo). **45% is the minimum that keeps the text at 4.5:1:** measured on the lightest
+blurred photo pixel behind the label at 375, 480, 640, 768, 1024, 1280 and 1600px; the worst case
+is the sweater at 375/480px (43% needed); 640–1600px need 20–34%. Re-measure if the photo, its
+crop or the label position changes. Below `sm` the quote card covers the photo's whole bottom 4.5rem, so the pill
+sits at `bottom-[5rem]` there and at `bottom-4` from `sm` (measured: clear of the card at 375,
+768 and 1280px). In vertical writing Tailwind v4's `px-*` / `py-*` are logical, so `px-2.5`
+is the padding *along* the text. The Gemini sparkle watermark that showed bottom-right
 at 768 and 1280px was removed from the file by reversing its alpha blend (only the
 2328–2426 × 1230–1325 px box changed); a replacement photo must be checked for the same mark.
 Then → `WhyChoose` (mist-35 band; the old photo + glass-panel

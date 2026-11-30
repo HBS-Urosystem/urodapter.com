@@ -16,7 +16,10 @@
     <p class="max-w-[35rem] text-[clamp(1.0625rem,1.4vw,1.1875rem)] leading-relaxed text-(--ink-soft) text-pretty">{hero.body}</p>
   </div>
   <div class="flex-[1_1_25rem] min-w-0 max-w-[37.5rem] mx-auto">
-    <div class="relative">
+    <!-- overflow-hidden + the photo's radius: the blob is cut off at the photo's
+         rounded edge (owner direction 2026-11-30). Only the photo, the blob, the
+         product and the label are inside; the quote card is a sibling. -->
+    <div class="relative overflow-hidden rounded-[28px]">
       <enhanced:img
         src={photo}
         alt={hero.photoAlt}
@@ -24,17 +27,34 @@
         fetchpriority="high"
         class="block w-full aspect-[3/2] object-cover object-[80%_50%] rounded-[28px]"
       />
-      <!-- top 16% (was 12%, 2026-11-30): leaves room for the disclosure label above it at 375px. -->
-      <div class="absolute left-[4%] top-[16%] w-[24%]">
+      <!-- The patient page's blob (the NextSteps / closing-band shape) behind the
+           product, so the pale product does not melt into the sofa. It runs off
+           the photo's top-left corner and is cut off there by the frame's
+           overflow-hidden (owner direction 2026-11-30). It still covers the whole
+           product: the smallest ellipse around the product as shown (flipped,
+           −6°) is 26° off horizontal, 1.5 : 1, centred at 50% / 53% of this box;
+           ×1.25 → 161% × 131%, centred at 34% / 50% (down and left of the
+           product, owner direction 2026-12-01), every product pixel ≥ 9% inside
+           it. Colour: navy-900 at 60% — translucent (owner direction 2026-12-01),
+           the photo shows through, the cream product still stands out. Fixed in
+           both schemes, because it sits on the photo. No drop shadow. -->
+      <div class="absolute left-[3%] top-[3%] w-[24%]">
+        <div aria-hidden="true" class="absolute left-[34%] top-[50%] w-[161%] h-[131%] -translate-1/2 rotate-[26deg] rounded-[52%_48%_44%_56%/56%_44%_56%_44%] bg-navy-900/60"></div>
         <enhanced:img
           src={product}
           alt={hero.productAlt}
           sizes="150px"
-          class="w-full h-auto -scale-y-100 -rotate-6 drop-shadow-[0_14px_18px_rgba(11,59,84,0.35)]"
+          class="relative w-full h-auto -scale-y-100 -rotate-6"
         />
       </div>
-      <!-- Disclosure label: fixed colours in both schemes, because it sits on the photo. -->
-      <p class="absolute left-2 top-2 sm:left-4 sm:top-4 rounded-full bg-navy-950/75 px-2.5 py-1 text-[11px] font-semibold leading-none text-white">
+      <!-- Disclosure label, turned 90° (vertical-rl reads top to bottom) along the
+           photo's right edge, bottom corner. Below sm the quote card covers the
+           photo's whole bottom 4.5rem, so the label sits just above it there.
+           Fixed colours in both schemes, because it sits on the photo. Background
+           at the lowest opacity that keeps white 11px text at 4.5:1 on the lightest
+           photo pixel behind it, 375–1600px: 43% needed (375/480px, the sweater),
+           45% used. Re-measure if the photo, its crop or the label position changes. -->
+      <p class="absolute right-2 bottom-[5rem] sm:right-4 sm:bottom-4 [writing-mode:vertical-rl] rounded-full bg-navy-950/45 px-2.5 py-1 text-[11px] font-semibold leading-none text-white">
         {hero.photoNote}
       </p>
     </div>
