@@ -48,7 +48,7 @@ audience colour. Full rationale, measurements and the clinician-page caveat: des
 
 **Canvas (2026-11-18):** pages are being rebuilt from the "UroDapter webdesign" Claude Design
 canvas — design system §15. Site chrome copy lives in `src/lib/content/site.ts` (header nav,
-footer); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
+footer, including the footer's image disclosure `siteFooter.imageNote`); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
 `/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`; rendered per request: `routes/shop/+page.server.ts` reads the visitor's country from Netlify geolocation and EU visitors see the pack price and shipping with 27% VAT via `shownPrice()` in `content/shop.ts`, EU list in `lib/server/eu.ts`),
 `/privacy-policy`, `/terms-of-service`, `/shipping-policy` (one `components/legal/LegalPage`,
 text in `content/legal.ts`, revised 2026-11-30 from `docs/jogi-dokumentumok-ertekeles.xlsx` — row numbers in its comments;

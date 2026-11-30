@@ -24,7 +24,8 @@
         fetchpriority="high"
         class="block w-full aspect-[3/2] object-cover object-[80%_50%] rounded-[28px]"
       />
-      <div class="absolute left-[4%] top-[12%] w-[24%]">
+      <!-- top 16% (was 12%, 2026-11-30): leaves room for the disclosure label above it at 375px. -->
+      <div class="absolute left-[4%] top-[16%] w-[24%]">
         <enhanced:img
           src={product}
           alt={hero.productAlt}
@@ -32,6 +33,10 @@
           class="w-full h-auto -scale-y-100 -rotate-6 drop-shadow-[0_14px_18px_rgba(11,59,84,0.35)]"
         />
       </div>
+      <!-- Disclosure label: fixed colours in both schemes, because it sits on the photo. -->
+      <p class="absolute left-2 top-2 sm:left-4 sm:top-4 rounded-full bg-navy-950/75 px-2.5 py-1 text-[11px] font-semibold leading-none text-white">
+        {hero.photoNote}
+      </p>
     </div>
     <figure class="relative -mt-18 ml-4 max-w-[25rem] rounded-[26px] px-6 py-5.5 flex flex-col gap-2.5 bg-white shadow-[0_20px_44px_rgba(11,59,84,0.14)] dark:bg-navy-900 dark:ring-1 dark:ring-white/10 dark:shadow-none">
       <div aria-hidden="true" class="h-6 text-[54px] leading-[0.6] font-bold text-steel dark:text-powder">“</div>

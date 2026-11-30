@@ -61,6 +61,14 @@ export const siteFooter = {
 		productOf: 'UroDapter® is a product of UroSystem Zrt.'
 	},
 	regulatory: 'CE marked · FDA listed · ISO 13485 certified QMS',
+	// Image disclosure (2026-11-30): the people in the site's photos are models
+	// or AI-generated, shown beside real patient and clinician quotes — review of
+	// the people images, rows 1, 2, 4 and 5. "Unless stated otherwise" keeps the
+	// real people out of it: the named video thumbnails and the "Real treatments on
+	// real patients" videos on the Support Center. Pending legal / regulatory
+	// approval of the wording.
+	imageNote:
+		'Unless stated otherwise, photos of people on this website are illustrative and show models or AI-generated images, not the patients or healthcare professionals quoted.',
 	links: [
 		{ label: 'Support Center', href: supportHref },
 		{ label: 'Shop', href: resolve('/shop') },

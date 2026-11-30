@@ -1058,7 +1058,14 @@ because the "product of" line already says what the logo stands for, and a lone 
 after a divider read like a menu heading or a link to a page that does not exist. Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
 (`static/docs/UroDapter_Users_Manual.pdf`, the file the old urosystem.com served). Bottom row:
 the regulatory line and the legal documents — **launch-blocking until the client confirms they
-are current** (task list rows 10, 13–16).
+are current** (task list rows 10, 13–16). Under that row, on every page, one 13px powder line:
+the **image disclosure** (`siteFooter.imageNote`, 2026-11-30) — the people in the site's photos
+are models or AI-generated, not the patients or clinicians quoted. "Unless stated otherwise"
+exempts the real people: the named video thumbnails and the real-life instillation videos. The
+wording awaits legal / regulatory approval. It does **not** replace a disclosure next to a quote
+that sits on a model's photo: a footer line is not "clear and conspicuous" for that quote. Where
+a quote card overlaps a model's photo, the photo carries its own corner label (the patient hero's
+"AI-generated image", `hero.photoNote` in `patients.ts`).
 
 **Legal pages (`/privacy-policy`, `/terms-of-service`, `/shipping-policy`, 2026-11-26).** Until
 2026-11-26 the footer linked to the copies on urosystem.com; now the three documents are pages of
@@ -1218,7 +1225,13 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
 **Patient page (`/patients`, canvas "Páciens oldal" board).** `accent-patient` on a white page
 with the light header. `PatientHero` (eyebrow, "UroDapter®", the docx headline as the
 `display-light` line, the docx intro; the sofa photo `patient-hero.jpg` with the product shot and
-an Edit K. quote card overlapping it) → `WhyChoose` (mist-35 band; the old photo + glass-panel
+an Edit K. quote card overlapping it). *The photo is AI-generated:* since
+2026-11-30 it carries an "AI-generated image" pill top-left (`navy-950/75`, white 11px — fixed
+colours, it sits on the photo) and the product shot moved from `top-[12%]` to `top-[16%]` so the
+pill clears it at 375px (measured gap 5px). The Gemini sparkle watermark that showed bottom-right
+at 768 and 1280px was removed from the file by reversing its alpha blend (only the
+2328–2426 × 1230–1325 px box changed); a replacement photo must be checked for the same mark.
+Then → `WhyChoose` (mist-35 band; the old photo + glass-panel
 headline moved into the hero) → `WaveBridge` → `PatientStories` (arch-cropped
 `closing-hero.jpg` with a blush ring beside the heading) → `WaveBridge` → `EvidenceOutcomes`
 (arch-cropped `research-urologist.jpg`) → `WaveBridge` → `NextSteps` and the closing band (mist

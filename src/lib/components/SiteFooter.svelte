@@ -2,7 +2,7 @@
   import { siteFooter } from '$lib/content/site';
   import UroSystemLogo from '$lib/components/UroSystemLogo.svelte';
 
-  const { company, regulatory, links, ifu, legal } = siteFooter;
+  const { company, regulatory, imageNote, links, ifu, legal } = siteFooter;
 
   const linkClass =
     'inline-flex items-center min-h-11 text-mist underline-offset-4 decoration-mist/40 hover:underline hover:text-white ' +
@@ -60,5 +60,7 @@
         </ul>
       </nav>
     </div>
+    <!-- Image disclosure: one short line on every page, under the regulatory row. -->
+    <p class="mt-4 max-w-3xl text-[13px] leading-normal text-powder">{imageNote}</p>
   </div>
 </footer>

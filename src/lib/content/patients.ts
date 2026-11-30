@@ -43,6 +43,10 @@ export const hero = {
 	// docx: "[Text on top/ top-right of patient hero image]"
 	headline: 'A more comfortable bladder instillation experience',
 	photoAlt: 'A woman relaxing on a sofa at home, looking out of the window with a calm smile',
+	// Corner label on the photo (2026-11-30, people-images review row 1 (c)): the
+	// photo is AI-generated, and the Edit K. quote card overlaps it — the footer's
+	// general image note is too far from the quote to count for this one.
+	photoNote: 'AI-generated image',
 	productAlt: 'The UroDapter syringe adapter',
 	// Patient testimonial (Edit K.; the full text is on the Support Center).
 	quote: {
