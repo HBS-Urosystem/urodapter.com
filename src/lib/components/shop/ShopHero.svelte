@@ -51,7 +51,7 @@
   class="bg-linear-to-b from-mist/35 to-mist/15 dark:from-[#041c29] dark:to-navy-950"
 >
   <div
-    class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20 grid gap-10 lg:gap-16 items-start
+    class="max-w-7xl mx-auto px-5 sm:px-8 hero-top pb-12 sm:pb-20 grid gap-10 lg:gap-16 items-start
            grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))]"
   >
     <div class="flex flex-col gap-6">

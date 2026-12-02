@@ -522,6 +522,14 @@
   color: var(--ink);
 }
 
+/* Hero top spacing — the gap between the site header and a journey hero's
+   eyebrow, shared by the Patients, Clinicians, Distributors, Support and Shop
+   heroes so it does not jump between pages (owner direction 2026-12-02; it was
+   five different values, 24–112px). 40px up to 800px, 64px from 1280px. */
+@utility hero-top {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
 /* Graph paper — the canvas clinician page's evidence band (2026-11-18): mist-15
    ruled every 48px with mist-55 lines; in dark mode the dark band with faint
    white lines. A texture for the "cool", clinical direction only. */

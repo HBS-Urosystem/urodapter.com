@@ -38,9 +38,13 @@
      audience cards overlapping its lower edge (md and up) — the patient card
      warm (blush, a soft blob), the clinician card cool (white, a square
      corner): the two "temperatures" of the brand. Each card carries one
-     quote, which replaced the rotating quotes on the photo. -->
-<section aria-labelledby="h-hero" class="max-w-7xl mx-auto px-5 sm:px-8 pt-[clamp(1.5rem,3vw,2.5rem)] pb-[clamp(3rem,5vw,4.5rem)] flex flex-wrap items-start gap-[clamp(2.5rem,5vw,4rem)]">
-  <div class="flex-[1_1_26rem] min-w-0 flex flex-col items-start gap-6 pt-[clamp(0rem,3vw,2.5rem)]">
+     quote, which replaced the rotating quotes on the photo.
+     Top spacing: the shared hero-top, and the text column starts 3.125rem
+     lower — the 26px eyebrow + 24px gap of the other journey heroes, which
+     this hero has no eyebrow for — so "UroDapter®" sits exactly where it does
+     on every other page (owner direction 2026-12-02). -->
+<section aria-labelledby="h-hero" class="max-w-7xl mx-auto px-5 sm:px-8 hero-top pb-[clamp(3rem,5vw,4.5rem)] flex flex-wrap items-start gap-[clamp(2.5rem,5vw,4rem)]">
+  <div class="flex-[1_1_26rem] min-w-0 flex flex-col items-start gap-6 pt-12.5">
     <h1 class="display-title text-(--brand-ink)!">{hero.title}</h1>
     <h2 id="h-hero" class="display-light -mt-2">{hero.headline}</h2>
     <p class="max-w-[30rem] text-[clamp(1.125rem,1.5vw,1.3125rem)] leading-relaxed text-(--ink-soft) text-pretty">{hero.intro}</p>

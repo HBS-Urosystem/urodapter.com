@@ -1176,10 +1176,35 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   "Send another message", which brings back an empty form with focus on Name. The heading
   takes focus when the card appears, so screen readers announce it. A failed send keeps
   the filled-in form and shows `contact.failed` under the button.
-- **Hero product shot** (2026-12-02): `SupportHero` puts the product shot (220px, flipped and
-  tilted as on the other heroes) where the two bars of the faint plus sign in the top-right
-  corner cross. The plus and the image share one 480px box, so they stay aligned at any width;
-  from `md` (768px) only — below it the crossing falls on the headline.
+- **Hero product shot** (2026-12-02): `SupportHero` puts the product shot (flipped and tilted
+  as on the other heroes) where the two bars of the faint plus sign in the top-right corner
+  cross. The plus and the image share one box, so they stay aligned; at 375–1280px the product
+  touches none of the hero's text. Width: see **Product shot size on the journey heroes** below;
+  the plus is 2.5× the product (`size-[min(19.5rem,calc((100vw-2.5rem)*0.6))]`: 312px, ≈ 200px at
+  375px). It was 480px with a 220px product hidden below 768px, then 320px with a 144px product.
+- **Hero top spacing** (owner direction 2026-12-02): the Patients, Clinicians, Distributors,
+  Support and Shop heroes all start with the `hero-top` utility (`src/routes/layout.css`,
+  `padding-top: clamp(2.5rem, 5vw, 4rem)`): 40px from the header's bottom edge to the eyebrow up
+  to 800px, 64px from 1280px, identical on every page. Before, each hero had its own value
+  (24–112px at the same width). The Patients and Clinicians text columns are **top-aligned**
+  (`items-start`, was `items-center`), because centring them against the photo added another
+  16–48px that depended on the photo's height; the clinician photo stays `self-end` on the band's
+  bottom edge. A new journey hero uses `hero-top` too — never a padding of its own.
+  The **home hero** has no eyebrow, so it uses `hero-top` plus `pt-12.5` on its text column (the
+  26px eyebrow + 24px gap it lacks): "UroDapter®" starts at the same height as on every other
+  page (90px below the header at 375–768px, 114px from 1280px; it was 35–77px).
+  Eyebrow → title is 24px and title → headline 16px on every journey hero: the Distributors
+  hero column uses the same `gap-6` as the others (it was `gap-7`, which put its title and
+  headline 4px lower each), and the Clinicians eyebrow — a rule + caps label without a pill — is
+  `min-h-6.5`, as tall as the pill, so its text sits at the same distance from the header and
+  from the title (header → label text centre 53–77px, label text centre → title 37px).
+- **Product shot size on the journey heroes** (owner direction 2026-12-02): the patient, the
+  Support and the Distributor heroes use the clinician hero's size — 124.8px (24% of its 520px photo column),
+  shrinking in proportion below a 560px viewport, where the column is `100vw − 2.5rem`:
+  `w-[min(7.8rem,calc((100vw-2.5rem)*0.24))]` (≈ 80px at 375px; `sizes="125px"`). On the
+  patient hero this sets the product box, so the blob (sized in % of that box) follows. The
+  clinician hero keeps its own `w-[24%]` of the photo column, so it is smaller (≈ 97px at
+  1024px) where that column is squeezed beside the text.
 - **Deep links into the Support Center** (2026-11-21): `supportAt(section, query?)` in `site.ts`.
   The patient page's story links → `#experience`; "Read all patient testimonials" →
   `?all=1#experience` (expanded); "Learn how to discuss UroDapter" → `#faq` (until a discussion
@@ -1338,7 +1363,11 @@ replaced the image placeholder; `ClinicalValue` now starts at its own heading.
 it says what is coming. `PartnerPage` (`src/lib/components/partners/`; copy in `home.ts`
 `partnerPage`, plus `eyebrow`, `title`, `productAlt`) replaced `AudienceStub` (parked):
 `SiteHeader variant="dark"` on a navy-950 → plum-ink band (100°), then one lilac-10 hero band with
-the UroDapter plus as a lilac-20 decoration, a lilac eyebrow with 8px corners, "UroDapter®" in the
+the UroDapter plus as a lilac-20 decoration with the product shot where its bars cross — the
+Support Center hero's box, sizes and position (owner direction 2026-12-02; see **Product shot
+size on the journey heroes**), only the fill stays lilac; from `sm` the headline stops 11rem
+short of the column's right edge so its lines never run under the product (it did at 768px) —
+a lilac eyebrow with 8px corners, "UroDapter®" in the
 distributor ink, the headline as the `display-light` line, a brand rule and the intro; then two
 cards with 20px corners — the roadmap (white, lilac ring, 14px icon chips) and the B2B
 invitation (`--accent-solid` plum, white 14px-cornered button, the product shot, hidden below

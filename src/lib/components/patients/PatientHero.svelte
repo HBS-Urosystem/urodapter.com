@@ -8,7 +8,7 @@
      product name, the docx headline as the light display line and the docx
      intro; on the right the sofa photo with the product shot over it and a
      patient quote card overlapping its lower-left edge. -->
-<section aria-labelledby="p-hero" class="max-w-7xl mx-auto px-5 sm:px-8 pt-[clamp(1.5rem,4vw,3.5rem)] pb-[clamp(3rem,6vw,5.5rem)] flex flex-wrap items-center gap-[clamp(2.5rem,5vw,4.5rem)]">
+<section aria-labelledby="p-hero" class="max-w-7xl mx-auto px-5 sm:px-8 hero-top pb-[clamp(3rem,6vw,5.5rem)] flex flex-wrap items-start gap-[clamp(2.5rem,5vw,4.5rem)]">
   <div class="flex-[1_1_27.5rem] min-w-0 flex flex-col items-start gap-6">
     <span class="eyebrow">{hero.eyebrow}</span>
     <h1 class="display-title text-(--brand-ink)!">{hero.title}</h1>
@@ -44,13 +44,16 @@
            inside it. Re-measure if the product
            image changes. Colour: --brand-ink, the "UroDapter®" title's colour in
            both schemes (#096b6e light, aqua #6fc6ca dark), opaque (owner
-           direction 2026-12-01). No drop shadow. -->
-      <div class="absolute left-[3%] top-[3%] w-[24%]">
+           direction 2026-12-01). No drop shadow. The box is as wide as the
+           clinician hero's product: 124.8px, shrinking in proportion below a
+           560px viewport, i.e. 24% of (100vw − 2.5rem) (owner direction
+           2026-12-02); the blob is sized from this box, so it follows. -->
+      <div class="absolute left-[3%] top-[3%] w-[min(7.8rem,calc((100vw-2.5rem)*0.24))]">
         <div aria-hidden="true" class="absolute left-[29.5%] top-[39.25%] w-[190%] h-[193.75%] -translate-1/2 [transform:rotate(-45deg)_scaleX(0.75)_rotate(45deg)] rounded-[52%_48%_44%_56%/56%_44%_56%_44%] bg-(--brand-ink)"></div>
         <enhanced:img
           src={product}
           alt={hero.productAlt}
-          sizes="150px"
+          sizes="125px"
           class="relative w-full h-auto -scale-y-100 -rotate-6"
         />
       </div>

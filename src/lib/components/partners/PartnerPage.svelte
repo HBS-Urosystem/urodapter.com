@@ -24,11 +24,26 @@
 
   <main>
     <section aria-labelledby="d-hero" class="relative overflow-hidden bg-lilac/10 dark:bg-[#062536]">
-      <svg viewBox="397 151.5 207 207" aria-hidden="true" class="absolute -right-10 -top-15 size-[460px] fill-lilac/20 dark:fill-lilac/8"><path d={plus} /></svg>
-      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-[clamp(3rem,6vw,6rem)] flex flex-col gap-7">
+      <!-- The plus and the product shot as on the Support Center hero (owner
+           direction 2026-12-02): one box, the product centred where the plus's
+           two bars cross (49.93% / 51.24% of the viewBox), 124.8px wide and
+           shrinking in proportion below a 560px viewport, the plus 2.5× the
+           product. Only the plus's fill stays the distributor's lilac. -->
+      <div class="absolute -right-8 -top-10 size-[min(19.5rem,calc((100vw-2.5rem)*0.6))] sm:-right-10 sm:-top-13">
+        <svg viewBox="397 151.5 207 207" aria-hidden="true" class="size-full fill-lilac/20 dark:fill-lilac/8"><path d={plus} /></svg>
+        <enhanced:img
+          src={product}
+          alt={page.productAlt}
+          sizes="125px"
+          class="absolute left-[49.93%] top-[51.24%] w-[min(7.8rem,calc((100vw-2.5rem)*0.24))] h-auto -translate-1/2 -scale-y-100 -rotate-6 drop-shadow-[0_12px_18px_rgba(11,59,84,0.3)]"
+        />
+      </div>
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8 hero-top pb-[clamp(3rem,6vw,6rem)] flex flex-col gap-6">
         <span class="eyebrow self-start rounded-lg!">{page.eyebrow}</span>
         <h1 class="display-title text-(--accent-ink)!">{page.title}</h1>
-        <h2 id="d-hero" class="display-light -mt-2 max-w-[61.25rem]">{page.heading}</h2>
+        <!-- From sm the headline stops 11rem short of the column's right edge, so
+             its lines never run under the product shot (≈ 150px from that edge). -->
+        <h2 id="d-hero" class="display-light -mt-2 max-w-[61.25rem] sm:max-w-[min(61.25rem,calc(100%-11rem))]">{page.heading}</h2>
         <span aria-hidden="true" class="w-12 h-0.5 rounded-full bg-(--brand-ink)/60"></span>
         <p class="max-w-3xl text-[clamp(1.0625rem,1.4vw,1.25rem)] leading-relaxed text-(--ink-soft) text-pretty">{page.body}</p>
 

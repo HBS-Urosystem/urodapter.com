@@ -14,10 +14,13 @@
      canvas's aqua: aqua on pine is 3.2:1, too low for 13px text. -->
 <div class="bg-pine">
   <SiteHeader variant="dark" />
-  <section aria-labelledby="c-hero" class="max-w-7xl mx-auto px-5 sm:px-8 pt-[clamp(2.5rem,5vw,4.5rem)]">
-    <div class="flex flex-wrap items-center gap-[clamp(2.5rem,5vw,5rem)]">
+  <section aria-labelledby="c-hero" class="max-w-7xl mx-auto px-5 sm:px-8 hero-top">
+    <div class="flex flex-wrap items-start gap-[clamp(2.5rem,5vw,5rem)]">
       <div class="flex-[1_1_30rem] min-w-0 flex flex-col items-start gap-6 pb-[clamp(3rem,6vw,5.5rem)]">
-        <p class="flex items-center gap-3 text-[13px] font-bold tracking-[0.18em] uppercase text-mist">
+        <!-- min-h-6.5: as tall as the pill eyebrow on the other journey heroes, so
+             the label text sits as far from the header and the title as theirs
+             (owner direction 2026-12-02). -->
+        <p class="flex items-center min-h-6.5 gap-3 text-[13px] font-bold tracking-[0.18em] uppercase text-mist">
           <span aria-hidden="true" class="w-10 h-px bg-aqua"></span>{hero.eyebrow}
         </p>
         <h1 class="display-title text-aqua!">{hero.title}</h1>

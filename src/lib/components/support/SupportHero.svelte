@@ -21,22 +21,24 @@
   aria-labelledby="s-hero"
   class="relative overflow-hidden bg-linear-to-b from-mist/35 to-mist/15 dark:from-[#041c29] dark:to-navy-950"
 >
-  <!-- The plus and the product shot share one 480px box, so the product stays
-       centred where the plus's two bars cross: (500.35, 257.57) in the path's
-       coordinates = 49.93% / 51.24% of the viewBox (owner direction 2026-12-02).
-       Re-measure if the path or the viewBox changes. Only from md (768px): below
-       it the crossing falls on the headline and the intro, and the product
-       would cover them. -->
-  <div class="absolute -right-15 -top-20 size-[480px]">
+  <!-- The plus and the product shot share one box, so the product stays centred
+       where the plus's two bars cross: (500.35, 257.57) in the path's coordinates
+       = 49.93% / 51.24% of the viewBox (owner direction 2026-12-02). Re-measure if
+       the path or the viewBox changes. The product is as wide as on the clinician
+       and patient heroes: 124.8px (24% of a 520px photo column), shrinking in
+       proportion below a 560px viewport, i.e. 24% of (100vw − 2.5rem). The plus
+       is 2.5× the product (312px, ≈ 200px at 375px), so the crossing stays clear
+       of the headline at every width (owner direction 2026-12-02). -->
+  <div class="absolute -right-8 -top-10 size-[min(19.5rem,calc((100vw-2.5rem)*0.6))] sm:-right-10 sm:-top-13">
     <svg viewBox="397 151.5 207 207" aria-hidden="true" class="size-full fill-mist/55 dark:fill-white/4"><path d={plus} /></svg>
     <enhanced:img
       src={product}
       alt={supportHero.productAlt}
-      sizes="220px"
-      class="hidden md:block absolute left-[49.93%] top-[51.24%] w-[220px] h-auto -translate-1/2 -scale-y-100 -rotate-6 drop-shadow-[0_18px_24px_rgba(11,59,84,0.3)]"
+      sizes="125px"
+      class="absolute left-[49.93%] top-[51.24%] w-[min(7.8rem,calc((100vw-2.5rem)*0.24))] h-auto -translate-1/2 -scale-y-100 -rotate-6 drop-shadow-[0_12px_18px_rgba(11,59,84,0.3)]"
     />
   </div>
-  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20 flex flex-col gap-6">
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 hero-top pb-12 sm:pb-20 flex flex-col gap-6">
     <span class="eyebrow self-start">{supportHero.eyebrow}</span>
     <h1 class="display-title text-(--brand-ink)!">{supportHero.title}</h1>
     <h2 id="s-hero" class="display-light -mt-2">{supportHero.heading}</h2>
