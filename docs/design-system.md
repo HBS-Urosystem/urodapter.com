@@ -1069,7 +1069,7 @@ a quote card overlaps a model's photo, the photo carries its own corner label (t
 
 **Legal pages (`/privacy-policy`, `/terms-of-service`, `/shipping-policy`, 2026-11-26).** Until
 2026-11-26 the footer linked to the copies on urosystem.com; now the three documents are pages of
-this site, ported **verbatim** (English only, as the old UroDapter site was) from the old CMS,
+this site, ported **verbatim** on 2026-11-26 (English only, as the old UroDapter site was) from the old CMS,
 `urosystem.kit1/cms/blocks/legal/*.en.md`, into typed blocks in `src/lib/content/legal.ts`
 (paragraph, `h3`, ordered/unordered list, term list; the conversion notes are in its header).
 One component renders all three: `components/legal/LegalPage.svelte` — canvas hero band with the
@@ -1253,12 +1253,12 @@ only part of its arc shows (owner direction 2026-12-01; ≈ 61% of the blob is i
 `w-[190%] h-[193.75%]` of the product box, centred at 24.5% / 44.25%. Reached by halving twice:
 the first size was 152% × 155% at 38% / 58% (86% inside), a 2× trial 304% × 310% at −16% / 3%
 (27%), then the midpoint 228% × 232.5% at 11% / 30.5% (44%), then the midpoint of that and the
-first size. Then **squashed 20% along its bottom-left → top-right diagonal** (owner direction
-2026-12-01) with `[transform:rotate(-45deg)_scaleX(0.8)_rotate(45deg)]` — computed
-`matrix(0.9, 0.1, 0.1, 0.9)`; the top-left → bottom-right diagonal is unchanged, and Tailwind's
-`-translate-1/2` (the separate `translate` property) still centres it. Measured from the product
-PNG's alpha (as shown: flipped, −6°). Last, nudged right and up by 5% / 5% of the product box
-to **29.5% / 39.25%** (owner direction 2026-12-01): every product pixel is ≥ 11% inside it. Growing the blob from a fixed bottom-right corner alone leaves the product's far
+first size. Then nudged right and up by 5% / 5% of the product box to **29.5% / 39.25%**, and
+**squashed 25% along its bottom-left → top-right diagonal** with
+`[transform:rotate(-45deg)_scaleX(0.75)_rotate(45deg)]` (owner direction 2026-12-01; it was 0.8
+first) — the top-left → bottom-right diagonal is unchanged, and Tailwind's `-translate-1/2` (the
+separate `translate` property) still centres it. Measured from the product PNG's alpha (as shown:
+flipped, −6°), every product pixel is ≥ 10% inside it. Growing the blob from a fixed bottom-right corner alone leaves the product's far
 end off it — a larger ellipse pulls its arc *away* from its box's corner — so check coverage
 whenever the size changes. The photo's
 frame (`relative overflow-hidden rounded-[28px]`, the photo's own radius) does the cutting; the
