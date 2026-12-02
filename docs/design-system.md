@@ -1165,7 +1165,21 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   Generic links — header and footer "Contact us", the home page's "Talk to our team", `/contact`
   — keep `contactHref` and leave "Choose a subject". The clinician page's "Request a Free Sample
   Kit" → `sample` ("Free Sample Kit Request", added 2026-11-21) and "Request Expert Contact" →
-  `medical`.
+  `medical`. Choosing "Free Sample Kit Request" (`contact.sampleSubject`), by hand or through
+  `?subject=sample`, adds an optional "Practice / Hospital Name" field (`practice`) under the
+  subject (2026-12-02); the subject is a writable `$derived` bound to the `<select>`. The
+  Website field is `type="text"` with `inputmode="url"`, so no `https://` is needed: an
+  address without a scheme is sent with `https://` in front (`withScheme()`; without
+  JavaScript it is sent as typed). After a successful send the form card is replaced by a
+  confirmation card (`contact.sent`, 2026-12-02): "Thank you for your message", "We'll reply
+  by e-mail to <the address typed>", a line asking to resend if that address is wrong, and
+  "Send another message", which brings back an empty form with focus on Name. The heading
+  takes focus when the card appears, so screen readers announce it. A failed send keeps
+  the filled-in form and shows `contact.failed` under the button.
+- **Hero product shot** (2026-12-02): `SupportHero` puts the product shot (220px, flipped and
+  tilted as on the other heroes) where the two bars of the faint plus sign in the top-right
+  corner cross. The plus and the image share one 480px box, so they stay aligned at any width;
+  from `md` (768px) only — below it the crossing falls on the headline.
 - **Deep links into the Support Center** (2026-11-21): `supportAt(section, query?)` in `site.ts`.
   The patient page's story links → `#experience`; "Read all patient testimonials" →
   `?all=1#experience` (expanded); "Learn how to discuss UroDapter" → `#faq` (until a discussion

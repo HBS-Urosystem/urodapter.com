@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import type { ResolvedPathname } from '$app/types';
   import { supportHero } from '$lib/content/support';
+  import product from '$lib/assets/product/urodapter-on-syringe.png?enhanced';
 
   const topics = supportHero.topics.map((topic) => ({
     ...topic,
@@ -20,7 +21,21 @@
   aria-labelledby="s-hero"
   class="relative overflow-hidden bg-linear-to-b from-mist/35 to-mist/15 dark:from-[#041c29] dark:to-navy-950"
 >
-  <svg viewBox="397 151.5 207 207" aria-hidden="true" class="absolute -right-15 -top-20 size-[480px] fill-mist/55 dark:fill-white/4"><path d={plus} /></svg>
+  <!-- The plus and the product shot share one 480px box, so the product stays
+       centred where the plus's two bars cross: (500.35, 257.57) in the path's
+       coordinates = 49.93% / 51.24% of the viewBox (owner direction 2026-12-02).
+       Re-measure if the path or the viewBox changes. Only from md (768px): below
+       it the crossing falls on the headline and the intro, and the product
+       would cover them. -->
+  <div class="absolute -right-15 -top-20 size-[480px]">
+    <svg viewBox="397 151.5 207 207" aria-hidden="true" class="size-full fill-mist/55 dark:fill-white/4"><path d={plus} /></svg>
+    <enhanced:img
+      src={product}
+      alt={supportHero.productAlt}
+      sizes="220px"
+      class="hidden md:block absolute left-[49.93%] top-[51.24%] w-[220px] h-auto -translate-1/2 -scale-y-100 -rotate-6 drop-shadow-[0_18px_24px_rgba(11,59,84,0.3)]"
+    />
+  </div>
   <div class="relative max-w-7xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-12 sm:pb-20 flex flex-col gap-6">
     <span class="eyebrow self-start">{supportHero.eyebrow}</span>
     <h1 class="display-title text-(--brand-ink)!">{supportHero.title}</h1>

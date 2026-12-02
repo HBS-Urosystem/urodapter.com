@@ -47,6 +47,7 @@ export const supportHero = {
 	eyebrow: "Support Center",
 	title: "UroDapter®",
 	heading: "How can we help you?",
+	productAlt: "The UroDapter syringe adapter",
 	intro: "Instructions, clinical evidence, videos, answers to frequent questions and a direct line to the UroDapter team, in one place.",
 	navLabel: "Support topics",
 	topics: [
@@ -770,6 +771,10 @@ export const contact = {
 		country: 'Country',
 		countryHint: 'Start typing to pick from the list',
 		website: 'Website',
+		// No scheme needed: the form adds https:// to an address typed without one (2026-12-02).
+		websitePlaceholder: 'www.example.com',
+		// Shown only when the subject is the sample-kit request (owner direction 2026-12-02).
+		practice: 'Practice / Hospital Name',
 		subject: 'Subject',
 		subjectPlaceholder: 'Choose a subject',
 		message: 'Message',
@@ -798,6 +803,8 @@ export const contact = {
 		medical: 'UroDapter – Medical Question',
 		sample: 'Free Sample Kit Request'
 	} as Record<string, string>,
+	// The subject that adds the optional "Practice / Hospital Name" field.
+	sampleSubject: 'Free Sample Kit Request',
 	// Legal evaluation sheet, row P04 (wording of the app.urodapter.com contact form): one
 	// explicit consent, health data included; required and not ticked by default.
 	privacy: {
@@ -809,7 +816,16 @@ export const contact = {
 	required: 'Required field',
 	submit: 'Send message',
 	sending: 'Sending…',
-	sent: 'Thank you, your message has been sent. We will get back to you soon.',
+	// Shown in place of the form after a successful send (owner direction 2026-12-02:
+	// thank the visitor; the reply comes by e-mail). The address is the one typed in
+	// the form, so a typo shows.
+	sent: {
+		title: 'Thank you for your message',
+		before: 'We’ll reply by e-mail to ',
+		after: '.',
+		check: 'If this address is wrong, please send your message again with the correct one.',
+		again: 'Send another message'
+	},
 	failed: 'Sorry, your message could not be sent. Please try again, or write to us later.',
 	side: [
 		// heroicons: shopping-bag
