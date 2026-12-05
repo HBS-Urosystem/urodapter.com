@@ -38,7 +38,6 @@ import ibsaLogo from '$lib/assets/partners/ibsa.png?enhanced';
 import infuserveLogo from '$lib/assets/partners/infuserve.png?enhanced';
 import morulaaLogo from '$lib/assets/partners/morulaa.jpg?enhanced';
 import apexLogo from '$lib/assets/partners/apex.webp?enhanced';
-import dawaLogo from '$lib/assets/partners/dawa.webp?enhanced';
 
 /** A paragraph with inline links: plain strings and `{ text, href }` link segments. */
 export type Rich = (string | { text: string; href: string })[];
@@ -870,15 +869,17 @@ export const partners = {
 	},
 	visitWebsite: 'Visit website',
 	contactLabels: { person: 'Contact person', email: 'Email', phone: 'Phone' },
-	// OPEN: the Infuserve America and Dawa Medical website addresses are still to
-	// come from the client; until then their cards have no link.
+	// OPEN: the Infuserve America website address is still to come from the
+	// client; until then its card has no link.
 	clinicalHeading: 'Clinical partners',
 	clinical: [
 		{ name: 'Infuserve America', country: 'United States', logo: infuserveLogo, logoAlt: 'Infuserve America logo', logoFit: 'max-h-11', href: null }
 	] satisfies Partner[],
 	distributorsHeading: 'Distributors',
 	distributors: [
-		// Contact details: owner direction 2026-11-21.
+		// Contact details: owner direction 2026-11-21. Dawa Medical LLC (United
+		// States) was removed on 2026-12-05 (owner direction). The "More videos"
+		// list keeps the Dawa Medical podcast (owner, same day).
 		{
 			name: 'Morulaa Healthtech Pvt Ltd',
 			country: 'India',
@@ -897,15 +898,6 @@ export const partners = {
 			logoOnDark: true,
 			href: 'https://www.apexmedicalproducts.com',
 			contact: { person: 'Bryan Eckard', email: 'info@apexmedicalproducts.com', phone: '888-585-5650', tel: '+18885855650' }
-		},
-		{
-			name: 'Dawa Medical LLC',
-			country: 'United States',
-			logo: dawaLogo,
-			logoAlt: 'Dawa Medical logo',
-			logoFit: 'max-h-[30px]',
-			href: null,
-			contact: { person: 'Matthew Frizzell', email: 'marketing@dawamedical.com', phone: '(305) 599-9373', tel: '+13055999373' }
 		}
 	] satisfies Partner[],
 	cta: { text: 'Interested in becoming our distributor?', link: 'For distributors', href: resolve('/partners') },

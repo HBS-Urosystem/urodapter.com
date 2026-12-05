@@ -46,8 +46,9 @@ inside an `.accent-*` scope — and carry the interaction affordances and highli
 (accordion rail and chips, bridge icons, story links, headline rules). Persona CTAs keep their
 audience colour. Full rationale, measurements and the clinician-page caveat: design system §1.
 
-**Canvas (2026-11-18):** pages are being rebuilt from the "UroDapter webdesign" Claude Design
-canvas — design system §15. Site chrome copy lives in `src/lib/content/site.ts` (header nav,
+**Canvas (2026-11-18):** pages were rebuilt from the "UroDapter webdesign" Claude Design
+canvas — design system §15. The canvas was deleted on 2026-12-05 (owner request), so the code
+and the design system doc are now the only layout reference. Site chrome copy lives in `src/lib/content/site.ts` (header nav,
 footer, including the footer's image disclosure `siteFooter.imageNote`); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
 `/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`; rendered per request: `routes/shop/+page.server.ts` reads the visitor's country from Netlify geolocation and EU visitors see the pack price and shipping with 27% VAT via `shownPrice()` in `content/shop.ts`, EU list in `lib/server/eu.ts`),
 `/privacy-policy`, `/terms-of-service`, `/shipping-policy` (one `components/legal/LegalPage`,

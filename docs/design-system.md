@@ -4,6 +4,11 @@ The binding reference for building anything on this site. It records the decisio
 shipped in code, including the ones that reversed an earlier approach. **Read this before adding a
 section, page, or component.**
 
+> **2026-12-05 — the canvas is deleted.** The "UroDapter webdesign" canvas described below was
+> deleted on the owner's request on 2026-12-05; its link no longer works. The code and this doc
+> are now the only layout reference — "as on the canvas" notes below record where a choice came
+> from, they cannot be checked against it any more.
+>
 > **2026-11-18 — building from the canvas.** The "UroDapter webdesign" Claude Design canvas
 > (claude.ai artifact, boards: Home, Patient, Clinician, Partner, Support Center 1/2 + 2/2,
 > Webshop) is now the layout reference for the pages; this doc stays the rulebook for tokens,
@@ -1226,12 +1231,14 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   (`Partner.logoFit`): logos drawn on white use a light mist tile with `mix-blend-multiply` (the
   tile stays light in dark mode too); Apex, drawn on black (`logoOnDark`), uses a navy tile with
   `mix-blend-screen`, so its black ground disappears.
-- **Distributor cards carry contact details** (owner direction 2026-11-21: Morulaa, Apex,
-  Dawa): contact person, email (`mailto:`) and phone (`tel:` in E.164, shown as the partner writes
+- **Distributor cards carry contact details** (owner direction 2026-11-21: Morulaa, Apex):
+  contact person, email (`mailto:`) and phone (`tel:` in E.164, shown as the partner writes
   it), as a small `<dl>` pinned to the card's foot so the rows line up across the grid
-  (`Partner.contact` in `support.ts`).
-- **Open, flagged in `support.ts`:** the Infuserve America and Dawa Medical website addresses
-  (their cards have no link until then). Confirmed by the owner 2026-11-21 and kept verbatim:
+  (`Partner.contact` in `support.ts`). Dawa Medical LLC's card was removed on 2026-12-05 (owner
+  direction); the Dawa Medical podcast stays in "More videos", and the legal pages were not
+  touched by that change.
+- **Open, flagged in `support.ts`:** the Infuserve America website address (its card has no
+  link until then). Confirmed by the owner 2026-11-21 and kept verbatim:
   "completely painless" in the Global Consensus summary (the consensus paper's own wording) and
   "absolutely no leakage" in the FAQ — never strengthen either.
 
