@@ -47,7 +47,7 @@
 <div class="bg-white dark:bg-navy-950 text-(--ink)">
   <SiteHeader variant="page" />
   <main>
-    <ShopHero eu={data.eu} />
+    <ShopHero eu={data.eu} us={data.us} />
     <ShopInfo eu={data.eu} />
   </main>
 </div>

@@ -1244,12 +1244,15 @@ export const shippingPolicy: LegalDoc = {
 						},
 						// Row S02.
 						{
-							text: 'Shipping costs per order, to all countries:',
+							text: 'Shipping costs per order:',
 							blocks: [
 								{
 									type: 'list',
 									ordered: false,
-									items: [{ text: '1 pack (10 adapters): €10.00' }, { text: '2–5 packs: €25.00' }]
+									items: [
+										{ text: '1 pack (10 adapters): €10.00' },
+										{ text: '2–5 packs: €25.00; for deliveries to the USA: €11.00' }
+									]
 								},
 								{
 									type: 'p',

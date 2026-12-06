@@ -10,7 +10,7 @@
   const tables = $derived([
     {
       ...info.shipping,
-      rows: info.shipping.rows.map((row) => ({ label: row.label, value: euro.format(shownPrice(row.price, eu)) })),
+      rows: info.shipping.rows.map((row) => ({ label: row.label, value: euro.format(row.noVat ? row.price : shownPrice(row.price, eu)) })),
       note: eu ? `${info.shipping.note} ${info.shipping.noteEu}` : info.shipping.note
     },
     info.delivery

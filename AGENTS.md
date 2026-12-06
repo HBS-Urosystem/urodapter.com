@@ -50,7 +50,7 @@ audience colour. Full rationale, measurements and the clinician-page caveat: des
 canvas — design system §15. The canvas was deleted on 2026-12-05 (owner request), so the code
 and the design system doc are now the only layout reference. Site chrome copy lives in `src/lib/content/site.ts` (header nav,
 footer, including the footer's image disclosure `siteFooter.imageNote`); the footer is rendered once in `src/routes/+layout.svelte`. Routes: `/`, `/patients`,
-`/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`; rendered per request: `routes/shop/+page.server.ts` reads the visitor's country from Netlify geolocation and EU visitors see the pack price and shipping with 27% VAT via `shownPrice()` in `content/shop.ts`, EU list in `lib/server/eu.ts`),
+`/clinicians`, `/partners`, `/shop` (`components/shop/`, `content/shop.ts`; rendered per request: `routes/shop/+page.server.ts` reads the visitor's country from Netlify geolocation and EU visitors see the pack price and shipping with 27% VAT via `shownPrice()` in `content/shop.ts`, EU list in `lib/server/eu.ts`; US visitors get the US shipping rates, `buy.shippingRatesUs`, flag `us` from the same load function),
 `/privacy-policy`, `/terms-of-service`, `/shipping-policy` (one `components/legal/LegalPage`,
 text in `content/legal.ts`, revised 2026-11-30 from `docs/jogi-dokumentumok-ertekeles.xlsx` — row numbers in its comments;
 the Shop's order-consent checkbox and the contact form's consent text belong to it; design system §15), `/support` (`components/support/`, `content/support.ts`; contact form = Netlify Forms via

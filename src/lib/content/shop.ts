@@ -19,7 +19,9 @@
 //     the shipping rates with the 27% included (€133.35, €12.70, €31.75); the
 //     country comes from Netlify geolocation in src/routes/shop/+page.server.ts;
 //   · shipping is €10 for 1 pack and €25 for 2–5 packs (1 pack = 10 adapters),
-//     which replaced the old per-region rates (€9.50 / €10.00);
+//     which replaced the old per-region rates (€9.50 / €10.00); owner direction
+//     2026-12-05: orders to the USA (shipped by Dawa Medical from its US stock)
+//     have their own rate, €10 for 1 pack and €11 for 2–5 packs, and no VAT;
 //   · at most 5 packs per order.
 
 import { resolve } from '$app/paths';
@@ -92,11 +94,17 @@ export const shop = {
 		maxPacks: 5,
 		maxNote: 'Up to 5 packs per order',
 		productsLabel: (adapters: number) => `Products (${adapters} adapters)`,
-		/** Shipping per order: €10 for 1 pack, €25 for 2–5 packs. Both rates are
-		 *  listed; the one that applies to the chosen quantity is marked. */
+		/** Shipping per order: €10 for 1 pack, €25 for 2–5 packs; to the USA €10 and
+		 *  €11 (owner direction 2026-12-05). Both rates of the visitor's rate set
+		 *  are listed (US visitors see the US set, everyone else the standard
+		 *  one); the one that applies to the chosen quantity is marked. */
 		shippingRates: [
 			{ label: 'Shipping, 1 pack', min: 1, max: 1, price: 10 },
 			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 25 }
+		],
+		shippingRatesUs: [
+			{ label: 'Shipping, 1 pack', min: 1, max: 1, price: 10 },
+			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 11 }
 		],
 		appliesNote: ' — applies to your order',
 		pricesNote: 'Prices exclude VAT. For orders within the EU, 27% VAT is added.',
@@ -134,13 +142,15 @@ export const shop = {
 			heading: 'Shipping cost',
 			// heroicons: truck
 			icon: 'M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12',
-			/** Net prices; EU visitors see them with VAT (`shownPrice`). */
+			/** Net prices; EU visitors see them with VAT (`shownPrice`), except the
+			 *  rows with `noVat` (deliveries to the USA, outside the EU). */
 			rows: [
-				{ label: '1 pack (10 adapters)', price: 10 },
-				{ label: '2–5 packs', price: 25 }
+				{ label: '1 pack (10 adapters)', price: 10, noVat: false },
+				{ label: '2–5 packs', price: 25, noVat: false },
+				{ label: '2–5 packs, delivered to the USA', price: 11, noVat: true }
 			],
 			note: 'Per order, sent out by registered priority mail. Up to 5 packs per order.',
-			noteEu: 'Prices include 27% VAT.'
+			noteEu: 'Prices include 27% VAT, except for deliveries to the USA.'
 		},
 		delivery: {
 			heading: 'Delivery time',

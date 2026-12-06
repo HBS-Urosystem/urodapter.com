@@ -3,8 +3,9 @@
   import productImage from '$lib/assets/product_features.png?enhanced';
 
   /** `eu`: the visitor is in the EU (Netlify geolocation, routes/shop/+page.server.ts),
-   *  so the pack price and the shipping rates are shown with the 27% VAT included. */
-  let { eu = false }: { eu?: boolean } = $props();
+   *  so the pack price and the shipping rates are shown with the 27% VAT included.
+   *  `us`: the visitor is in the USA, so the US shipping rates are listed. */
+  let { eu = false, us = false }: { eu?: boolean; us?: boolean } = $props();
 
   const { buy, firstPack, clinicians } = shop;
 
@@ -185,7 +186,7 @@
         <dd class="font-bold text-(--ink) text-right tabular-nums">{subtotal}</dd>
         <!-- Both shipping rates; the one for the chosen quantity in full ink,
              the other muted, and named for screen readers. -->
-        {#each buy.shippingRates as rate (rate.label)}
+        {#each us ? buy.shippingRatesUs : buy.shippingRates as rate (rate.label)}
           {@const applies = packs >= rate.min && packs <= rate.max}
           <dt class={applies ? 'text-(--ink-soft)' : 'text-(--ink-mute)'}>
             {rate.label}{#if applies}<span class="sr-only">{buy.appliesNote}</span>{/if}
