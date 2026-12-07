@@ -1179,7 +1179,10 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   confirmation card (`contact.sent`, 2026-12-02): "Thank you for your message", "We'll reply
   by e-mail to <the address typed>", a line asking to resend if that address is wrong, and
   "Send another message", which brings back an empty form with focus on Name. The heading
-  takes focus when the card appears, so screen readers announce it. A failed send keeps
+  takes focus when the card appears, so screen readers announce it, and the page scrolls back
+  so the card's top sits 24px below the viewport top (`scroll-mt-6`; smooth, instant with
+  reduced motion; owner direction 2026-12-07) — the form is taller, so after a send the reader
+  was left below the card. A failed send keeps
   the filled-in form and shows `contact.failed` under the button.
 - **Hero product shot** (2026-12-02): `SupportHero` puts the product shot (flipped and tilted
   as on the other heroes) where the two bars of the faint plus sign in the top-right corner

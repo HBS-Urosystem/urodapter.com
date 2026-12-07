@@ -58,10 +58,15 @@
   const buttonClass =
     'inline-flex items-center gap-2 min-h-12 py-2.5 leading-snug px-6 rounded-full font-bold bg-navy-900 text-white hover:bg-navy-950 disabled:opacity-60 dark:bg-white dark:text-navy-950 dark:hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-ink)';
 
-  // The confirmation's heading takes focus when it appears: screen readers
-  // read it out, and it scrolls into view if the taller form had scrolled it off.
-  function focusOnMount(node: HTMLElement) {
-    node.focus();
+  // When the confirmation appears, the page scrolls back so the card's top
+  // sits near the top of the viewport (owner direction 2026-12-07): the form
+  // was taller, so after a send the reader was left below the card. Smooth
+  // unless reduced motion is asked for. Its heading then takes focus without
+  // a second scroll, so screen readers read it out.
+  function revealOnMount(card: HTMLElement) {
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    card.querySelector<HTMLElement>('h3')?.focus({ preventScroll: true });
   }
 
   // "Send another message": back to an empty form, which focuses its first
@@ -91,12 +96,12 @@
 
     <div class="grid gap-6 lg:grid-cols-3 items-start">
       {#if status === 'sent'}
-        <div class={cardClass}>
+        <div {@attach revealOnMount} class="{cardClass} scroll-mt-6">
           <span aria-hidden="true" class="grid place-items-center size-12 rounded-full bg-(--brand-soft) text-(--brand-ink)">
             <!-- heroicons: check -->
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6"><path d="m4.5 12.75 6 6 9-13.5" /></svg>
           </span>
-          <h3 tabindex="-1" {@attach focusOnMount} class="text-2xl font-semibold leading-tight text-(--ink) outline-none">{contact.sent.title}</h3>
+          <h3 tabindex="-1" class="text-2xl font-semibold leading-tight text-(--ink) outline-none">{contact.sent.title}</h3>
           <div class="flex flex-col gap-2 text-lg leading-relaxed text-(--ink-soft)">
             <p>{contact.sent.before}<strong class="font-semibold text-(--ink) break-words">{sentTo.split('@')[0]}{#if sentTo.includes('@')}@<wbr />{sentTo.slice(sentTo.indexOf('@') + 1)}{/if}</strong>{contact.sent.after}</p>
             <p class="text-base">{contact.sent.check}</p>
