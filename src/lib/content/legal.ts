@@ -931,9 +931,9 @@ export const termsOfService: LegalDoc = {
 								' before the order is placed. If not agreed otherwise, we deliver within 30 days of the order.'
 							]
 						},
-						// Row T13.
+						// Row T13. "and to the USA by UPS": owner direction 2026-12-08.
 						{
-							text: 'The Goods are delivered by registered priority mail through the Seller’s shipping partners named in the Shipping Policy (PORTÓ Budapest Kft. for all countries except the USA; Dawa Medical LLC for the USA), at the shipping price shown at the time of the order. Orders to the USA are shipped by Dawa Medical LLC from its stock in the USA, so no import duties are charged on them. For other deliveries outside the European Union, import duties, taxes and customs fees of the destination country are not included and are paid by the Customer (DAP, Incoterms® 2020).'
+							text: 'The Goods are delivered by registered priority mail, and to the USA by UPS, through the Seller’s shipping partners named in the Shipping Policy (PORTÓ Budapest Kft. for all countries except the USA; Dawa Medical LLC for the USA), at the shipping price shown at the time of the order. Orders to the USA are shipped by Dawa Medical LLC from its stock in the USA, so no import duties are charged on them. For other deliveries outside the European Union, import duties, taxes and customs fees of the destination country are not included and are paid by the Customer (DAP, Incoterms® 2020).'
 						},
 						// Row T14.
 						{
@@ -1238,7 +1238,8 @@ export const shippingPolicy: LegalDoc = {
 								},
 								{
 									type: 'p',
-									text: 'Parcels are sent by registered priority mail.'
+									// "to the USA by UPS": owner direction 2026-12-08.
+									text: 'Parcels are sent by registered priority mail, and to the USA by UPS.'
 								}
 							]
 						},
@@ -1251,7 +1252,7 @@ export const shippingPolicy: LegalDoc = {
 									ordered: false,
 									items: [
 										{ text: '1 pack (10 adapters): €10.00' },
-										{ text: '2–5 packs: €25.00; for deliveries to the USA: €11.00' }
+										{ text: '2–5 packs: €25.00; for deliveries to the USA by UPS: €11.00' }
 									]
 								},
 								{
