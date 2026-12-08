@@ -39,6 +39,14 @@ export const VAT_RATE = 0.27;
 export const shownPrice = (net: number, eu: boolean): number =>
 	eu ? Math.round(net * 100 * (1 + VAT_RATE)) / 100 : net;
 
+/** The hero's fact list; the shipping line differs for visitors from the USA. */
+const facts = (shipping: string) => [
+	'10 adapters per pack',
+	shipping,
+	'Bank card payment secured by Stripe',
+	'CE marked · FDA listed · ISO 13485 certified QMS'
+];
+
 export const shop = {
 	eyebrow: 'Webshop',
 	title: 'UroDapter®',
@@ -46,12 +54,9 @@ export const shop = {
 	intro:
 		'Sterile, single-use syringe adapter. A simple way to perform bladder instillations without catheterization.',
 	tickIcon: tick,
-	facts: [
-		'10 adapters per pack',
-		'Sent out by registered priority mail',
-		'Bank card payment secured by Stripe',
-		'CE marked · FDA listed · ISO 13485 certified QMS'
-	],
+	facts: facts('Sent out by registered priority mail'),
+	/** US visitors: orders to the USA go by UPS (owner direction 2026-12-08). */
+	factsUs: facts('Sent out by UPS'),
 
 	firstPack: {
 		// Owner direction 2026-11-24: this heading replaced "Our offer for
@@ -102,9 +107,10 @@ export const shop = {
 			{ label: 'Shipping, 1 pack', min: 1, max: 1, price: 10 },
 			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 25 }
 		],
+		/** US rates: sent by UPS (owner direction 2026-12-08). */
 		shippingRatesUs: [
-			{ label: 'Shipping, 1 pack', min: 1, max: 1, price: 10 },
-			{ label: 'Shipping, 2–5 packs', min: 2, max: 5, price: 11 }
+			{ label: 'UPS shipping, 1 pack', min: 1, max: 1, price: 10 },
+			{ label: 'UPS shipping, 2–5 packs', min: 2, max: 5, price: 11 }
 		],
 		appliesNote: ' — applies to your order',
 		pricesNote: 'Prices exclude VAT. For orders within the EU, 27% VAT is added.',
@@ -147,9 +153,10 @@ export const shop = {
 			rows: [
 				{ label: '1 pack (10 adapters)', price: 10, noVat: false },
 				{ label: '2–5 packs', price: 25, noVat: false },
-				{ label: '2–5 packs, delivered to the USA', price: 11, noVat: true }
+				{ label: '2–5 packs, delivered to the USA by UPS', price: 11, noVat: true }
 			],
-			note: 'Per order, sent out by registered priority mail. Up to 5 packs per order.',
+			// Owner direction 2026-12-08: orders to the USA go by UPS.
+			note: 'Per order, sent out by registered priority mail; to the USA by UPS. Up to 5 packs per order.',
 			noteEu: 'Prices include 27% VAT, except for deliveries to the USA.'
 		},
 		delivery: {

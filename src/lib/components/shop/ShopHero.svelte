@@ -4,7 +4,7 @@
 
   /** `eu`: the visitor is in the EU (Netlify geolocation, routes/shop/+page.server.ts),
    *  so the pack price and the shipping rates are shown with the 27% VAT included.
-   *  `us`: the visitor is in the USA, so the US shipping rates are listed. */
+   *  `us`: the visitor is in the USA, so the US shipping rates and the UPS fact are listed. */
   let { eu = false, us = false }: { eu?: boolean; us?: boolean } = $props();
 
   const { buy, firstPack, clinicians } = shop;
@@ -63,7 +63,7 @@
         {shop.intro}
       </p>
       <ul class="flex flex-col gap-3 text-[17px] leading-snug text-(--ink)">
-        {#each shop.facts as fact (fact)}
+        {#each us ? shop.factsUs : shop.facts as fact (fact)}
           <li class="flex items-start gap-3">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-[22px] shrink-0 mt-px text-(--brand-ink)">
               <path d={shop.tickIcon} />
