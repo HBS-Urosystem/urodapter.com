@@ -997,7 +997,7 @@ export const termsOfService: LegalDoc = {
 				},
 				{
 					type: 'p',
-					text: 'We will reimburse all payments received from you, including the costs of standard delivery, to your original payment method without undue delay and not later than 14 days from the day we are informed of your decision. We may withhold the reimbursement until we have received the goods back or you have supplied evidence of having sent them back.'
+					text: 'We will reimburse all payments received from you, including the costs of standard delivery, to your original payment method without undue delay and not later than 14 days from the day we are informed of your decision. We may withhold the reimbursement until we have received the goods back or you have supplied evidence of having sent them back, whichever is the earliest.'
 				},
 				{
 					type: 'p',
@@ -1075,7 +1075,7 @@ export const termsOfService: LegalDoc = {
 							text: 'Please inspect your order upon receipt and tell us about any damage or defect as soon as possible; this does not limit your statutory rights.'
 						},
 						{
-							text: 'Refunds are made to your original payment method within 14 days: if you withdraw from your order, within 14 days of receiving your withdrawal (we may wait until we have received the goods back or you have shown that you sent them); if a Product is defective, damaged or not what you ordered, within 14 days of approving your claim.'
+							text: 'Refunds are made to your original payment method within 14 days: if you withdraw from your order, within 14 days of receiving your withdrawal (we may wait until we have received the goods back or you have shown that you sent them, whichever is the earliest); if a Product is defective, damaged or not what you ordered, within 14 days of approving your claim (where the goods are to be returned, we may wait until we have received them back or you have shown that you sent them).'
 						},
 						{
 							text: 'The costs of refunding Products shall be borne by the Seller.'
