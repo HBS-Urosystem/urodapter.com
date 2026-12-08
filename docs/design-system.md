@@ -1240,8 +1240,9 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   (`Partner.contact` in `support.ts`). Dawa Medical LLC's card was removed on 2026-12-05 (owner
   direction); the Dawa Medical podcast stays in "More videos", and the legal pages were not
   touched by that change.
-- **Open, flagged in `support.ts`:** the Infuserve America website address (its card has no
-  link until then). Confirmed by the owner 2026-11-21 and kept verbatim:
+- The Infuserve America card links to its website since 2026-12-07 (address from the owner);
+  every partner card now has a "Visit website" link. Confirmed by the owner 2026-11-21 and kept
+  verbatim:
   "completely painless" in the Global Consensus summary (the consensus paper's own wording) and
   "absolutely no leakage" in the FAQ — never strengthen either.
 

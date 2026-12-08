@@ -869,11 +869,10 @@ export const partners = {
 	},
 	visitWebsite: 'Visit website',
 	contactLabels: { person: 'Contact person', email: 'Email', phone: 'Phone' },
-	// OPEN: the Infuserve America website address is still to come from the
-	// client; until then its card has no link.
 	clinicalHeading: 'Clinical partners',
 	clinical: [
-		{ name: 'Infuserve America', country: 'United States', logo: infuserveLogo, logoAlt: 'Infuserve America logo', logoFit: 'max-h-11', href: null }
+		// Website address: owner, 2026-12-07.
+		{ name: 'Infuserve America', country: 'United States', logo: infuserveLogo, logoAlt: 'Infuserve America logo', logoFit: 'max-h-11', href: 'https://www.infuserveamerica.com/' }
 	] satisfies Partner[],
 	distributorsHeading: 'Distributors',
 	distributors: [
