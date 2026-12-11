@@ -17,6 +17,7 @@ To avoid drift, the rules live in one place each — this file only points at th
 | **[docs/patient-journey-page-plan.md](docs/patient-journey-page-plan.md)** | Patient page plan, client decisions, Sections 4–6 guidance, open items. |
 | **[docs/home-page-plan.md](docs/home-page-plan.md)** | Home page plan: the six sections below the hero, CMS copy provenance, claims flagged to the client, missing assets. |
 | **[docs/clinician-journey-page-plan.md](docs/clinician-journey-page-plan.md)** | Clinician page plan: section-by-section structure, what each client docx comment turned into, copy provenance, open items. |
+| **[docs/ai-search-plan.md](docs/ai-search-plan.md)** | AI search plan (GEO / AEO / LLMO / AIO), written in Hungarian: current SEO and structured-data audit, decisions for the client, phased work, measurement. |
 | **[src/routes/layout.css](src/routes/layout.css)** | Source of truth for design tokens. |
 
 Several decisions **reversed** an earlier approach (section cards removed, serif adopted and

@@ -37,13 +37,16 @@
 > 2. **Card deep links (optional).** "Patient benefits" (owner rename 2026-09-29, was "What to
 >    expect") and "Clinical use & evidence" go to the page
 >    roots; deep links (`/clinicians#…`) could replace them once those sections carry stable ids.
-> 3. **Client sign-off.** The hero copy now differs from the client docx (D5/D6). Record the
->    client's acknowledgement here.
+> 3. **Client sign-off — resolved 2026-12-12.** The hero copy differs from the client docx
+>    (D5/D6); both are accepted as worded (D6 on 2026-12-11, see item 5; D5 on 2026-12-12).
 > 4. **Strip sub-lines.** "Peer-reviewed in 3 journals" counts the three journals the site cites
 >    (Int J Urol 2019, Continence 2025, Neurourol Urodyn 2025); a fuller publication list could
 >    replace it. The webshop link stands in for a country count until one is settled.
-> 5. **Claim wording to confirm with the client** (implemented as the owner stated; the design
->    system says claims must not be strengthened):
+> 5. **Claim wording — resolved 2026-12-11: D6, D9 and D13 are accepted as worded and stay.**
+>    D6 (hero redesign plan) moved the problem sentences into the bridge and set the clinician
+>    tick to "Fewer catheter-related complications" (was "Reduced …"); that claim was not listed
+>    here before. The original note, kept for the record
+>    (implemented as the owner stated; the design system says claims must not be strengthened):
 >    - **D9** drops the hedge: "may make treatment more comfortable for many patients" became
 >      "making treatment more comfortable for both male and female patients".
 >    - **D13** "patient compliance" is a new clinical-benefit claim; design system §9 expects a
