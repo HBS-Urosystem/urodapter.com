@@ -116,6 +116,24 @@ esetében mindegyik szabályozási kockázatot is jelent.
 
 Cél: az 1. és 2. eredmény. Új, látható szöveg csak ott kerül ki, ahol jelölve van, így kevés ügyféljóváhagyás kell.
 
+> **Állapot (2026-12-12): megépítve, ami döntés nélkül megépíthető.** A kód:
+> `src/lib/content/seo.ts` (kanonikus domain, oldalankénti cím- és leírásszövegek, az
+> entitásgráf), `src/lib/components/shared/PageMeta.svelte` (minden oldal fejléce),
+> `src/routes/sitemap.xml/+server.ts`, `static/robots.txt`, `static/og-image.jpg`.
+>
+> | Pont | Állapot |
+> |---|---|
+> | 1. Oldaltérkép | Kész. Kanonikus domain: `https://urodapter.com` (a `www.` most erre irányít át). `lastmod` **nincs**: a build dátuma nem a tartalom változásának dátuma, és a hamis dátum rosszabb, mint a semmilyen. Új nyilvános oldalnál a `sitemap.xml/+server.ts` listáját bővíteni kell. |
+> | 2. Közös fejléc-komponens | Kész, minden oldalon (a jogi oldalakon is). Megosztási kép: a termékfotó a márka sötétkékjén, szöveg nélkül, 1200×630. Az „Introducing the UroDapter” kép **nem** került be, mert a rajta lévő szöveg („completely replaces the catheter”) erősebb állítás, mint amit az oldal tesz. |
+> | 3. Entitásgráf | Kész: `Organization` (UroSystem Zrt., cím a Privacy Policyból), `WebSite`, `Product` + `MedicalDevice` (`alternateName`: iAluadapter, MID-ii), állandó `@id`-kkel; minden oldal erre hivatkozik. **Nyitott:** az eszközleírás átmenetileg a főoldal meglévő leírása (`TODO(client)`, D3); `sameAs` és logó nincs (meg kell erősíteni a hivatalos profilokat); `lastReviewed` / `reviewedBy` a D4 után. |
+> | 4. `VideoObject` | A főoldali animációnál kész: abszolút URL-ek, `uploadDate` 2023-03-09 (a kliens fájlnevéből). A Support Center YouTube-videóihoz még nincs: feltöltési dátum és jóváhagyott összefoglaló kell hozzájuk (2. fázis, 7. pont). A 18+ kapu mögötti videók szándékosan nem kapnak. |
+> | 5. `/shop` ajánlat | Részben: az ár az, amit a látogató lát, `valueAddedTaxIncluded` jelzi, hogy áfás-e; `url` és eladó (`seller`) megvan. **Nincs még** `availability`, `shippingDetails`, `hasMerchantReturnPolicy`: ezekhez az ügyféltől kell tény (készlet, a visszaküldés költsége), mert pontatlan adatot nem írunk be. |
+> | 6. `/partners` | Kész (`MedicalWebPage`, forgalmazói célközönség). |
+> | 7. robots.txt | `Sitemap:` sor kész. A robotok név szerinti felsorolása a D1 döntésre vár; addig minden robot mindent olvashat, ahogy eddig. |
+> | 8. Netlify / Cloudflare | **Nincs kész, nem kódfeladat.** A domain előtt Cloudflare áll (a válaszfejlécek szerint), és a Cloudflare-nek van MI-robotokat blokkoló beállítása (AI Crawl Control / Block AI bots, Bot Fight Mode). Ezt a Cloudflare- és a Netlify-felületen kell megnézni. A urodapter.com 2026-12-12-én még a régi oldalt szolgálja ki. |
+> | 9. `llms.txt` | A 2. fázis bizonyítékoldalai után. |
+> | 10. Ellenőrzés | A Schema.org validátor 0 hibát és 0 figyelmeztetést ad; minden oldalon pontosan egy cím, egy kanonikus link és egy JSON-LD van, kliensoldali navigáció után is. A Google Rich Results Testet élesítés után kell lefuttatni, mert az a localhostot nem éri el. |
+
 1. **Oldaltérkép.** `src/routes/sitemap.xml/+server.ts`, előre legenerálva, minden nyilvános
    útvonallal és `lastmod` dátummal. A `static/robots.txt`-be bekerül a
    `Sitemap: https://www.urodapter.com/sitemap.xml` sor. Előbb el kell dönteni a kanonikus

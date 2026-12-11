@@ -24,6 +24,12 @@ Several decisions **reversed** an earlier approach (section cards removed, serif
 then retired for the brand guideline's Source Sans 3, CSS scroll-timeline replaced by a JS action). Reading the code alone will reintroduce discarded
 patterns — read the design system doc first.
 
+**Page head (2026-12-12):** every page's `<head>` is `shared/PageMeta.svelte` — title, meta
+description, canonical URL, Open Graph tags and one JSON-LD `@graph`. The words and the shared
+organization / website / device nodes live in `src/lib/content/seo.ts` (canonical origin
+`siteUrl`); `/sitemap.xml` (`routes/sitemap.xml/+server.ts`, prerendered) lists the public
+routes — add a new page there. Plan and open items: `docs/ai-search-plan.md`, Phase 1.
+
 **Layout note:** shared components live in `src/lib/components/shared/` and take their accent from
 an enclosing `.accent-patient` / `.accent-clinician` / `.accent-distributor` scope. Never hardcode
 patient blue in them, and never declare `--surface-accent` / `--band-accent` / `--nav-accent` on a

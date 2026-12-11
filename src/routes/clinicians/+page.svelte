@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageMeta from '$lib/components/shared/PageMeta.svelte';
+  import { cliniciansMeta, webPage } from '$lib/content/seo';
   import ClinicianHero from '$lib/components/clinicians/ClinicianHero.svelte';
   import DarkBridge from '$lib/components/shared/DarkBridge.svelte';
   import ClinicalValue from '$lib/components/clinicians/ClinicalValue.svelte';
@@ -14,35 +16,16 @@
     bridgeNextSteps,
   } from '$lib/content/clinicians';
 
-  const jsonLd =
-    '<script type="application/ld+json">' +
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'MedicalWebPage',
-      name: 'UroDapter for Clinicians — Catheter-Free Bladder Instillation',
-      description:
-        'The clinical value of catheter-free bladder instillation, what the evidence shows, who uses it, and how UroDapter fits into an existing instillation workflow.',
-      audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
-      about: {
-        '@type': 'MedicalDevice',
-        name: 'UroDapter',
-        description:
-          'A urological syringe adapter designed to allow bladder instillation without catheterization.',
-      },
-    }) +
-    '<' +
-    '/script>';
+  const nodes = [
+    webPage('/clinicians', {
+      name: cliniciansMeta.name,
+      description: cliniciansMeta.summary,
+      audience: cliniciansMeta.audience,
+    }),
+  ];
 </script>
 
-<svelte:head>
-  <title>For Clinicians — Catheter-Free Bladder Instillation | UroDapter®</title>
-  <meta
-    name="description"
-    content="A better bladder instillation experience without changing your practice: the clinical value of UroDapter, what the published evidence shows, and how it fits into your existing workflow."
-  />
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, locally built JSON-LD -->
-  {@html jsonLd}
-</svelte:head>
+<PageMeta title={cliniciansMeta.title} description={cliniciansMeta.description} {nodes} />
 
 <!-- Canvas "Klinikus oldal" board (2026-11-18), the "cool" direction (design
      system §15): the header on the pine hero band, white / mist / graph-paper

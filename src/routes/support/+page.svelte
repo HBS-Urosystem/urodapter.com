@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageMeta from '$lib/components/shared/PageMeta.svelte';
+  import { absoluteUrl, supportMeta, webPage } from '$lib/content/seo';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import SupportHero from '$lib/components/support/SupportHero.svelte';
   import UsingSection from '$lib/components/support/UsingSection.svelte';
@@ -22,41 +24,24 @@
   // One modal video player for every video on the page (2026-11-25).
   const videoPlayer = new VideoPlayer();
 
-  // FAQPage + MedicalWebPage: the questions and short answers are
-  // machine-readable. Locally built, static JSON-LD.
-  const jsonLd =
-    '<script type="application/ld+json">' +
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'MedicalWebPage',
-          name: 'UroDapter® Support Center',
-          about: { '@type': 'MedicalDevice', name: 'UroDapter' },
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: faq.items.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: { '@type': 'Answer', text: item.short },
-          })),
-        },
-      ],
-    }) +
-    '<' +
-    '/script>';
+  // MedicalWebPage + FAQPage: the questions and short answers are
+  // machine-readable. The gated videos get no VideoObject (it would show them
+  // past the 18+ warning); their descriptions are in the warning dialogs.
+  const nodes = [
+    webPage('/support', { name: supportMeta.name, description: supportMeta.description }),
+    {
+      '@type': 'FAQPage',
+      '@id': `${absoluteUrl('/support')}#faq`,
+      mainEntity: faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.short },
+      })),
+    },
+  ];
 </script>
 
-<svelte:head>
-  <title>Support Center — Instructions, Evidence, Videos, FAQ | UroDapter®</title>
-  <meta
-    name="description"
-    content="The UroDapter® Support Center: Instructions For Use, Tips & Tricks, the Web App, clinical publications, testimonials, videos, answers to frequent questions and a direct line to the UroDapter team."
-  />
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, locally built JSON-LD -->
-  {@html jsonLd}
-</svelte:head>
+<PageMeta title={supportMeta.title} description={supportMeta.description} {nodes} />
 
 <div class="bg-white dark:bg-navy-950 text-(--ink)">
   <SiteHeader variant="page" />

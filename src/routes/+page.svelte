@@ -1,50 +1,26 @@
 <script lang="ts">
+  import PageMeta from '$lib/components/shared/PageMeta.svelte';
+  import { homeMeta, ref, webPage } from '$lib/content/seo';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import HomeHero from '$lib/components/home/HomeHero.svelte';
   import HomeWhyItMatters from '$lib/components/home/HomeWhyItMatters.svelte';
   import HowItWorks from '$lib/components/home/HowItWorks.svelte';
   import HomeJourney from '$lib/components/home/HomeJourney.svelte';
 
-  // Home serves all three audiences, so — unlike /patients — the JSON-LD
-  // carries no `audience` key. The animation is declared as a VideoObject so
-  // the 30-second explainer is discoverable.
-  const jsonLd =
-    '<script type="application/ld+json">' +
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'MedicalWebPage',
-      name: 'UroDapter® — Catheter-Free Bladder Instillation',
-      description:
-        'A simple way to perform bladder instillations without catheterization, for patients, clinicians and distributors.',
-      about: {
-        '@type': 'MedicalDevice',
-        name: 'UroDapter',
-        description:
-          'A sterile, single-use syringe adapter that allows medication to be delivered into the bladder without inserting a catheter.',
-      },
-      video: {
-        '@type': 'VideoObject',
-        name: 'How UroDapter works',
-        description:
-          'A 30-second animation showing catheter-free bladder instillation with UroDapter.',
-        thumbnailUrl: '/urodapter-animation-poster.webp',
-        contentUrl: '/urodapter-animation.mp4',
-        duration: 'PT30S',
-      },
-    }) +
-    '<' +
-    '/script>';
+  // Home serves all three audiences, so — unlike /patients — the page node
+  // carries no `audience`. The animation is declared as a VideoObject so the
+  // 30-second explainer is discoverable.
+  const nodes = [
+    webPage('/', {
+      name: homeMeta.name,
+      description: homeMeta.summary,
+      extra: { video: ref(homeMeta.video['@id']) },
+    }),
+    homeMeta.video,
+  ];
 </script>
 
-<svelte:head>
-  <title>UroDapter® — Catheter-Free Bladder Instillation</title>
-  <meta
-    name="description"
-    content="UroDapter is a sterile, single-use syringe adapter: a simple way to perform bladder instillations without catheterization. Used in more than 1,000,000 procedures worldwide."
-  />
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, locally built JSON-LD -->
-  {@html jsonLd}
-</svelte:head>
+<PageMeta title={homeMeta.title} description={homeMeta.description} {nodes} />
 
 <!-- Canvas "Főoldal" board (2026-11-18), on white bands instead of the page
      gradient (design system §15): hero + credibility strip → "Why it matters"

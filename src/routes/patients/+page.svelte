@@ -1,4 +1,6 @@
 <script lang="ts">
+  import PageMeta from '$lib/components/shared/PageMeta.svelte';
+  import { patientsMeta, webPage } from '$lib/content/seo';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import WaveBridge from '$lib/components/shared/WaveBridge.svelte';
   import PatientHero from '$lib/components/patients/PatientHero.svelte';
@@ -8,35 +10,16 @@
   import NextSteps from '$lib/components/patients/NextSteps.svelte';
   import { bridgeStories, bridgeEvidence, bridgeNextSteps } from '$lib/content/patients';
 
-  const jsonLd =
-    '<script type="application/ld+json">' +
-    JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'MedicalWebPage',
-      name: 'UroDapter for Patients — Catheter-Free Bladder Instillation',
-      description:
-        'Why patients choose UroDapter for bladder instillation without a catheter: benefits, patient experiences and the clinical evidence.',
-      audience: { '@type': 'Patient' },
-      about: {
-        '@type': 'MedicalDevice',
-        name: 'UroDapter',
-        description:
-          'A small syringe adapter that allows medication to be delivered into the bladder without inserting a catheter.',
-      },
-    }) +
-    '<' +
-    '/script>';
+  const nodes = [
+    webPage('/patients', {
+      name: patientsMeta.name,
+      description: patientsMeta.summary,
+      audience: patientsMeta.audience,
+    }),
+  ];
 </script>
 
-<svelte:head>
-  <title>For Patients — Catheter-Free Bladder Instillation | UroDapter®</title>
-  <meta
-    name="description"
-    content="UroDapter is designed to allow bladder instillation without catheterization — a catheter-free approach that may make repeated treatments more comfortable, less stressful and easier to manage."
-  />
-  <!-- eslint-disable-next-line svelte/no-at-html-tags -- static, locally built JSON-LD -->
-  {@html jsonLd}
-</svelte:head>
+<PageMeta title={patientsMeta.title} description={patientsMeta.description} {nodes} />
 
 <!-- Canvas "Páciens oldal" board (2026-11-18), on white and mist bands with
      blush wave bridges (design system §15): PatientHero → the benefits (mist)

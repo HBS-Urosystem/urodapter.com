@@ -2,9 +2,21 @@
   import { page } from '$app/state';
   import type { ResolvedPathname } from '$app/types';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
+  import PageMeta from '$lib/components/shared/PageMeta.svelte';
+  import { webPage } from '$lib/content/seo';
   import { legalChrome, legalDocs, type LegalBlock, type LegalDoc, type LegalText } from '$lib/content/legal';
 
   let { doc }: { doc: LegalDoc } = $props();
+
+  // A plain WebPage (not about the device), published by UroSystem.
+  const nodes = $derived([
+    webPage(page.url.pathname, {
+      type: 'WebPage',
+      name: doc.metaTitle,
+      description: doc.description,
+      aboutDevice: false,
+    }),
+  ]);
 
   // Sections with a heading get an anchor and a line in "On this page"; the
   // Shipping Policy is one unheaded list, so it has none.
@@ -108,10 +120,7 @@
 
 <svelte:window onscroll={updateActive} onresize={updateActive} />
 
-<svelte:head>
-  <title>{doc.metaTitle}</title>
-  <meta name="description" content={doc.description} />
-</svelte:head>
+<PageMeta title={doc.metaTitle} description={doc.description} {nodes} />
 
 <!-- A legal document (Privacy Policy, Terms of Service, Shipping Policy):
      canvas page rhythm (design system §15) — the mist hero band with the

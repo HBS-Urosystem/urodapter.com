@@ -1,3 +1,9 @@
-# allow crawling everything by default
+# Every crawler may read every page, AI search and training crawlers included
+# (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User,
+# PerplexityBot, Google-Extended, Applebot-Extended, CCBot ...). Whether to
+# name and limit any of them is decision D1 of docs/ai-search-plan.md; until
+# the client decides, nothing is blocked, as before.
 User-agent: *
 Disallow:
+
+Sitemap: https://urodapter.com/sitemap.xml

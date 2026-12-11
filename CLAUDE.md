@@ -44,6 +44,9 @@ Non-negotiables (rationale + specifics in the design system doc):
 - **Motion has exactly three verbs**: the `use:reveal` action, the `→` link-arrow nudge, and the
   bridge arrow. Use `use:reveal` ([src/lib/actions/reveal.ts](src/lib/actions/reveal.ts)) — *not*
   CSS `animation-timeline: view()`, which caused blank compositor paints in Chromium.
+- **Every page's head is `shared/PageMeta`** (title, description, canonical, Open Graph, JSON-LD);
+  its text lives in `src/lib/content/seo.ts`. A new public route also goes into
+  `src/routes/sitemap.xml/+server.ts`. No `<svelte:head>` of its own in a page.
 - **Internal links must use `resolve()`** from `$app/paths` — eslint's
   `no-navigation-without-resolve` fails the build otherwise. URL props are typed `ResolvedPathname`.
 - **Persona colours are parameterised** (`--color-patient` / `-clinician` / `-distributor`). Shared
