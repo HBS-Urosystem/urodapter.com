@@ -1,7 +1,8 @@
-// The explicit-content gate of the Support Center (canvas: "Explicit content
-// warning"). Every [explicit] item — the real-life instillation videos and the
-// 45-minute instruction video — asks first; accepting unlocks them for this
-// visit only. Nothing is stored (no cookie, no storage), so a reload asks again.
+// An explicit-content gate of the Support Center (canvas: "Explicit content
+// warning"). The page has two (2026-12-12): one for the real-life instillation
+// videos and one for the 45-minute instruction video; each asks first, and
+// accepting unlocks only its own videos, for this visit only. Nothing is stored
+// (no cookie, no storage), so a reload asks again.
 export class ExplicitGate {
 	open = $state(false);
 	unlocked = $state(false);

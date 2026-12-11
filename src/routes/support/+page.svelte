@@ -12,11 +12,13 @@
   import { ExplicitGate } from '$lib/components/support/explicit-gate.svelte';
   import VideoPlayerDialog from '$lib/components/support/VideoPlayerDialog.svelte';
   import { VideoPlayer } from '$lib/components/support/video-player.svelte';
-  import { faq } from '$lib/content/support';
+  import { explicitGates, faq } from '$lib/content/support';
 
-  // One gate for the page: the real-life videos and the 45-minute instruction
-  // video share it, so one confirmation unlocks both (for this visit only).
-  const gate = new ExplicitGate();
+  // Two 18+ gates (decision 2026-12-12): the four real-life videos and the
+  // 45-minute instruction video each ask separately, and accepting one does not
+  // unlock the other. Each unlocks for this visit only; nothing is stored.
+  const realVideosGate = new ExplicitGate();
+  const instructionGate = new ExplicitGate();
   // One modal video player for every video on the page (2026-11-25).
   const videoPlayer = new VideoPlayer();
 
@@ -60,14 +62,15 @@
   <SiteHeader variant="page" />
   <main>
     <SupportHero />
-    <UsingSection {gate} {videoPlayer} />
+    <UsingSection gate={realVideosGate} {videoPlayer} />
     <EvidenceSection />
     <TestimonialsSection />
-    <VideosSection {gate} {videoPlayer} />
+    <VideosSection gate={instructionGate} {videoPlayer} />
     <FaqSection />
     <ContactSection />
     <PartnersSection />
   </main>
-  <ExplicitGateDialog {gate} />
+  <ExplicitGateDialog gate={realVideosGate} copy={explicitGates.realVideos} />
+  <ExplicitGateDialog gate={instructionGate} copy={explicitGates.instruction} />
   <VideoPlayerDialog player={videoPlayer} />
 </div>

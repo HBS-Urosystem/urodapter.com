@@ -738,12 +738,41 @@ export const faq: {
 	chevron: "m19.5 8.25-7.5 7.5-7.5-7.5",
 };
 
-export const explicitGate = {
-	heading: "Explicit content warning",
-	body: "The following videos contain explicit medical content. They show how UroDapter works in practice: real treatments performed on real patients.",
-	accept: "I am 18 or older, and I understand the nature of the videos",
-	decline: "I am younger, or I do not want to see explicit medical content",
-	icon: "M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z",
+// The two 18+ warnings of the Support Center (decision 2026-12-12): the four
+// real-life videos and the 45-minute instruction video each ask separately, and
+// each dialog says what its videos show. The dialogs are native <dialog>
+// elements that are always in the server-rendered HTML, so this text is also
+// what search engines and AI crawlers read about the gated videos (they get no
+// VideoObject markup: that would show them past the warning). Plan:
+// docs/ai-search-plan.md, Phase 2 item 7.
+// TODO(client): the two `body` texts are drafts built only from wording already
+// on the site (the old shared body, the card meta and the video title); they
+// need the client's approval.
+export type ExplicitGateCopy = {
+	heading: string;
+	body: string;
+	accept: string;
+	decline: string;
+	icon: string;
+};
+
+const warningIcon = "M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z";
+
+export const explicitGates: { realVideos: ExplicitGateCopy; instruction: ExplicitGateCopy } = {
+	realVideos: {
+		heading: "Explicit content warning",
+		body: "The following four short videos contain explicit medical content. They show how UroDapter works in practice: real bladder instillations performed on real patients, three female patients and one male patient, each between 30 seconds and 1 minute 20 seconds long.",
+		accept: "I am 18 or older, and I understand the nature of the videos",
+		decline: "I am younger, or I do not want to see explicit medical content",
+		icon: warningIcon,
+	},
+	instruction: {
+		heading: "Explicit content warning",
+		body: "The following 45-minute video contains explicit medical content. In it, Sándor Lovász MD, PhD, the inventor of the UroDapter®, gives detailed instructions on the use of the UroDapter®.",
+		accept: "I am 18 or older, and I understand the nature of the video",
+		decline: "I am younger, or I do not want to see explicit medical content",
+		icon: warningIcon,
+	},
 };
 
 // ISO 3166-1 alpha-2 codes of the inhabited countries and territories; the

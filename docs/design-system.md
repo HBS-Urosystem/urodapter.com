@@ -1149,10 +1149,18 @@ with the short answer, the detailed answer one `<details>` deeper; FAQPage JSON-
 `ContactSection` (`#contact`) → `PartnersSection` (`#partners`). The long texts were extracted
 from the board HTML by script, unedited; inline links are `Rich` segments, never `{@html}`.
 
-- **18+ gate** (`explicit-gate.svelte.ts` + `ExplicitGateDialog.svelte`): one `ExplicitGate`
-  instance per page guards the four real-life videos and the 45-minute instruction video. A
+- **18+ gates** (`explicit-gate.svelte.ts` + `ExplicitGateDialog.svelte`): **two** `ExplicitGate`
+  instances on `/support` (2026-12-12, reversing the earlier single shared gate) — one guards the
+  four real-life videos, one the 45-minute instruction video. **Each asks separately; accepting
+  one does not unlock the other.** Each has its own dialog and its own text
+  (`explicitGates.realVideos` / `.instruction` in `content/support.ts`): the body says what the
+  videos show, because the closed `<dialog>`s are in the server-rendered HTML and are the only
+  place crawlers can read about the gated videos (no `VideoObject` for them — it would show them
+  past the warning; `docs/ai-search-plan.md`, Phase 2 item 7). The two body texts are drafts
+  awaiting client approval (`TODO(client)` in the content file). A
   native modal `<dialog>` (focus trapped, Escape = decline); **focus starts on the heading, not
-  on either answer**, so neither choice is pre-selected. Accepting unlocks for this visit only —
+  on either answer**, so neither choice is pre-selected; the heading id comes from `$props.id()`
+  because the page renders two dialogs. Accepting unlocks for this visit only —
   nothing is stored, so no cookie is involved. `gate.request(target, then)` runs `then` inside
   the accept click: the 45-minute instruction video (client-hosted MP4 on
   `www.holyagfajdalom.hu`) opens under its list item and starts playing with sound, with an
