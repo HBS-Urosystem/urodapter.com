@@ -91,9 +91,9 @@ const purpose = (
 		{
 			type: 'terms',
 			items: [
-				{ term: 'Personal data', text: data },
-				{ term: 'Legal basis', text: basis },
-				{ term: 'Retention period', text: retention }
+				{ term: 'Personal data:', text: data },
+				{ term: 'Legal basis:', text: basis },
+				{ term: 'Retention period:', text: retention }
 			]
 		}
 	]
