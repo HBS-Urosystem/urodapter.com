@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageMeta from '$lib/components/shared/PageMeta.svelte';
-  import { absoluteUrl, graphIds, ref, shareImage, shopMeta, webPage } from '$lib/content/seo';
+  import { absoluteUrl, graphIds, ref, shareImage, shopMeta, shopOfferDetails, webPage } from '$lib/content/seo';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import ShopHero from '$lib/components/shop/ShopHero.svelte';
   import ShopInfo from '$lib/components/shop/ShopInfo.svelte';
@@ -16,7 +16,7 @@
   // Product + Offer, so the pack price is machine-readable. The price is the
   // one this visitor sees: with 27% VAT for EU visitors, net for everyone else
   // (crawlers mostly come from outside the EU), and `valueAddedTaxIncluded`
-  // says which of the two it is.
+  // says which of the two it is. Stock, shipping and returns: `shopOfferDetails`.
   const nodes = $derived([
     webPage('/shop', {
       type: 'ItemPage',
@@ -45,6 +45,7 @@
           valueAddedTaxIncluded: data.eu,
         },
         seller: ref(graphIds.organization),
+        ...shopOfferDetails(data.eu),
       },
     },
   ]);

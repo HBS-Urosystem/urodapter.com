@@ -27,7 +27,10 @@ patterns — read the design system doc first.
 **Page head (2026-12-12):** every page's `<head>` is `shared/PageMeta.svelte` — title, meta
 description, canonical URL, Open Graph tags and one JSON-LD `@graph`. The words and the shared
 organization / website / device nodes live in `src/lib/content/seo.ts` (canonical origin
-`siteUrl`); `/sitemap.xml` (`routes/sitemap.xml/+server.ts`, prerendered) lists the public
+`siteUrl`; the shop offer's stock, shipping and returns come from `shopOfferDetails`, built from
+`content/shop.ts` and the Terms' returns section; the Support Center's YouTube videos are
+`youtubeVideo` nodes — upload date and length from `videos.youtubeFacts` in `content/support.ts`,
+name and description from the page's own card text, never the YouTube description); `/sitemap.xml` (`routes/sitemap.xml/+server.ts`, prerendered) lists the public
 routes — add a new page there. Plan and open items: `docs/ai-search-plan.md`, Phase 1.
 
 **Layout note:** shared components live in `src/lib/components/shared/` and take their accent from

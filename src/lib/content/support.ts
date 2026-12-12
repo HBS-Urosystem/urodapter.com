@@ -462,6 +462,8 @@ export const videos = {
 		duration: "3 min",
 		heading: "Concept, theory, benefits – everything about UroDapter in 3 minutes.",
 		href: "https://www.youtube.com/watch?v=x10av1eP8L8",
+		/** The video's YouTube title; used only as its name in the structured data. */
+		title: "Introducing the UroDapter®",
 		image: videoIntroImage,
 		imageAlt: "Video still: Introducing the UroDapter",
 		link: "Watch on YouTube",
@@ -560,6 +562,29 @@ export const videos = {
 			thumb: thumbSunaKarabinos,
 		}
 	],
+	/** Facts about the YouTube videos above, for their structured data (VideoObject),
+	 *  keyed by YouTube video id: the upload date and the exact length, as YouTube
+	 *  gives them (read 2026-12-12; client task #35). Six are on the UroSystem
+	 *  channel (@urosystemltd3699); Fz-_nM6oXXc, bZ--jNk-REI, JGCQIvi4LJg and
+	 *  yCR1AM-eCMk are on the channels of Pelvic Health Support, Dawa Medical,
+	 *  the Interstitial Cystitis Association and UroNurse.
+	 *  The YouTube descriptions are deliberately NOT used: several of them claim
+	 *  more than this site does ("completely replaces the catheter",
+	 *  "painless and complication-free", "eliminate catheter complications"),
+	 *  so each video's name and description in the structured data are the
+	 *  words this page already shows for it. */
+	youtubeFacts: {
+		"x10av1eP8L8": { uploadDate: "2023-01-30T06:48:59-08:00", duration: "PT3M4S" },
+		"MONZqHMJv7Q": { uploadDate: "2021-03-02T02:27:32-08:00", duration: "PT1M13S" },
+		"dQtB2cPLD-w": { uploadDate: "2024-06-18T15:00:24-07:00", duration: "PT4M39S" },
+		"CEGjtWhIMKI": { uploadDate: "2024-06-20T07:55:09-07:00", duration: "PT9M37S" },
+		"s_urKNb2Fa0": { uploadDate: "2024-06-20T08:29:12-07:00", duration: "PT17M16S" },
+		"qyPv5P9SClE": { uploadDate: "2024-06-20T08:33:33-07:00", duration: "PT8M18S" },
+		"Fz-_nM6oXXc": { uploadDate: "2024-04-09T09:45:02-07:00", duration: "PT44M53S" },
+		"bZ--jNk-REI": { uploadDate: "2025-09-30T21:00:51-07:00", duration: "PT49M22S" },
+		"JGCQIvi4LJg": { uploadDate: "2025-11-21T13:55:39-08:00", duration: "PT1H2M50S" },
+		"yCR1AM-eCMk": { uploadDate: "2023-10-28T19:44:28-07:00", duration: "PT38M36S" },
+	} as Record<string, { uploadDate: string; duration: string }>,
 	explicitLabel: "Explicit medical content · 18+",
 	// Every video plays in a modal player (owner direction 2026-11-25); the
 	// 45-minute instruction video only after the 18+ warning.

@@ -106,7 +106,7 @@ esetében mindegyik szabályozási kockázatot is jelent.
 
 | # | Döntés | Javaslat | Ki dönt |
 |---|---|---|---|
-| D1 | **MI-robotokra vonatkozó szabály.** A kereső- és válaszrobotok (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Bingbot, Googlebot) azért töltik le az oldalakat, hogy hivatkozzanak rájuk. A tanító robotok (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) a jövőbeli modellekhez gyűjtenek szöveget. | Mindkettő engedélyezése. A keresőrobotok kitiltása kiveszi az oldalt az MI-válaszokból; a tanító robotok kitiltása azt jelenti, hogy a jövőbeli modellek csak harmadik féltől tanulnak a UroDapterről — így terjednek a téves állítások. Az oldalon nincs bizalmas tartalom. | Ügyfél |
+| D1 | **MI-robotokra vonatkozó szabály.** A kereső- és válaszrobotok (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Bingbot, Googlebot) azért töltik le az oldalakat, hogy hivatkozzanak rájuk. A tanító robotok (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot) a jövőbeli modellekhez gyűjtenek szöveget. | Mindkettő engedélyezése. A keresőrobotok kitiltása kiveszi az oldalt az MI-válaszokból; a tanító robotok kitiltása azt jelenti, hogy a jövőbeli modellek csak harmadik féltől tanulnak a UroDapterről — így terjednek a téves állítások. Az oldalon nincs bizalmas tartalom. **Elfogadva 2026-12-12** (ügyfélfeladat #28): mindkettő engedélyezve, a `static/robots.txt` név szerint felsorolja őket. | Ügyfél |
 | D2 | **Célkérdések listája** (§8, kb. 30 kérdés). | A §2-ből kiindulva, az ügyfélszolgálati postafiók és az űrlapok tárgysorai alapján pontosítva. | Tulajdonos + ügyfél |
 | D3 | **Egységes ténylap**: minden §2-beli tényhez egy jóváhagyott megfogalmazás, a szabályozási státuszt leíró mondattal és a termék más neveivel együtt. | Egyszer megírni a `src/lib/content/site.ts`-ben, és innen használni a JSON-LD-ben és a szövegekben. | Ügyfél hagyja jóvá |
 | D4 | **Orvosszakmai lektor** megnevezése a beteg-, klinikusi és bizonyítéktartalmakon (név, szerep, ellenőrzés dátuma). | Egészségügyi témánál erősen ajánlott; meg kell kérdezni az ügyfelet, ki vállalhatja. | Ügyfél |
@@ -125,11 +125,11 @@ Cél: az 1. és 2. eredmény. Új, látható szöveg csak ott kerül ki, ahol je
 > |---|---|
 > | 1. Oldaltérkép | Kész. Kanonikus domain: `https://urodapter.com` (a `www.` most erre irányít át). `lastmod` **nincs**: a build dátuma nem a tartalom változásának dátuma, és a hamis dátum rosszabb, mint a semmilyen. Új nyilvános oldalnál a `sitemap.xml/+server.ts` listáját bővíteni kell. |
 > | 2. Közös fejléc-komponens | Kész, minden oldalon (a jogi oldalakon is). Megosztási kép: a termékfotó a márka sötétkékjén, szöveg nélkül, 1200×630. Az „Introducing the UroDapter” kép **nem** került be, mert a rajta lévő szöveg („completely replaces the catheter”) erősebb állítás, mint amit az oldal tesz. |
-> | 3. Entitásgráf | Kész: `Organization` (UroSystem Zrt., cím a Privacy Policyból), `WebSite`, `Product` + `MedicalDevice` (`alternateName`: iAluadapter, MID-ii), állandó `@id`-kkel; minden oldal erre hivatkozik. **Nyitott:** az eszközleírás átmenetileg a főoldal meglévő leírása (`TODO(client)`, D3); `sameAs` és logó nincs (meg kell erősíteni a hivatalos profilokat); `lastReviewed` / `reviewedBy` a D4 után. |
-> | 4. `VideoObject` | A főoldali animációnál kész: abszolút URL-ek, `uploadDate` 2023-03-09 (a kliens fájlnevéből). A Support Center YouTube-videóihoz még nincs: feltöltési dátum és jóváhagyott összefoglaló kell hozzájuk (2. fázis, 7. pont). A 18+ kapu mögötti videók szándékosan nem kapnak. |
-> | 5. `/shop` ajánlat | Részben: az ár az, amit a látogató lát, `valueAddedTaxIncluded` jelzi, hogy áfás-e; `url` és eladó (`seller`) megvan. **Nincs még** `availability`, `shippingDetails`, `hasMerchantReturnPolicy`: ezekhez az ügyféltől kell tény (készlet, a visszaküldés költsége), mert pontatlan adatot nem írunk be. |
+> | 3. Entitásgráf | Kész: `Organization` (UroSystem Zrt., cím a Privacy Policyból), `WebSite`, `Product` + `MedicalDevice` (`alternateName`: iAluadapter, MID-ii), állandó `@id`-kkel; minden oldal erre hivatkozik. `sameAs` és logó kész (2026-12-12, ügyfélfeladat #31): a UroSystem YouTube-csatornája és LinkedIn-oldala, valamint a urosystem.com logója — pontosan azok, amelyeket a urosystem.com a saját strukturált adatában megad (`urosystem.kit1`, `src/routes/+layout.svelte`). A Facebook-, Instagram- és Twitter-link ott ki van kommentezve, ezért nem került be. **Nyitott:** az eszközleírás átmenetileg a főoldal meglévő leírása (`TODO(client)`, D3); `lastReviewed` / `reviewedBy` a D4 után. |
+> | 4. `VideoObject` | A főoldali animációnál kész: abszolút URL-ek, `uploadDate` 2023-03-09 (a kliens fájlnevéből). A Support Center 10 YouTube-videójánál is kész (2026-12-12, ügyfélfeladat #35): `uploadDate` és pontos hossz a YouTube-ról (`videos.youtubeFacts`, `content/support.ts`), név és leírás az oldal saját szövegéből (`youtubeVideo`, `content/seo.ts`). A YouTube-leírásokat **nem** használjuk: a UroSystem-csatornán több is erősebb állítást tesz, mint az oldal („completely replaces the catheter”, „painless and complication-free”, „eliminate catheter complications”); ezeket a csatornán érdemes javítani (3. fázis). A 18+ kapu mögötti videók szándékosan nem kapnak. |
+> | 5. `/shop` ajánlat | Kész (2026-12-12, ügyfélfeladat #33). Az ár az, amit a látogató lát, `valueAddedTaxIncluded` jelzi, hogy áfás-e; `url`, eladó (`seller`). `availability`: mindig készleten (`InStock`, az ügyfél szerint). `shippingDetails` a `/shop` adataiból: EU-tagállamok 1 csomag €10 (EU-s látogatónak áfával €12,70), 12 nap; USA €10, 10 nap. A többi ország kimaradt, mert a shop régiónként adja meg őket, nem országonként. `hasMerchantReturnPolicy` a Terms of Service „Returns and Right of Withdrawal” részéből: 30 nap, postán, a visszaküldés ingyenes (az eladó küld címkét), teljes visszatérítés, csak bontatlan csomag. Kód: `shopOfferDetails` a `content/seo.ts`-ben. |
 > | 6. `/partners` | Kész (`MedicalWebPage`, forgalmazói célközönség). |
-> | 7. robots.txt | `Sitemap:` sor kész. A robotok név szerinti felsorolása a D1 döntésre vár; addig minden robot mindent olvashat, ahogy eddig. |
+> | 7. robots.txt | Kész. `Sitemap:` sor; a D1 szerint (elfogadva 2026-12-12) az MI-kereső- és a tanító robotok név szerint, `Allow: /` szabállyal; minden más robot mindent olvashat. |
 > | 8. Netlify / Cloudflare | **Nincs kész, nem kódfeladat.** A domain előtt Cloudflare áll (a válaszfejlécek szerint), és a Cloudflare-nek van MI-robotokat blokkoló beállítása (AI Crawl Control / Block AI bots, Bot Fight Mode). Ezt a Cloudflare- és a Netlify-felületen kell megnézni. A urodapter.com 2026-12-12-én még a régi oldalt szolgálja ki. |
 > | 9. `llms.txt` | A 2. fázis bizonyítékoldalai után. |
 > | 10. Ellenőrzés | A Schema.org validátor 0 hibát és 0 figyelmeztetést ad; minden oldalon pontosan egy cím, egy kanonikus link és egy JSON-LD van, kliensoldali navigáció után is. A Google Rich Results Testet élesítés után kell lefuttatni, mert az a localhostot nem éri el. |
@@ -253,6 +253,9 @@ az ügyfél (valamint a D4 szerinti lektor) jóváhagyja.
      kerül, mert az csak kattintásra nyílik meg. A teljes
      szöveget a YouTube feliratai adják, ezeket a Google már olvassa. A 3. fázisban meg kell
      kérni a csatornák tulajdonosait, hogy a videó leírása linkeljen a urodapter.com-ra.
+     *Állapot 2026-12-12:* a `VideoObject`-ek elkészültek; a `description` egyelőre az oldal
+     meglévő kártyaszövege. A kártyára kerülő 2–3 mondatos összefoglaló továbbra is jóváhagyásra
+     vár; a YouTube-leírások erre nem alkalmasak (lásd az 1. fázis 4. pontját).
 8. **Dátumok.** Látható „Last reviewed” (utoljára ellenőrizve) dátum az útvonal-, bizonyíték- és
    jogi oldalakon, a JSON-LD `lastReviewed` mezőjével egyezően.
 
@@ -313,7 +316,7 @@ a többi útmutatás nagyrészt gyakorlati tapasztalat.
 ## 10. Nyitott kérdések
 
 1. Kanonikus domain: `www.urodapter.com` vagy `urodapter.com`? (Az oldaltérképhez és a kanonikus URL-ekhez kell.)
-2. A hivatalos közösségimédia- és videóprofilok a `sameAs` mezőhöz.
+2. ~~A hivatalos közösségimédia- és videóprofilok a `sameAs` mezőhöz.~~ Megoldva 2026-12-12: a urosystem.com saját strukturált adatában szereplő profilok.
 3. Végleges-e, hogy az oldal csak angol nyelvű? Magyar vagy német oldalakhoz `hreflang` és
    külön tesztkérdések kellenének — ez a terven kívül esik.
 4. Ki vállalja az orvosszakmai lektor szerepét (D4)?

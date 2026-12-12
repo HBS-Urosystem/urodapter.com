@@ -13,6 +13,9 @@
 // Claims are never strengthened here either: the page names and descriptions
 // below are the ones the pages already carried before this change.
 
+import { withdrawalTermsHref } from '$lib/content/legal';
+import { shop, shownPrice } from '$lib/content/shop';
+
 /** The canonical origin. The domain answers on the bare host today
  *  (www.urodapter.com redirects to urodapter.com, checked 2026-12-12); change
  *  this one line if that is ever reversed. */
@@ -53,6 +56,13 @@ const organization = {
 	name: 'UroSystem Zrt.',
 	alternateName: 'UroSystem Ltd.',
 	url: 'https://www.urosystem.com',
+	// The maker's own logo and official profiles, exactly as urosystem.com
+	// declares them in its own structured data (urosystem.kit1,
+	// src/routes/+layout.svelte; plan item 3, client task #31, 2026-12-12).
+	// The Facebook, Instagram and Twitter links there are commented out in
+	// that site's header and footer, so they are not listed here.
+	logo: 'https://www.urosystem.com/android-chrome-512x512.png',
+	sameAs: ['https://www.youtube.com/@urosystemltd3699', 'https://www.linkedin.com/company/urosystem-inc'],
 	// The data controller's address in the Privacy Policy (content/legal.ts).
 	address: {
 		'@type': 'PostalAddress',
@@ -191,6 +201,37 @@ export const partnersMeta = {
 	audience: { '@type': 'BusinessAudience', audienceType: 'Distributor' }
 };
 
+/** A VideoObject for a YouTube video the page embeds. `facts` (upload date,
+ *  ISO 8601 duration) come from YouTube; `name` and `description` are the
+ *  page's own words for the video, never the YouTube description (see
+ *  `videos.youtubeFacts` in content/support.ts). */
+export const youtubeVideo = ({
+	href,
+	name,
+	description,
+	facts
+}: {
+	href: string;
+	name: string;
+	description: string;
+	facts: { uploadDate: string; duration: string };
+}): Node => {
+	const id = new URL(href).searchParams.get('v');
+	if (!id) throw new Error(`Not a YouTube watch URL: ${href}`);
+	return {
+		'@type': 'VideoObject',
+		'@id': `${siteUrl}/support#video-${id}`,
+		name,
+		description,
+		thumbnailUrl: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+		uploadDate: facts.uploadDate,
+		duration: facts.duration,
+		url: `https://www.youtube.com/watch?v=${id}`,
+		embedUrl: `https://www.youtube.com/embed/${id}`,
+		about: ref(ids.device)
+	};
+};
+
 export const supportMeta = {
 	title: 'Support Center — Instructions, Evidence, Videos, FAQ | UroDapter®',
 	description:
@@ -207,3 +248,61 @@ export const shopMeta = {
 	productName: 'UroDapter® · pack of 10',
 	productId: `${siteUrl}/shop#product`
 };
+
+/** EU member states (ISO 3166-1 alpha-2): the "European countries" delivery
+ *  row, limited to the countries the 27% VAT rule of content/shop.ts covers. */
+const euCountries = [
+	'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
+	'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'
+];
+
+/** The estimated delivery time of a row of the shop's "Delivery time" card, in
+ *  calendar days ("12 days" → 12). */
+const deliveryDays = (label: string): number => {
+	const row = shop.info.delivery.rows.find((r) => r.label === label);
+	if (!row) throw new Error(`content/shop.ts has no delivery row "${label}"`);
+	return parseInt(row.value, 10);
+};
+
+/** One shipping option of the offer: the rate for one pack (the offer's unit)
+ *  and the shop's single delivery estimate for those countries. */
+const shippingDetails = (countries: string[], rate: number, days: number) => ({
+	'@type': 'OfferShippingDetails',
+	shippingDestination: countries.map((addressCountry) => ({ '@type': 'DefinedRegion', addressCountry })),
+	shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: 'EUR' },
+	deliveryTime: {
+		'@type': 'ShippingDeliveryTime',
+		// The shop gives one estimate per region, not a range.
+		transitTime: { '@type': 'QuantitativeValue', minValue: days, maxValue: days, unitCode: 'DAY' }
+	}
+});
+
+/** Stock, shipping and returns for the /shop offer (plan item 5; client task
+ *  #33, 2026-12-12: always in stock; shipping as on /shop; returns as in the
+ *  Terms of Service). Facts come from content/shop.ts and content/legal.ts:
+ *  · shipping, one pack: €10 to the EU (+27% VAT for EU visitors, like the
+ *    price), €10 to the USA (no VAT); delivery 12 and 10 days. Other
+ *    countries are left out: the shop lists them by region, not by country;
+ *  · returns (Terms, "Returns and Right of Withdrawal"): 30 days from receipt,
+ *    by post, return label at the seller's cost, full refund including
+ *    standard delivery; opened sterile packs are excluded, so only new
+ *    (unopened) packs are returnable. */
+export const shopOfferDetails = (eu: boolean) => ({
+	availability: 'https://schema.org/InStock',
+	itemCondition: 'https://schema.org/NewCondition',
+	shippingDetails: [
+		shippingDetails(euCountries, shownPrice(shop.buy.shippingRates[0].price, eu), deliveryDays('European countries')),
+		shippingDetails(['US'], shop.buy.shippingRatesUs[0].price, deliveryDays('USA'))
+	],
+	hasMerchantReturnPolicy: {
+		'@type': 'MerchantReturnPolicy',
+		applicableCountry: [...euCountries, 'US'],
+		returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+		merchantReturnDays: 30,
+		returnMethod: 'https://schema.org/ReturnByMail',
+		returnFees: 'https://schema.org/FreeReturn',
+		refundType: 'https://schema.org/FullRefund',
+		itemCondition: 'https://schema.org/NewCondition',
+		merchantReturnLink: absoluteUrl(withdrawalTermsHref)
+	}
+});

@@ -1,6 +1,6 @@
 <script lang="ts">
   import PageMeta from '$lib/components/shared/PageMeta.svelte';
-  import { absoluteUrl, supportMeta, webPage } from '$lib/content/seo';
+  import { absoluteUrl, supportMeta, webPage, youtubeVideo } from '$lib/content/seo';
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import SupportHero from '$lib/components/support/SupportHero.svelte';
   import UsingSection from '$lib/components/support/UsingSection.svelte';
@@ -14,7 +14,7 @@
   import { ExplicitGate } from '$lib/components/support/explicit-gate.svelte';
   import VideoPlayerDialog from '$lib/components/support/VideoPlayerDialog.svelte';
   import { VideoPlayer } from '$lib/components/support/video-player.svelte';
-  import { explicitGates, faq } from '$lib/content/support';
+  import { explicitGates, faq, videos } from '$lib/content/support';
 
   // Two 18+ gates (decision 2026-12-12): the four real-life videos and the
   // 45-minute instruction video each ask separately, and accepting one does not
@@ -24,11 +24,38 @@
   // One modal video player for every video on the page (2026-11-25).
   const videoPlayer = new VideoPlayer();
 
-  // MedicalWebPage + FAQPage: the questions and short answers are
-  // machine-readable. The gated videos get no VideoObject (it would show them
-  // past the 18+ warning); their descriptions are in the warning dialogs.
+  // The YouTube videos of the Videos section, each named and described with the
+  // words the page shows for it. The 45-minute instruction video is not on
+  // YouTube and is behind the 18+ warning, so it gets none.
+  const youtube = [
+    { href: videos.feature.href, name: videos.feature.title, description: videos.feature.heading },
+    { href: videos.howTo.href, name: videos.howTo.heading, description: videos.howTo.heading },
+    ...videos.webinar.parts.map((p) => ({
+      href: p.href,
+      name: `UroDapter webinar, part ${p.part}: ${p.title}`,
+      description: p.body,
+    })),
+    ...videos.more
+      .filter((v) => !v.explicit)
+      .map((v) => ({ href: v.href, name: v.title, description: v.title })),
+  ].map((v) => {
+    const id = new URL(v.href).searchParams.get('v') ?? '';
+    const facts = videos.youtubeFacts[id];
+    if (!facts) throw new Error(`content/support.ts: no youtubeFacts for ${v.href}`);
+    return youtubeVideo({ ...v, facts });
+  });
+
+  // MedicalWebPage + FAQPage + the YouTube videos: the questions, short
+  // answers and videos are machine-readable. The gated videos get no
+  // VideoObject (it would show them past the 18+ warning); their descriptions
+  // are in the warning dialogs.
   const nodes = [
-    webPage('/support', { name: supportMeta.name, description: supportMeta.description }),
+    webPage('/support', {
+      name: supportMeta.name,
+      description: supportMeta.description,
+      extra: { video: youtube.map((v) => ({ '@id': v['@id'] })) },
+    }),
+    ...youtube,
     {
       '@type': 'FAQPage',
       '@id': `${absoluteUrl('/support')}#faq`,
