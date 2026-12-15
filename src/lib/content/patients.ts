@@ -148,6 +148,8 @@ export const stories = {
 			'A warm, candid portrait of a patient in daily life — relaxed and smiling, conveying quality of life rather than treatment.',
 	},
 	// Theme labels visually rhyme with the Section 3 benefit cards (docx note)
+	// Link labels: "Read more patient stories" on every card, not the patient's
+	// name (owner direction 2026-12-15); all four go to the same stories page.
 	testimonials: [
 		{
 			theme: 'Life-changing',
@@ -156,7 +158,7 @@ export const stories = {
 			quote: 'This tiny adapter has been a game changer in my treatment',
 			author: 'Kathy',
 			meta: 'Female IC/BPS patient, USA',
-			linkLabel: 'Read Kathy’s story',
+			linkLabel: 'Read more patient stories',
 			href: storiesHref,
 		},
 		{
@@ -167,7 +169,7 @@ export const stories = {
 				'I’ve been using UroDapters for the last two years, and they’ve made a huge difference. They’re not painful, easy to learn how to use, and I absolutely love them!',
 			author: 'Sue',
 			meta: 'Female chronic UTI patient, USA',
-			linkLabel: 'Read Sue’s story',
+			linkLabel: 'Read more patient stories',
 			href: storiesHref,
 		},
 		{
@@ -178,7 +180,7 @@ export const stories = {
 				'Using the UroDapter does not cause me mental distress or pain, and it has never caused any infection or complications in 1.5 years.',
 			author: 'Reka',
 			meta: 'Female IC/BPS patient, Hungary',
-			linkLabel: 'Read Reka’s story',
+			linkLabel: 'Read more patient stories',
 			href: storiesHref,
 		},
 		{
@@ -189,7 +191,7 @@ export const stories = {
 				'I use the UroDapter for self-treatment at home with intravesical medication. With UroDapter, I experience no pain during treatments, unlike when I used catheters.',
 			author: 'Piotr',
 			meta: 'Male IC/BPS patient, Poland',
-			linkLabel: 'Read Piotr’s story',
+			linkLabel: 'Read more patient stories',
 			href: storiesHref,
 		},
 	],

@@ -1061,9 +1061,14 @@ wordmark; client task list 2026-11-18, row 6) and "UroDapter® is a product of U
 below it. Row 6 also asked for a "Company" label beside the logo; it was removed on 2026-11-28
 because the "product of" line already says what the logo stands for, and a lone uppercase word
 after a divider read like a menu heading or a link to a page that does not exist. Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
-(`static/docs/UroDapter_Users_Manual.pdf`, the file the old urosystem.com served). Bottom row:
+(`static/docs/UroDapter_Users_Manual.pdf`; until 2026-12-15 the file the old urosystem.com served,
+since then the client's 2025 multilingual IFU — English, German, Spanish, French — at the same URL). Bottom row:
 the regulatory line and the legal documents — **launch-blocking until the client confirms they
-are current** (task list rows 10, 13–16). Under that row, on every page, one 13px powder line:
+are current** (task list rows 10, 13–16). Under that row, on every page, a 14px powder line:
+the **medical review** (`siteFooter.medicalReview`, 2026-12-15) — "Medically reviewed by Béla
+Köves MD, PhD, urologist, Chief Medical Officer · Last reviewed 15 December 2026", the date in a
+`<time>`; the same reviewer and date are every page's `reviewedBy` / `lastReviewed` in the
+JSON-LD, so the line and the data change together. Under it, one 13px powder line:
 the **image disclosure** (`siteFooter.imageNote`, 2026-11-30) — the people in the site's photos
 are models or AI-generated, not the patients or clinicians quoted. "Unless stated otherwise"
 exempts the real people: the named video thumbnails and the real-life instillation videos. The
@@ -1156,8 +1161,8 @@ from the board HTML by script, unedited; inline links are `Rich` segments, never
   (`explicitGates.realVideos` / `.instruction` in `content/support.ts`): the body says what the
   videos show, because the closed `<dialog>`s are in the server-rendered HTML and are the only
   place crawlers can read about the gated videos (no `VideoObject` for them — it would show them
-  past the warning; `docs/ai-search-plan.md`, Phase 2 item 7). The two body texts are drafts
-  awaiting client approval (`TODO(client)` in the content file). A
+  past the warning; `docs/ai-search-plan.md`, Phase 2 item 7). The two body texts are
+  client-approved (task #36, 2026-12-15). A
   native modal `<dialog>` (focus trapped, Escape = decline); **focus starts on the heading, not
   on either answer**, so neither choice is pre-selected; the heading id comes from `$props.id()`
   because the page renders two dialogs. Accepting unlocks for this visit only —

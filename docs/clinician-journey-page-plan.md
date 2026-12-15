@@ -166,7 +166,7 @@ mobile.**
 | "Small icons for the indications would be nice" (§5) | Five icon cards. `IndicationsStrip` is designed for ~4 chips, so five got their own grid instead of squeezing it |
 | "I'd make a separate box out of this" (§5 paragraph) | The "local therapy would be more effective…" paragraph is its own `.surface-panel` box below the chips |
 | "This obviously has to be uploaded" (§6 publication list) | Three publications already cited on this site are listed, with "See all publications in the Support Center →". **Open item — the full list is still owed.** |
-| "This too has to be uploaded. More numbers could be thrown around here — how many countries etc." (§7) | Two `StatCard`s (1,000,000+ procedures; 85 countries with the IBSA attribution) + the three named partners |
+| "This too has to be uploaded. More numbers could be thrown around here — how many countries etc." (§7) | Two `StatCard`s (2,000,000+ products sold worldwide — owner figure 2026-12-15, was 1,000,000+ procedures; 85 countries with the IBSA attribution) + the three named partners |
 | "Two kinds of form / e-mail could go here: one to invite the patient to this site, one for colleagues and management" (secondary CTA) | The tier carries the docx's two buttons ("For patients" / "For clinicians"), currently linking to the two journeys. **Open item — they should become share/e-mail forms.** |
 | "If it's one deep content, this is the only way to steer" (last section) | The last bridge line and the "Dive deep" Support Center box are rendered as **one** closing band |
 

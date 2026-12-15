@@ -125,9 +125,9 @@ export const heroTrustStats: {
 	icon: string;
 	emphasis?: boolean;
 }[] = [
-	// docx: "1 Million+ Uses / 1 Million+ Procedures" → Procedures, in the
-	// numeral style the rest of the site already uses.
-	{ title: '1,000,000+', sub: 'procedures worldwide', icon: iconUsers, emphasis: true },
+	// Products sold, not procedures: owner figure and wording 2026-12-15 (was
+	// "1,000,000+ procedures worldwide", from the docx's "1 Million+ Procedures").
+	{ title: '2,000,000+', sub: 'products sold worldwide', icon: iconUsers, emphasis: true },
 	{
 		title: 'Scientifically validated',
 		// The three journals the site already cites: Int J Urol (Lovász, 2019),
@@ -150,14 +150,19 @@ export const heroTrustStats: {
 	// docx: "FDA Registered (?) / CE Marked / MDR". The client's own question
 	// mark is answered by the approved CMS wording: the device is *listed* with
 	// the FDA, never "FDA approved" or "FDA registered".
-	{ title: 'CE marked & FDA listed', sub: 'ISO 13485 certified QMS', icon: iconShieldCheck },
+	// "compliant", not "certified": the production's QMS complies with ISO 13485
+	// (owner wording 2026-12-15; see `heroRegulatory`).
+	{ title: 'CE marked & FDA listed', sub: 'ISO 13485 compliant QMS', icon: iconShieldCheck },
 ];
 
 // blocks/index/regulatory.en.md + blocks/company/quality.en.md — the one line
 // that keeps the regulatory facts on the site now that the journey pages point
-// at the Support Center for them. Kept unchanged under the strip (D8).
+// at the Support Center for them. Kept unchanged under the strip (D8), except
+// the ISO 13485 sentences: owner wording 2026-12-15 (the production's QMS
+// complies with the standard; UroSystem itself is certified), also in the
+// footer's `siteFooter.regulatory`.
 export const heroRegulatory =
-	'UroDapter® holds required CE certification and is listed with the U.S. Food and Drug Administration (FDA). The quality management system behind it is certified to ISO 13485.';
+	'UroDapter® holds required CE certification and is listed with the U.S. Food and Drug Administration (FDA). The quality management system behind the production complies with ISO 13485. UroSystem is an ISO 13485-certified company, too.';
 
 // docx: "1-1 testimonials – should be put to different place than the rest of
 // the list", i.e. away from the credibility strip. They rotate in a glass panel
@@ -427,12 +432,13 @@ export const proof = {
 	eyebrow: 'The numbers',
 	heading: 'Scientifically validated, globally certified',
 	intro:
-		'Peer-reviewed clinical evidence, a certified quality management system, and more than a million procedures behind it.',
+		'Peer-reviewed clinical evidence, a certified quality management system, and 2,000,000+ products sold worldwide.',
 	stats: [
 		{
-			highlight: '1,000,000+',
-			rest: 'Procedures performed with the UroDapter® worldwide.',
-			source: 'Urosystem, 2025',
+			// Owner figure 2026-12-15 (was 1,000,000+ procedures, Urosystem, 2025).
+			highlight: '2,000,000+',
+			rest: 'UroDapter® products sold worldwide.',
+			source: 'UroSystem, 2026',
 			icon: iconUsers,
 		},
 		{
@@ -525,7 +531,7 @@ export const clinicians = {
 	heading:
 		'Improve the catheter-free bladder instillation experience without major workflow changes',
 	intro:
-		'UroDapter® allows catheter-free bladder instillation and has been used in more than 1,000,000 procedures worldwide by world-leading experts.',
+		'UroDapter® allows catheter-free bladder instillation and is used by world-leading experts, with 2,000,000+ products sold worldwide.',
 	benefits: [
 		{
 			title: 'Pain-free insertion',
@@ -583,7 +589,7 @@ export const distributors = {
 	// "FDA-listed", not the CMS's "FDA-registered" (owner direction 2026-10-05):
 	// the device is listed with the FDA — see the credibility strip above.
 	intro:
-		'UroDapter® is CE-marked, FDA-listed and used in 1,000,000+ procedures — a differentiated addition to your urology portfolio.',
+		'UroDapter® is CE-marked and FDA-listed, with 2,000,000+ products sold worldwide — a differentiated addition to your urology portfolio.',
 	benefits: [
 		{
 			title: 'Product Value',

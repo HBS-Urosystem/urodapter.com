@@ -60,7 +60,24 @@ export const siteFooter = {
 		ariaLabel: 'UroSystem Zrt., www.urosystem.com',
 		productOf: 'UroDapter® is a product of UroSystem Zrt.'
 	},
-	regulatory: 'CE marked · FDA listed · ISO 13485 certified QMS',
+	// The ISO 13485 sentences: owner wording 2026-12-15, the same as the home
+	// page's `heroRegulatory`. Also the JSON-LD "Regulatory status" (content/seo.ts).
+	regulatory:
+		'CE marked · FDA listed. The quality management system behind the production complies with ISO 13485. UroSystem is an ISO 13485-certified company, too.',
+	// Medical review (decision D4 of docs/ai-search-plan.md, client task #30):
+	// the client's reviewer read every page of the site on the date below
+	// (owner, 2026-12-15). The same facts are each page's `reviewedBy` and
+	// `lastReviewed` in the structured data (content/seo.ts), so change the date
+	// only after a new review of the whole site.
+	medicalReview: {
+		before: 'Medically reviewed by',
+		name: 'Béla Köves',
+		credentials: 'MD, PhD',
+		role: 'urologist, Chief Medical Officer',
+		dateLabel: 'Last reviewed',
+		date: '2026-12-15',
+		dateText: '15 December 2026'
+	},
 	// Image disclosure (2026-11-30): the people in the site's photos are models
 	// or AI-generated, shown beside real patient and clinician quotes — review of
 	// the people images, rows 1, 2, 4 and 5. "Unless stated otherwise" keeps the
@@ -76,7 +93,8 @@ export const siteFooter = {
 	] satisfies NavLink[],
 	// Task list row 11: the IFU is on the Support Center too, but belongs in the
 	// footer as well.
-	ifu: { label: 'Instructions For Use', note: 'PDF, 0.2 MB', href: ifuHref },
+	// The 2025 multilingual IFU (EN, DE, ES, FR) since 2026-12-15.
+	ifu: { label: 'Instructions For Use', note: 'PDF, 0.3 MB', href: ifuHref },
 	// Task list row 10: launch-blocking until the documents are confirmed to be
 	// current (rows 13–16). UroSystem's documents, served on this site since
 	// 2026-11-26 (content/legal.ts; they were links to urosystem.com before).

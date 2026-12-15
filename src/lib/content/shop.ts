@@ -44,7 +44,8 @@ const facts = (shipping: string) => [
 	'10 adapters per pack',
 	shipping,
 	'Bank card payment secured by Stripe',
-	'CE marked · FDA listed · ISO 13485 certified QMS'
+	// "compliant": owner wording 2026-12-15 (see `heroRegulatory` in content/home.ts).
+	'CE marked · FDA listed · ISO 13485 compliant QMS'
 ];
 
 export const shop = {

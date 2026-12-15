@@ -40,7 +40,7 @@
   <!-- "Trusted Worldwide" figures (canvas, 2026-11-21): one band under a
        navy rule — light 48px figures over their label, hairline dividers —
        not cards. The middle figure takes the pine accent, as on the canvas. -->
-  <!-- Stacked below lg (a 48px "1,000,000+" needs a third of a wide row), with
+  <!-- Stacked below lg (a 48px "2,000,000+" needs a third of a wide row), with
        hairlines between the rows instead of beside the columns. -->
   <dl use:reveal class="mt-10 grid lg:grid-cols-3 border-t-2 border-navy-950 border-b border-b-mist dark:border-white/60 dark:border-b-white/10">
     {#each socialProof.stats as stat, i (stat.label)}

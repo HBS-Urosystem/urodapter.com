@@ -2,9 +2,9 @@
 // image, and the structured data (JSON-LD) every page carries.
 // Plan: docs/ai-search-plan.md, Phase 1 (built 2026-12-12).
 //
-// Every page's JSON-LD is one @graph that starts with the same three nodes —
-// the maker (Organization), this website (WebSite) and the device
-// (Product + MedicalDevice) — with stable @ids, so search engines and AI
+// Every page's JSON-LD is one @graph that starts with the same four nodes —
+// the maker (Organization), this website (WebSite), the device
+// (Product + MedicalDevice) and the medical reviewer (Person) — with stable @ids, so search engines and AI
 // systems can join the pages into one entity: "UroDapter, made by
 // UroSystem Zrt., also sold as iAluadapter and MID-ii". Each page then adds
 // its own WebPage node (and, where relevant, a video, FAQ or product offer)
@@ -15,6 +15,7 @@
 
 import { withdrawalTermsHref } from '$lib/content/legal';
 import { shop, shownPrice } from '$lib/content/shop';
+import { siteFooter } from '$lib/content/site';
 
 /** The canonical origin. The domain answers on the bare host today
  *  (www.urodapter.com redirects to urodapter.com, checked 2026-12-12); change
@@ -38,15 +39,16 @@ export const siteName = 'UroDapter®';
 const ids = {
 	organization: `${siteUrl}/#organization`,
 	website: `${siteUrl}/#website`,
-	device: `${siteUrl}/#urodapter`
+	device: `${siteUrl}/#urodapter`,
+	medicalReviewer: `${siteUrl}/#medical-reviewer`
 };
 
 /** A reference to another node of the graph. */
 export const ref = (id: string) => ({ '@id': id });
 
-/** The one description of the device that every page's structured data uses.
- *  TODO(client): decision D3 of docs/ai-search-plan.md — until the client
- *  approves a single wording, this is the home page's existing description. */
+/** The one description of the device that every page's structured data uses:
+ *  the home page's sentence, approved by the client as the single wording
+ *  (decision D3 of docs/ai-search-plan.md, client task #29, 2026-12-12). */
 export const deviceDescription =
 	'A sterile, single-use syringe adapter that allows medication to be delivered into the bladder without inserting a catheter.';
 
@@ -93,7 +95,10 @@ const device = {
 	url: `${siteUrl}/`,
 	image: absoluteUrl(shareImage.path),
 	brand: { '@type': 'Brand', name: 'UroDapter' },
-	manufacturer: ref(ids.organization)
+	manufacturer: ref(ids.organization),
+	// The regulatory status exactly as the site footer states it (client task
+	// #29, 2026-12-12): "FDA listed", never "approved" or "cleared".
+	additionalProperty: { '@type': 'PropertyValue', name: 'Regulatory status', value: siteFooter.regulatory }
 };
 
 type Node = Record<string, unknown>;
@@ -129,16 +134,30 @@ export const webPage = (
 		publisher: ref(ids.organization),
 		...(aboutDevice ? { about: ref(ids.device) } : {}),
 		...(audience ? { audience } : {}),
+		reviewedBy: ref(ids.medicalReviewer),
+		lastReviewed: review.date,
 		...extra
 	};
 };
 
-/** The full `<script type="application/ld+json">` element for a page: the three
+/** The medical reviewer who read every page (client task #30); each page's
+ *  `reviewedBy` points here. The site footer shows the same line. */
+const review = siteFooter.medicalReview;
+const medicalReviewer = {
+	'@type': 'Person',
+	'@id': ids.medicalReviewer,
+	name: review.name,
+	honorificSuffix: review.credentials,
+	jobTitle: 'Chief Medical Officer',
+	hasOccupation: { '@type': 'Occupation', name: 'Urologist' }
+};
+
+/** The full `<script type="application/ld+json">` element for a page: the four
  *  shared nodes, then the page's own. `<` is escaped so no text can close the
  *  script element early. */
 export const jsonLdScript = (nodes: Node[]): string =>
 	'<script type="application/ld+json">' +
-	JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, device, ...nodes] }).replace(
+	JSON.stringify({ '@context': 'https://schema.org', '@graph': [organization, website, device, medicalReviewer, ...nodes] }).replace(
 		/</g,
 		'\\u003c'
 	) +
@@ -156,7 +175,7 @@ export const graphIds = ids;
 export const homeMeta = {
 	title: 'UroDapter® — Catheter-Free Bladder Instillation',
 	description:
-		'UroDapter is a sterile, single-use syringe adapter: a simple way to perform bladder instillations without catheterization. Used in more than 1,000,000 procedures worldwide.',
+		'UroDapter is a sterile, single-use syringe adapter: a simple way to perform bladder instillations without catheterization. 2,000,000+ products sold worldwide.',
 	name: 'UroDapter® — Catheter-Free Bladder Instillation',
 	summary:
 		'A simple way to perform bladder instillations without catheterization, for patients, clinicians and distributors.',
@@ -196,7 +215,7 @@ export const cliniciansMeta = {
 export const partnersMeta = {
 	title: 'For Distributors — Partnership Opportunities | UroDapter®',
 	description:
-		'UroDapter® is CE-marked, FDA-listed and used in 1,000,000+ procedures — a differentiated addition to your urology portfolio. Partnership detail is in preparation.',
+		'UroDapter® is CE-marked and FDA-listed, with 2,000,000+ products sold worldwide — a differentiated addition to your urology portfolio. Partnership detail is in preparation.',
 	name: 'UroDapter for Distributors — Partnership Opportunities',
 	audience: { '@type': 'BusinessAudience', audienceType: 'Distributor' }
 };
@@ -249,12 +268,54 @@ export const shopMeta = {
 	productId: `${siteUrl}/shop#product`
 };
 
-/** EU member states (ISO 3166-1 alpha-2): the "European countries" delivery
- *  row, limited to the countries the 27% VAT rule of content/shop.ts covers. */
+/** EU member states (ISO 3166-1 alpha-2): the countries the 27% VAT rule of
+ *  content/shop.ts covers. */
 const euCountries = [
 	'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE',
 	'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'
 ];
+
+// Where the shop ships, as set in the Shopify admin (Settings → Shipping and
+// delivery → Markets; read 2026-12-14, client task #33). Every market below
+// ships by registered priority mail at €10 for 1 pack, as the /shop page says.
+// The only country the shop does not ship to is Russia: it sits only in the
+// parent market "International", whose own shipping is "Not shipping". Update
+// these lists when the Shopify markets change. Codes are ISO 3166-1 alpha-2, as
+// structured data requires: Shopify's separate Ascension Island (AC) and
+// Tristan da Cunha (TA) are covered by SH (St Helena, Ascension and Tristan da
+// Cunha), and Kosovo (XK, not an ISO code) is left out.
+
+/** Shopify markets "European Union (excluding Hungary), Albania, Andorra, and
+ *  others" and "Magyarország": the shop's "European countries" delivery row. */
+const europeanCountries = [
+	'AD', 'AL', 'AM', 'AT', 'AX', 'BA', 'BE', 'BG', 'BY', 'CH', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES',
+	'FI', 'FO', 'FR', 'GB', 'GE', 'GG', 'GI', 'GL', 'GP', 'GR', 'HR', 'HU', 'IE', 'IM', 'IS', 'IT',
+	'JE', 'LI', 'LT', 'LU', 'LV', 'MC', 'MD', 'ME', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT', 'RE', 'RO',
+	'RS', 'SE', 'SI', 'SJ', 'SK', 'SM', 'TR', 'UA', 'VA', 'YT'
+];
+
+/** Shopify market "Afghanistan, Algeria, Angola, Anguilla, and others": the
+ *  shop's "Other countries" delivery row. */
+const otherCountries = [
+	'AE', 'AF', 'AG', 'AI', 'AO', 'AR', 'AU', 'AW', 'AZ', 'BB', 'BD', 'BF', 'BH', 'BI', 'BJ',
+	'BL', 'BM', 'BN', 'BO', 'BQ', 'BR', 'BS', 'BT', 'BW', 'BZ', 'CA', 'CC', 'CD', 'CF', 'CG', 'CI',
+	'CK', 'CL', 'CM', 'CN', 'CO', 'CR', 'CV', 'CW', 'CX', 'DJ', 'DM', 'DO', 'DZ', 'EC', 'EG', 'EH',
+	'ER', 'ET', 'FJ', 'FK', 'GA', 'GD', 'GF', 'GH', 'GM', 'GN', 'GQ', 'GS', 'GT', 'GW', 'GY', 'HK',
+	'HN', 'HT', 'ID', 'IL', 'IN', 'IO', 'IQ', 'JM', 'JO', 'JP', 'KE', 'KG', 'KH', 'KI', 'KM', 'KN',
+	'KR', 'KW', 'KY', 'KZ', 'LA', 'LB', 'LC', 'LK', 'LR', 'LS', 'LY', 'MA', 'MF', 'MG', 'ML', 'MM',
+	'MN', 'MO', 'MQ', 'MR', 'MS', 'MU', 'MV', 'MW', 'MX', 'MY', 'MZ', 'NA', 'NC', 'NE', 'NF', 'NG',
+	'NI', 'NP', 'NR', 'NU', 'NZ', 'OM', 'PA', 'PE', 'PF', 'PG', 'PH', 'PK', 'PM', 'PN', 'PS', 'PY',
+	'QA', 'RW', 'SA', 'SB', 'SC', 'SD', 'SG', 'SH', 'SL', 'SN', 'SO', 'SR', 'SS', 'ST', 'SV', 'SX',
+	'SZ', 'TC', 'TD', 'TF', 'TG', 'TH', 'TJ', 'TK', 'TL', 'TM', 'TN', 'TO', 'TT', 'TV', 'TW',
+	'TZ', 'UG', 'UM', 'UY', 'UZ', 'VC', 'VE', 'VG', 'VN', 'VU', 'WF', 'WS', 'YE', 'ZA', 'ZM', 'ZW'
+];
+
+/** The shop's 19-day delivery row, which names these ten countries; it takes
+ *  precedence over the market they are in (four European, six other). */
+const longDeliveryCountries = ['AM', 'AZ', 'GE', 'KZ', 'KG', 'MD', 'TJ', 'TM', 'UA', 'UZ'];
+const longDeliveryLabel = shop.info.delivery.rows.find((r) => r.value === '19 days')?.label ?? '';
+if (longDeliveryLabel.split(', ').length !== longDeliveryCountries.length)
+	throw new Error('content/shop.ts: the 19-day delivery row no longer lists the ten countries of seo.ts');
 
 /** The estimated delivery time of a row of the shop's "Delivery time" card, in
  *  calendar days ("12 days" → 12). */
@@ -277,32 +338,43 @@ const shippingDetails = (countries: string[], rate: number, days: number) => ({
 	}
 });
 
+const without = (list: string[], remove: string[]) => list.filter((c) => !remove.includes(c));
+
 /** Stock, shipping and returns for the /shop offer (plan item 5; client task
  *  #33, 2026-12-12: always in stock; shipping as on /shop; returns as in the
- *  Terms of Service). Facts come from content/shop.ts and content/legal.ts:
- *  · shipping, one pack: €10 to the EU (+27% VAT for EU visitors, like the
- *    price), €10 to the USA (no VAT); delivery 12 and 10 days. Other
- *    countries are left out: the shop lists them by region, not by country;
- *  · returns (Terms, "Returns and Right of Withdrawal"): 30 days from receipt,
- *    by post, return label at the seller's cost, full refund including
- *    standard delivery; opened sterile packs are excluded, so only new
- *    (unopened) packs are returnable. */
-export const shopOfferDetails = (eu: boolean) => ({
-	availability: 'https://schema.org/InStock',
-	itemCondition: 'https://schema.org/NewCondition',
-	shippingDetails: [
-		shippingDetails(euCountries, shownPrice(shop.buy.shippingRates[0].price, eu), deliveryDays('European countries')),
-		shippingDetails(['US'], shop.buy.shippingRatesUs[0].price, deliveryDays('USA'))
-	],
-	hasMerchantReturnPolicy: {
-		'@type': 'MerchantReturnPolicy',
-		applicableCountry: [...euCountries, 'US'],
-		returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-		merchantReturnDays: 30,
-		returnMethod: 'https://schema.org/ReturnByMail',
-		returnFees: 'https://schema.org/FreeReturn',
-		refundType: 'https://schema.org/FullRefund',
+ *  Terms of Service). Facts come from content/shop.ts, content/legal.ts and
+ *  the Shopify markets above:
+ *  · shipping, one pack: €10 everywhere (+27% VAT only for EU destinations,
+ *    shown to EU visitors like the price), to the USA €10 by UPS; delivery
+ *    12 days to European countries, 10 to the USA, 19 to the ten countries the
+ *    shop names, 15 to other countries;
+ *  · returns (Terms, "Returns and Right of Withdrawal"): 30 days from receipt
+ *    for every customer, by post, return label at the seller's cost, full
+ *    refund including standard delivery; opened sterile packs are excluded, so
+ *    only new (unopened) packs are returnable. */
+export const shopOfferDetails = (eu: boolean) => {
+	const rate = shop.buy.shippingRates[0].price;
+	const europe = deliveryDays('European countries');
+	return {
+		availability: 'https://schema.org/InStock',
 		itemCondition: 'https://schema.org/NewCondition',
-		merchantReturnLink: absoluteUrl(withdrawalTermsHref)
-	}
-});
+		shippingDetails: [
+			shippingDetails(euCountries, shownPrice(rate, eu), europe),
+			shippingDetails(without(europeanCountries, [...euCountries, ...longDeliveryCountries]), rate, europe),
+			shippingDetails(longDeliveryCountries, rate, deliveryDays(longDeliveryLabel)),
+			shippingDetails(without(otherCountries, longDeliveryCountries), rate, deliveryDays('Other countries')),
+			shippingDetails(['US'], shop.buy.shippingRatesUs[0].price, deliveryDays('USA'))
+		],
+		hasMerchantReturnPolicy: {
+			'@type': 'MerchantReturnPolicy',
+			applicableCountry: [...europeanCountries, ...otherCountries, 'US'],
+			returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+			merchantReturnDays: 30,
+			returnMethod: 'https://schema.org/ReturnByMail',
+			returnFees: 'https://schema.org/FreeReturn',
+			refundType: 'https://schema.org/FullRefund',
+			itemCondition: 'https://schema.org/NewCondition',
+			merchantReturnLink: absoluteUrl(withdrawalTermsHref)
+		}
+	};
+};

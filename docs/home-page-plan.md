@@ -159,7 +159,7 @@
 >
 > | Docx | Chosen | Why |
 > |---|---|---|
-> | "1 Million+ Uses / 1 Million+ Procedures" | **1,000,000+ Procedures worldwide** | matches the numeral style used elsewhere on the site |
+> | "1 Million+ Uses / 1 Million+ Procedures" | **2,000,000+ products sold worldwide** (until 2026-12-15: "1,000,000+ Procedures worldwide") | owner figure and wording 2026-12-15, also in the proof section, the clinician and distributor blocks and the meta descriptions; numeral style as elsewhere on the site |
 > | "Available Internationally / Used in XY Countries" | **Available internationally** | "XY" is a placeholder, and three different country counts are already in circulation — see §4 |
 > | "FDA Registered (?) / CE Marked / MDR" | **CE marked and FDA listed** | answers the client's own "(?)": the approved CMS wording is *listed with* the FDA, never "approved" or "registered" |
 > | "Already using UroDapter? / Looking for publications, FAQs…" | **both** | one as the heading, one as the body of the Support Center shortcut |

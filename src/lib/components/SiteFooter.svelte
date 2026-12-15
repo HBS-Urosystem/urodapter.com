@@ -2,7 +2,7 @@
   import { siteFooter } from '$lib/content/site';
   import UroSystemLogo from '$lib/components/UroSystemLogo.svelte';
 
-  const { company, regulatory, imageNote, links, ifu, legal } = siteFooter;
+  const { company, regulatory, medicalReview, imageNote, links, ifu, legal } = siteFooter;
 
   const linkClass =
     'inline-flex items-center min-h-11 text-mist underline-offset-4 decoration-mist/40 hover:underline hover:text-white ' +
@@ -60,7 +60,15 @@
         </ul>
       </nav>
     </div>
+    <!-- Medical review: who reviewed every page and when; the same facts are each
+         page's reviewedBy / lastReviewed in the JSON-LD. -->
+    <p class="mt-4 text-sm text-powder">
+      {medicalReview.before}
+      {medicalReview.name}
+      {medicalReview.credentials}, {medicalReview.role} · {medicalReview.dateLabel}
+      <time datetime={medicalReview.date}>{medicalReview.dateText}</time>
+    </p>
     <!-- Image disclosure: one short line on every page, under the regulatory row. -->
-    <p class="mt-4 max-w-3xl text-[13px] leading-normal text-powder">{imageNote}</p>
+    <p class="mt-2 max-w-3xl text-[13px] leading-normal text-powder">{imageNote}</p>
   </div>
 </footer>

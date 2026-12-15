@@ -332,10 +332,11 @@ export const socialProof = {
   // "Trusted Worldwide" figures, docx verbatim. The countries figure is still
   // an open client item ("this has to be calculated") — see the page plan.
   stats: [
+    // Owner figure 2026-12-15 (was 1,000,000+ procedures, Urosystem, 2025).
     {
-      value: "1,000,000+",
-      label: "Procedures",
-      source: "Urosystem, 2025",
+      value: "2,000,000+",
+      label: "Products sold worldwide",
+      source: "UroSystem, 2026",
       icon: iconUsers,
     },
     { value: "30+", label: "Countries", icon: iconGlobe },

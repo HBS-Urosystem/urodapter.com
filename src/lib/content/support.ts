@@ -770,9 +770,9 @@ export const faq: {
 // what search engines and AI crawlers read about the gated videos (they get no
 // VideoObject markup: that would show them past the warning). Plan:
 // docs/ai-search-plan.md, Phase 2 item 7.
-// TODO(client): the two `body` texts are drafts built only from wording already
-// on the site (the old shared body, the card meta and the video title); they
-// need the client's approval.
+// The two `body` texts are built only from wording already on the site (the
+// old shared body, the card meta and the video title); the client approved
+// them as written (client task #36, 2026-12-15).
 export type ExplicitGateCopy = {
 	heading: string;
 	body: string;
