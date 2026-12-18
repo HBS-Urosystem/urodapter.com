@@ -394,7 +394,7 @@ export const socialProof = {
         theme: "Long-term comfort",
         icon: iconCalendar,
         quote:
-          "I’ve been using UroDapters for the last two years, and they’ve made a huge difference. They’re not painful, easy to learn how to use, and I absolutely love them!",
+          "I’ve been using UroDapter® for the last two years, and it has made a huge difference. It’s not painful, easy to learn how to use, and I absolutely love it!",
         author: "Sue",
         meta: "Female chronic UTI patient, USA",
       },

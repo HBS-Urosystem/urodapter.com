@@ -305,8 +305,8 @@ export const testimonials = {
 		items: [
 			{
 				paras: [
-					"I’ve been using UroDapters for probably the last two years. I have chronic interstitial cystitis with recurring infections, and the UroDapters have made a huge difference multiple times. I have had infections that are resistant - only an infusion with an antibiotic, instead of oral treatment, helps resolve the problem.",
-					"And the UroDapters are just not painful, easy to learn how to use, and I feel so much better knowing I have them and not fearing having to use a catheter, which is very painful, difficult, and more likely to cause an infection. So I absolutely love the UroDapters."
+					"I’ve been using UroDapter® for probably the last two years. I have chronic interstitial cystitis with recurring infections, and the UroDapter® has made a huge difference multiple times. I have had infections that are resistant - only an infusion with an antibiotic, instead of oral treatment, helps resolve the problem.",
+					"And the UroDapter® is just not painful, easy to learn how to use, and I feel so much better knowing I have it and not fearing having to use a catheter, which is very painful, difficult, and more likely to cause an infection. So I absolutely love the UroDapter®."
 				],
 				name: "Sue R-S.",
 				details: ["Female chronic UTI patient", "USA, 2026"],
@@ -315,7 +315,7 @@ export const testimonials = {
 				paras: [
 					"After 3 years of debilitating painful bladder symptoms, I started treatment for chronic embedded UTI in 2025. Since oral antibiotics were not as effective, my physician initiated a new treatment with direct antibiotic bladder instillations. However, my pelvic floor, urethra, vaginal area, and bladder were so sensitive and prone to spasms that even a pediatric catheter was uncomfortable.",
 					"My local gynecologist reviewed the videos and instructions that UroDapter® provides for physicians and patients and administered the first round of 28 bladder instillations of antibiotics using the UroDapter®. I was so excited that this UroDapter® existed for people like me who are very sensitive and in chronic pain.",
-					"It was easy to order them, and they have allowed me to continue receiving treatments in my gynecologist’s office - working together towards eradicating a very tough biofilm chronic infection. It would be wonderful if all physicians who work in the area of urology and gynecology would use or offer UroDapters as an alternative for their patients and clients!"
+					"It was easy to order them, and they have allowed me to continue receiving treatments in my gynecologist’s office - working together towards eradicating a very tough biofilm chronic infection. It would be wonderful if all physicians who work in the area of urology and gynecology would use or offer UroDapter® as an alternative for their patients and clients!"
 				],
 				name: "Michelle K.",
 				details: ["Female chronic UTI patient", "USA, 2026"],
@@ -389,7 +389,7 @@ export const testimonials = {
 		items: [
 			{
 				paras: [
-					"I recently had the pleasure of using UroDapters and they have exceeded all of my expectations. From the moment I first interacted with the products, it was clear that the UroDapter® is at the forefront of innovation in their field. The design and functionality of the UroDapter® are nothing short of impressive and are incredibly well-engineered. I particularly appreciate the design, which makes instillation of medications straightforward and more comfortable for my patients."
+					"I recently had the pleasure of using UroDapter® and it has exceeded all of my expectations. From the moment I first interacted with the product, it was clear that the UroDapter® is at the forefront of innovation in their field. The design and functionality of the UroDapter® are nothing short of impressive and are incredibly well-engineered. I particularly appreciate the design, which makes instillation of medications straightforward and more comfortable for my patients."
 				],
 				name: "Dr. Sijo J. Parekattil",
 				details: [

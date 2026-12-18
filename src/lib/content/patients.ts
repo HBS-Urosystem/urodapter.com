@@ -166,7 +166,7 @@ export const stories = {
 			// calendar-days
 			icon: 'M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5',
 			quote:
-				'I’ve been using UroDapters for the last two years, and they’ve made a huge difference. They’re not painful, easy to learn how to use, and I absolutely love them!',
+				'I’ve been using UroDapter® for the last two years, and it has made a huge difference. It’s not painful, easy to learn how to use, and I absolutely love it!',
 			author: 'Sue',
 			meta: 'Female chronic UTI patient, USA',
 			linkLabel: 'Read more patient stories',
