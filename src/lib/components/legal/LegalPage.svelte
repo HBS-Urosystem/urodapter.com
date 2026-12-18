@@ -127,18 +127,32 @@
      title and the links between the three documents, then the text on white.
      The text column is held to a reading width; on wide screens "On this page"
      sits beside it and stays in view. No reveal motion: this is reference
-     text, read top to bottom. -->
+     text, read top to bottom.
+     Printed (and so in the Terms' PDF, scripts/terms-pdf.sh), only the title,
+     the date and the text remain: the header, the links between the
+     documents, "On this page" and the PDF link are `print:hidden`, and the
+     site footer is too. -->
 <div class="bg-white dark:bg-navy-950 text-(--ink)">
   <div class="bg-linear-to-b from-mist/35 to-mist/15 dark:from-[#041c29] dark:to-navy-950">
-    <SiteHeader variant="page" />
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-10 sm:pb-14 flex flex-col gap-6">
-      <span class="eyebrow self-start">{legalChrome.eyebrow}</span>
+    <div class="print:hidden"><SiteHeader variant="page" /></div>
+    <div
+      class="max-w-7xl mx-auto px-5 sm:px-8 pt-8 sm:pt-14 pb-10 sm:pb-14 flex flex-col gap-6 print:px-0 print:pt-0 print:pb-6"
+    >
+      <span class="eyebrow self-start print:hidden">{legalChrome.eyebrow}</span>
       <div class="flex flex-col gap-3">
         <h1 class="display-light text-balance">{doc.title}</h1>
         <!-- When the document took effect (legal evaluation sheet, rows P18, T04, S11). -->
         <p class="text-[15px] leading-normal text-(--ink-soft)">{doc.effective}</p>
+        <!-- The dated PDF copy (confirmation e-mails sheet, row V08). A static
+             file, not a route: `rel="external"` hands it to the browser. -->
+        {#if doc.pdf}
+          <p class="text-[15px] leading-normal print:hidden">
+            <a href={doc.pdf.href} download rel="external" class={linkClass}>{doc.pdf.label}</a>
+            <span class="text-(--ink-soft)">({doc.pdf.note})</span>
+          </p>
+        {/if}
       </div>
-      <nav aria-label={legalChrome.docsLabel}>
+      <nav aria-label={legalChrome.docsLabel} class="print:hidden">
         <ul class="flex flex-wrap gap-2.5">
           {#each legalDocs as other (other.href)}
             {@const current = isCurrent(other.href)}
@@ -157,10 +171,10 @@
     </div>
   </div>
 
-  <main class="max-w-7xl mx-auto px-5 sm:px-8 py-[clamp(2.5rem,5vw,4.5rem)]">
-    <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,48rem)] lg:gap-16">
+  <main class="max-w-7xl mx-auto px-5 sm:px-8 py-[clamp(2.5rem,5vw,4.5rem)] print:p-0">
+    <div class="grid gap-10 lg:grid-cols-[15rem_minmax(0,48rem)] lg:gap-16 print:block">
       {#if contents.length > 1}
-        <nav aria-labelledby="legal-contents-h" class="lg:sticky lg:top-6 lg:self-start">
+        <nav aria-labelledby="legal-contents-h" class="lg:sticky lg:top-6 lg:self-start print:hidden">
           <h2 id="legal-contents-h" class="text-xs font-semibold uppercase tracking-[0.16em] text-(--ink-mute)">
             {legalChrome.contentsLabel}
           </h2>

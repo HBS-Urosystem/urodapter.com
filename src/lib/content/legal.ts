@@ -11,6 +11,12 @@
 //     S01–S11 are cited below). Text that no row changes is the 2026-11-26
 //     wording. The same texts go to Shopify (Settings → Policies) on the day
 //     they are published here; the owner uploads them (sheet row T05).
+//   · 2026-12-16: Terms of Service revised with the accepted rows of the
+//     confirmation e-mails sheet, docs/visszaigazolo-emailek-teendok.xlsx
+//     (rows V01–V06, cited below as "confirmation e-mails sheet"): the
+//     contract is concluded with the payment, bank transfer is a payment
+//     method. The dated PDF of the Terms (row V08) is made from the page:
+//     see `termsPdfHref` below.
 //
 // Still to do before or at publication:
 //   · `effectiveDate` is the day the changes go live on the website (owner
@@ -53,11 +59,28 @@ export type LegalDoc = {
 	description: string;
 	/** Under the title: when the document took effect (rows P18, T04, S11). */
 	effective: string;
+	/** A dated PDF copy of the document, linked under the date (confirmation
+	 *  e-mails sheet, row V08). Only the Terms of Service have one. */
+	pdf?: { href: string; label: string; note: string };
 	sections: LegalSection[];
 };
 
-/** The day the revised documents go live (rows P18, T04, S11). */
-const effectiveDate = '30 November 2026';
+/** The day the revised documents go live (rows P18, T04, S11), as an ISO date.
+ *  The Terms' PDF is named after it: when it changes, make a new PDF with
+ *  `scripts/terms-pdf.sh` and keep the old file (confirmation e-mails sheet,
+ *  row V08). The Billingo e-mail template links to the PDF by this name. */
+const effectiveIso = '2026-11-30';
+/** `effectiveIso` written out: "30 November 2026". */
+const effectiveDate = new Intl.DateTimeFormat('en-GB', {
+	day: 'numeric',
+	month: 'long',
+	year: 'numeric',
+	timeZone: 'UTC'
+}).format(new Date(effectiveIso));
+
+/** The PDF of the Terms of Service in force from `effectiveIso` (static/legal/).
+ *  A root URL, like the IFU's: files in static/ cannot be imported. */
+export const termsPdfHref = `/legal/terms-of-service-${effectiveIso}.pdf`;
 
 const mail = (address: string) => ({
 	text: address,
@@ -716,6 +739,12 @@ export const termsOfService: LegalDoc = {
 	metaTitle: 'Terms of Service | UroDapter®',
 	description: 'The Terms of Service of Urosystem',
 	effective: `Effective from ${effectiveDate}.`,
+	// Confirmation e-mails sheet, row V08.
+	pdf: {
+		href: termsPdfHref,
+		label: 'Download as PDF',
+		note: `the version in force from ${effectiveDate}`
+	},
 	// Row S10: "these Terms of Service" throughout, in place of "these Terms and Conditions".
 	sections: [
 		{
@@ -808,28 +837,31 @@ export const termsOfService: LegalDoc = {
 						{
 							text: 'These Terms of Service shall apply to all contracts and orders regarding the sale of any Goods by Our Company to the Customer. If any Separate Contract is made between our Company and a Customer and it contains any information different to these Terms of Service, the terms and conditions written in the Separate Contract shall apply. Any terms and conditions of these Terms of Service not elaborated in a Separate Contract shall apply to the Separate Contract, too.'
 						},
+						// Confirmation e-mails sheet, row V03.
 						{
-							text: 'Any Customer may receive these Terms of Service by email upon request.'
+							text: 'The e-mail confirming the contract contains a link to these Terms of Service, as a PDF file, in the version in force on the day of the order. Any Customer may also ask for them by e-mail.'
 						},
 						// Row T04 (the date is under the title).
 						{
 							text: 'We may amend these Terms of Service. The version in force at the time of your order applies to that order.'
 						},
+						// Confirmation e-mails sheet, row V02.
 						{
-							text: 'The acceptance of a sales order confirmation or invoicing for the Goods shall be deemed conclusive evidence of the Customer’s acceptance of these Terms of Service.'
+							text: 'By placing an order, the Customer accepts these Terms of Service in the version in force at that time.'
 						}
 					]
 				}
 			]
 		},
 		{
-			// Row T22.
+			// Row T22; confirmation e-mails sheet, row V01: the contract is concluded
+			// with the payment, and the e-mail with the Billingo invoice confirms it.
 			id: 'how-to-order',
 			heading: 'How to Order',
 			blocks: [
 				{
 					type: 'p',
-					text: 'Choose the number of packs (up to 5) in the Shop, continue to the secure checkout, check and correct your data, and pay. The contract is concluded when we send the order confirmation e-mail. The contract language is English. The contract is not filed by us as a separate document; your order confirmation contains its terms.'
+					text: 'Choose the number of packs (up to 5) in the Shop, continue to the secure checkout, check and correct your data, choose a payment method and place your order. We confirm the receipt of your order by e-mail immediately; this e-mail is not yet an acceptance of your order. The contract is concluded when we have received your payment and send you the e-mail with your invoice, which confirms the contract. If you pay by bank card or Apple Pay, this happens right after the checkout; if you pay by bank transfer, when the amount arrives on our account. If we cannot accept your order, we tell you and refund any amount paid without delay. The contract language is English. The contract is not filed by us as a separate document; the e-mail with your invoice contains its main terms and a link to these Terms of Service in the version in force on the day of your order.'
 				}
 			]
 		},
@@ -893,20 +925,22 @@ export const termsOfService: LegalDoc = {
 						{
 							text: 'The Price appearing in the Webshop is exclusive of shipping costs. The shipping cost is shown in the Webshop before the order is placed and is paid by the Customer.'
 						},
-						// Row T08.
+						// Row T08; confirmation e-mails sheet, row V04 (8 days, a reminder,
+						// then a further 8 days; the owner cancels unpaid orders by hand).
 						{
-							text: 'The payment of the Price, which shall include any other applicable costs, including the costs described under (1) and (2), shall be performed immediately after the order has been confirmed.'
+							text: 'Payment by bank card or Apple Pay is made at the checkout. Payment by bank transfer is due within 8 days of the order; the amount, the bank details and the payment reference are in the e-mail confirming the receipt of the order. If the amount has not arrived within 8 days, we send you a reminder by e-mail. If it has not arrived within a further 8 days, we may cancel the order and inform you by e-mail; in this case no contract is concluded.'
 						},
-						// Row T09.
+						// Row T09; confirmation e-mails sheet, row V05 (bank transfer stays).
 						{
-							text: 'The payment may be performed by bank card (Visa, Mastercard, American Express) or Apple Pay, processed by Stripe or by Shopify Payments (including Shop Pay).'
+							text: 'The payment may be performed by bank card (Visa, Mastercard, American Express) or Apple Pay, processed by Stripe or by Shopify Payments (including Shop Pay), or by bank transfer to the bank account of UroSystem Zrt.'
 						},
 						{
 							text: 'The shipping of the products shall be performed after the payment has been done.'
 						},
 						// Row T10: the sentence excluding withdrawal is deleted.
+						// Confirmation e-mails sheet, row V06.
 						{
-							text: 'Therefore, when the purchase has been submitted, the process of delivering the products to the customer is started instantly.'
+							text: 'We start preparing the delivery as soon as the payment has been received.'
 						}
 					]
 				}

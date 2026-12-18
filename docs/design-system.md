@@ -1062,9 +1062,15 @@ below it. Row 6 also asked for a "Company" label beside the logo; it was removed
 because the "product of" line already says what the logo stands for, and a lone uppercase word
 after a divider read like a menu heading or a link to a page that does not exist. Right: Support Center, Shop ("Webshop" until 2026-11-21, now the menu's label), Contact us, and the IFU PDF
 (`static/docs/UroDapter_Users_Manual.pdf`; until 2026-12-15 the file the old urosystem.com served,
-since then the client's 2025 multilingual IFU — English, German, Spanish, French — at the same URL). Bottom row:
-the regulatory line and the legal documents — **launch-blocking until the client confirms they
-are current** (task list rows 10, 13–16). Under that row, on every page, a 14px powder line:
+since then the client's 2025 multilingual IFU — English, German, Spanish, French — at the same URL).
+**Three bands since 2026-12-18**, each under a mist/15 hairline: (1) the logo and the links above;
+(2) the three statements together, with no links between them (`text-pretty`, so no word is left alone on a line) — the
+regulatory line, the medical review, the image disclosure; (3) "© {year} UroSystem Zrt."
+(`siteFooter.copyright`, the year of the build or request) on the left and the legal documents on
+the right — **launch-blocking until the client confirms they are current** (task list rows 10,
+13–16). Until 2026-12-18 the legal links shared a row with the regulatory line; once that line
+grew to the full ISO 13485 wording, the links wrapped under it and split the statements apart, so
+they moved down to the copyright row. In band 2, a 14px powder line: the regulatory status; then a 14px powder line:
 the **medical review** (`siteFooter.medicalReview`, 2026-12-15) — "Medically reviewed by Béla
 Köves MD, PhD, urologist, Chief Medical Officer · Last reviewed 15 December 2026", the date in a
 `<time>`; the same reviewer and date are every page's `reviewedBy` / `lastReviewed` in the
@@ -1113,6 +1119,19 @@ attribute `Health data consent = yes`, which Shopify keeps on the cart (checked 
 2026-11-30); the Shop's withdrawal card links to the Terms' "Returns and Right of Withdrawal"
 section (row R11). Pending: the Dawa transfer-safeguard sentence (row P10) goes in when the SCC
 with Dawa is signed — wording in the `legal.ts` header.
+**Confirmation e-mails and bank transfer (2026-12-16).** The Terms of Service carry the accepted
+rows of `docs/visszaigazolo-emailek-teendok.xlsx` (V01–V06, tagged in `legal.ts`): the contract is
+concluded with the payment (the Shopify e-mail only confirms the receipt of the order; the Billingo
+invoice e-mail confirms the contract), bank transfer is a payment method (8 days, reminder, a
+further 8 days). Under the Terms' date, "Download as PDF" links the dated copy
+`static/legal/terms-of-service-<effectiveIso>.pdf` (row V08; `termsPdfHref` in `legal.ts`,
+`download rel="external"` like the IFU). The PDF is printed from the page by
+`scripts/terms-pdf.sh` (headless Chrome, dev server running): `LegalPage` is `print:hidden` on
+the header, the eyebrow, the document pills, "On this page" and the PDF link, and `SiteFooter` is
+`print:hidden`, so a print shows only the title, the date and the text. When the Terms' text or
+`effectiveIso` changes, make a new PDF and keep the old ones (the Billingo e-mail links to the
+version of the order's day). The `/shop` purchase card lists "Bank transfer" among the accepted
+methods, and the hero facts say "Bank card or bank transfer" (row V16).
 
 **Ink and display type (`layout.css`).** `--ink` / `--ink-soft` / `--ink-mute` are the canvas's
 three petrol inks (navy-900 at 100 / 88 / 72% in white: 11.9 / 8.4 / 5.2:1 on white, 11.4 / 8.0 / 4.9:1 on the mist-15 band — measured 2026-11-18); dark mode

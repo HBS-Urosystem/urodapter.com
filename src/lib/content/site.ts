@@ -60,6 +60,9 @@ export const siteFooter = {
 		ariaLabel: 'UroSystem Zrt., www.urosystem.com',
 		productOf: 'UroDapter® is a product of UroSystem Zrt.'
 	},
+	// The footer's last row (2026-12-18), beside the legal documents. The year is
+	// the build's (or, on /shop, the request's), so it never goes stale.
+	copyright: `© ${new Date().getFullYear()} UroSystem Zrt.`,
 	// The ISO 13485 sentences: owner wording 2026-12-15, the same as the home
 	// page's `heroRegulatory`. Also the JSON-LD "Regulatory status" (content/seo.ts).
 	regulatory:

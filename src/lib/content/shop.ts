@@ -43,7 +43,9 @@ export const shownPrice = (net: number, eu: boolean): number =>
 const facts = (shipping: string) => [
 	'10 adapters per pack',
 	shipping,
-	'Bank card payment secured by Stripe',
+	// Confirmation e-mails sheet (docs/visszaigazolo-emailek-teendok.xlsx), row V16:
+	// bank transfer is a payment method too (row V05).
+	'Bank card or bank transfer',
 	// "compliant": owner wording 2026-12-15 (see `heroRegulatory` in content/home.ts).
 	'CE marked · FDA listed · ISO 13485 compliant QMS'
 ];
@@ -137,9 +139,12 @@ export const shop = {
 		// heroicons: lock-closed
 		checkoutIcon:
 			'M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z',
-		checkoutNote: 'You will see the full amount, VAT and shipping included, before you pay.',
+		// Second sentence: confirmation e-mails sheet, row V16.
+		checkoutNote:
+			'You will see the full amount, VAT and shipping included, before you pay. If you pay by bank transfer, we ship after the amount has arrived.',
 		acceptLabel: 'We accept',
-		cards: ['Visa', 'Mastercard', 'American Express', 'Apple Pay']
+		// "Bank transfer": confirmation e-mails sheet, row V16.
+		cards: ['Visa', 'Mastercard', 'American Express', 'Apple Pay', 'Bank transfer']
 	},
 
 	info: {
