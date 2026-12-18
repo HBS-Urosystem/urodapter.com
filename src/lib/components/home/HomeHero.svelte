@@ -133,7 +133,7 @@
 </section>
 
 <!-- Credibility strip: the four facts under a hairline, then the regulatory line. -->
-<section aria-label="Why UroDapter can be trusted" class="max-w-7xl mx-auto px-5 sm:px-8 pb-[clamp(3rem,5vw,4.5rem)]">
+<section aria-label="Why UroDapter® can be trusted" class="max-w-7xl mx-auto px-5 sm:px-8 pb-[clamp(3rem,5vw,4.5rem)]">
   <ul class="pt-7 border-t border-mist dark:border-white/15 grid gap-x-8 gap-y-6 grid-cols-[repeat(auto-fit,minmax(min(100%,14.375rem),1fr))]">
     {#each heroTrustStats as stat (stat.title)}
       <li class="flex items-start gap-3.5">

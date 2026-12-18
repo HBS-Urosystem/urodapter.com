@@ -31,7 +31,7 @@ export const shareImage = {
 	path: '/og-image.jpg',
 	width: 1200,
 	height: 630,
-	alt: 'The UroDapter syringe adapter'
+	alt: 'The UroDapter® syringe adapter'
 };
 
 export const siteName = 'UroDapter®';
@@ -175,15 +175,15 @@ export const graphIds = ids;
 export const homeMeta = {
 	title: 'UroDapter® — Catheter-Free Bladder Instillation',
 	description:
-		'UroDapter is a sterile, single-use syringe adapter: a simple way to perform bladder instillations without catheterization. 2,000,000+ products sold worldwide.',
+		'UroDapter® is a sterile, single-use syringe adapter: a simple way to perform bladder instillations without catheterization. 2,000,000+ products sold worldwide.',
 	name: 'UroDapter® — Catheter-Free Bladder Instillation',
 	summary:
 		'A simple way to perform bladder instillations without catheterization, for patients, clinicians and distributors.',
 	video: {
 		'@type': 'VideoObject',
 		'@id': `${siteUrl}/#animation`,
-		name: 'How UroDapter works',
-		description: 'A 30-second animation showing catheter-free bladder instillation with UroDapter.',
+		name: 'How UroDapter® works',
+		description: 'A 30-second animation showing catheter-free bladder instillation with UroDapter®.',
 		thumbnailUrl: absoluteUrl('/urodapter-animation-poster.webp'),
 		contentUrl: absoluteUrl('/urodapter-animation.mp4'),
 		duration: 'PT30S',
@@ -195,20 +195,20 @@ export const homeMeta = {
 export const patientsMeta = {
 	title: 'For Patients — Catheter-Free Bladder Instillation | UroDapter®',
 	description:
-		'UroDapter is designed to allow bladder instillation without catheterization — a catheter-free approach that may make repeated treatments more comfortable, less stressful and easier to manage.',
-	name: 'UroDapter for Patients — Catheter-Free Bladder Instillation',
+		'UroDapter® is designed to allow bladder instillation without catheterization — a catheter-free approach that may make repeated treatments more comfortable, less stressful and easier to manage.',
+	name: 'UroDapter® for Patients — Catheter-Free Bladder Instillation',
 	summary:
-		'Why patients choose UroDapter for bladder instillation without a catheter: benefits, patient experiences and the clinical evidence.',
+		'Why patients choose UroDapter® for bladder instillation without a catheter: benefits, patient experiences and the clinical evidence.',
 	audience: { '@type': 'Patient' }
 };
 
 export const cliniciansMeta = {
 	title: 'For Clinicians — Catheter-Free Bladder Instillation | UroDapter®',
 	description:
-		'A better bladder instillation experience without changing your practice: the clinical value of UroDapter, what the published evidence shows, and how it fits into your existing workflow.',
-	name: 'UroDapter for Clinicians — Catheter-Free Bladder Instillation',
+		'A better bladder instillation experience without changing your practice: the clinical value of UroDapter®, what the published evidence shows, and how it fits into your existing workflow.',
+	name: 'UroDapter® for Clinicians — Catheter-Free Bladder Instillation',
 	summary:
-		'The clinical value of catheter-free bladder instillation, what the evidence shows, who uses it, and how UroDapter fits into an existing instillation workflow.',
+		'The clinical value of catheter-free bladder instillation, what the evidence shows, who uses it, and how UroDapter® fits into an existing instillation workflow.',
 	audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' }
 };
 
@@ -216,7 +216,7 @@ export const partnersMeta = {
 	title: 'For Distributors — Partnership Opportunities | UroDapter®',
 	description:
 		'UroDapter® is CE-marked and FDA-listed, with 2,000,000+ products sold worldwide — a differentiated addition to your urology portfolio. Partnership detail is in preparation.',
-	name: 'UroDapter for Distributors — Partnership Opportunities',
+	name: 'UroDapter® for Distributors — Partnership Opportunities',
 	audience: { '@type': 'BusinessAudience', audienceType: 'Distributor' }
 };
 
@@ -254,7 +254,7 @@ export const youtubeVideo = ({
 export const supportMeta = {
 	title: 'Support Center — Instructions, Evidence, Videos, FAQ | UroDapter®',
 	description:
-		'The UroDapter® Support Center: Instructions For Use, Tips & Tricks, the Web App, clinical publications, testimonials, videos, answers to frequent questions and a direct line to the UroDapter team.',
+		'The UroDapter® Support Center: Instructions For Use, Tips & Tricks, the Web App, clinical publications, testimonials, videos, answers to frequent questions and a direct line to the UroDapter® team.',
 	name: 'UroDapter® Support Center'
 };
 

@@ -99,7 +99,7 @@
   <div class="col-start-2 col-span-4 row-start-2 self-center">
     <enhanced:img
       src={productImage}
-      alt="The UroDapter device: a small conical syringe adapter with a short rounded tip"
+      alt="The UroDapter® device: a small conical syringe adapter with a short rounded tip"
       sizes="(min-width: 1024px) 31rem, 45vw"
       loading="lazy"
       class="block w-full h-auto"

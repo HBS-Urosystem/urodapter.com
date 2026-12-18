@@ -86,7 +86,7 @@ export const shop = {
 	},
 
 	buy: {
-		imageAlt: 'The UroDapter device: a small conical syringe adapter with a short rounded tip',
+		imageAlt: 'The UroDapter® device: a small conical syringe adapter with a short rounded tip',
 		heading: 'UroDapter® · pack of 10',
 		seller: 'Sold by UroSystem Zrt.',
 		pricePerPack: 105,

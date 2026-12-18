@@ -100,7 +100,7 @@ export const hero = {
 		'Sterile, single-use syringe adapter. A simple way to perform bladder instillations without catheterization.',
 	photoAlt:
 		'A smiling older woman sitting on an examination couch, talking with a female doctor in a white coat',
-	productAlt: 'The UroDapter syringe adapter',
+	productAlt: 'The UroDapter® syringe adapter',
 	body: 'A simple way to perform bladder instillations without catheterization.',
 	primaryCta: { label: 'See how it works', href: howItWorksHref },
 	secondaryCta: { label: 'Talk to our team', href: contactHref },
@@ -108,7 +108,7 @@ export const hero = {
 		title: 'Sterile, single-use syringe adapter',
 		// Owner wording 2026-09-27: "standard Luer syringe" (D12).
 		body: 'Connects to a standard Luer syringe and creates a temporary seal during treatment.',
-		alt: 'UroDapter catheter-free bladder instillation device',
+		alt: 'UroDapter® catheter-free bladder instillation device',
 	},
 	// Shown above the audience cards only while they sit under the photo
 	// (single column); from md they overlap the photo and need no label.
@@ -273,11 +273,11 @@ export const howItWorks = {
 	// docx intro — its "may … for many patients" hedge is flagged to the client
 	// (home-page-plan.md, open items).
 	intro:
-		'UroDapter is a sterile, single-use syringe adapter that enables medication to be delivered into the bladder without catheter insertion, making treatment more comfortable for both male and female patients.',
+		'UroDapter® is a sterile, single-use syringe adapter that enables medication to be delivered into the bladder without catheter insertion, making treatment more comfortable for both male and female patients.',
 	// docx-verbatim except the middle sentence (owner wording 2026-09-27, D10)
 	// and "standard Luer syringe" (D12).
 	detail:
-		'UroDapter is placed at the urethral opening, where it forms a temporary, watertight seal while only the short rounded tip is inserted. During instillation, only the medication passes gently through the urethra into the bladder. The procedure uses a standard Luer syringe and integrates easily into existing bladder instillation routines.',
+		'UroDapter® is placed at the urethral opening, where it forms a temporary, watertight seal while only the short rounded tip is inserted. During instillation, only the medication passes gently through the urethra into the bladder. The procedure uses a standard Luer syringe and integrates easily into existing bladder instillation routines.',
 	// Patient-facing labels (approved for the patient journey page); the leader
 	// lines carry the label→device association, so no icons here. They now
 	// differ from the patient page in one label: "standard Luer syringe" (owner
@@ -290,7 +290,7 @@ export const howItWorks = {
 	],
 	video: {
 		// docx-verbatim; on the home page it sits above the video as its lead-in (D11).
-		caption: 'Watch this short animation to see how UroDapter works.',
+		caption: 'Watch this short animation to see how UroDapter® works.',
 		duration: '0:30',
 		// Client asset: Urodapter_anim_30sec_EN_230309.mp4, re-encoded for the
 		// web and self-hosted from /static (no third-party embed).
@@ -335,7 +335,7 @@ export const journey = {
 			id: 'clinician',
 			title: 'I’m a Clinician',
 			icon: iconPlusCircle,
-			copy: 'See how UroDapter can improve patient compliance while fitting into your clinical workflow.',
+			copy: 'See how UroDapter® can improve patient compliance while fitting into your clinical workflow.',
 			href: cliniciansHref,
 		},
 		{
@@ -349,7 +349,7 @@ export const journey = {
 	// docx offers two lead-ins for the Support Center shortcut; both are used —
 	// one as the heading, one as the body.
 	support: {
-		heading: 'Already using UroDapter?',
+		heading: 'Already using UroDapter®?',
 		body: 'Looking for publications, FAQs, videos, training or technical resources?',
 		linkLabel: 'Visit Support Center',
 		href: supportHref,
@@ -644,7 +644,7 @@ export const bridgeVoices = {
 
 export const voices = {
 	eyebrow: 'In their words',
-	heading: 'UroDapter Success Stories',
+	heading: 'UroDapter® Success Stories',
 	intro:
 		'Clinicians and patients describing what changed when the catheter came out of the procedure.',
 	testimonials: [
@@ -728,7 +728,7 @@ export const partnerPage = {
 	// the title over the distributor headline.
 	eyebrow: 'For distributors',
 	title: 'UroDapter®',
-	productAlt: 'The UroDapter syringe adapter',
+	productAlt: 'The UroDapter® syringe adapter',
 	heading: distributors.heading,
 	body: distributors.intro,
 	roadmap: {

@@ -100,7 +100,7 @@
       <div class="@container flex-1 min-w-0">
         <a
           href={resolve('/')}
-          aria-label="UroDapter home"
+          aria-label="UroDapter® home"
           data-nav-logo
           class="inline-flex align-top rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current
                  {onPage ? 'text-brand' : 'text-(--brand-bright)'}"

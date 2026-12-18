@@ -58,7 +58,7 @@
     {:else if playing && videoId}
       <iframe
         src="https://www.youtube-nocookie.com/embed/{videoId}?autoplay=1&rel=0"
-        title="Animation: how UroDapter works"
+        title="Animation: how UroDapter® works"
         allow="autoplay; encrypted-media; picture-in-picture"
         allowfullscreen
         class="absolute inset-0 w-full h-full"

@@ -47,13 +47,13 @@ export const hero = {
 	// photo is AI-generated, and the Edit K. quote card overlaps it — the footer's
 	// general image note is too far from the quote to count for this one.
 	photoNote: 'AI-generated image',
-	productAlt: 'The UroDapter syringe adapter',
+	productAlt: 'The UroDapter® syringe adapter',
 	// Patient testimonial (Edit K.; the full text is on the Support Center).
 	quote: {
 		text: 'Intravesical instillations have become a very gentle procedure thanks to the UroDapter®.',
 		author: 'Edit K., 46 · Female IC/BPS patient, Hungary',
 	},
-	body: 'For patients who need bladder instillations repeatedly, the treatment experience matters. By allowing bladder instillation without catheterization, UroDapter helps patients avoid one of the most uncomfortable parts of treatment — making ongoing therapy more comfortable, less stressful and easier to manage.',
+	body: 'For patients who need bladder instillations repeatedly, the treatment experience matters. By allowing bladder instillation without catheterization, UroDapter® helps patients avoid one of the most uncomfortable parts of treatment — making ongoing therapy more comfortable, less stressful and easier to manage.',
 };
 
 // Section 1 body — the docx section header, written out ("this section header
@@ -61,11 +61,11 @@ export const hero = {
 // No separate intro here: the docx intro sentence belongs to the hero above.
 export const whyChoose = {
 	eyebrow: 'Patient benefits',
-	heading: 'Why patients choose UroDapter?',
+	heading: 'Why patients choose UroDapter®?',
 	benefits: [
 		{
 			title: 'More comfortable treatment',
-			body: 'Most patients describe treatment with UroDapter as pain-free. Avoid one of the most uncomfortable parts of treatment by eliminating catheterization.',
+			body: 'Most patients describe treatment with UroDapter® as pain-free. Avoid one of the most uncomfortable parts of treatment by eliminating catheterization.',
 			// leaf
 			icon: 'M5 21c0-5.5 2.5-10.5 7-13.5C15 5.5 18.5 4.5 21 4.5c0 2.5-1 6-3.5 9C14.5 18 9.5 21 5 21Zm0 0c1-4 3.5-8 8.5-11.5',
 		},
@@ -134,7 +134,7 @@ export const bridgeStories = {
 	tone: 'solid' as const,
 	lead: 'The benefits of catheter-free treatment are important.',
 	emphasis:
-		'But nothing explains the difference better than the experiences of people who have used UroDapter themselves.',
+		'But nothing explains the difference better than the experiences of people who have used UroDapter® themselves.',
 };
 
 export const stories = {
@@ -142,7 +142,7 @@ export const stories = {
 	heading: 'Stories from patients like you',
 	imageAlt: 'A smiling woman relaxing on a sofa at home, holding a mug',
 	intro:
-		'Every patient’s journey is different. Here are some of the experiences shared by people who have used UroDapter.',
+		'Every patient’s journey is different. Here are some of the experiences shared by people who have used UroDapter®.',
 	image: {
 		description:
 			'A warm, candid portrait of a patient in daily life — relaxed and smiling, conveying quality of life rather than treatment.',
@@ -177,7 +177,7 @@ export const stories = {
 			// shield-check
 			icon: 'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z',
 			quote:
-				'Using the UroDapter does not cause me mental distress or pain, and it has never caused any infection or complications in 1.5 years.',
+				'Using the UroDapter® does not cause me mental distress or pain, and it has never caused any infection or complications in 1.5 years.',
 			author: 'Reka',
 			meta: 'Female IC/BPS patient, Hungary',
 			linkLabel: 'Read more patient stories',
@@ -188,7 +188,7 @@ export const stories = {
 			// home
 			icon: 'm2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75',
 			quote:
-				'I use the UroDapter for self-treatment at home with intravesical medication. With UroDapter, I experience no pain during treatments, unlike when I used catheters.',
+				'I use the UroDapter® for self-treatment at home with intravesical medication. With UroDapter®, I experience no pain during treatments, unlike when I used catheters.',
 			author: 'Piotr',
 			meta: 'Male IC/BPS patient, Poland',
 			linkLabel: 'Read more patient stories',
@@ -197,7 +197,7 @@ export const stories = {
 	],
 	more: {
 		heading: 'Want to hear more patient stories?',
-		body: 'Discover how people with different bladder conditions describe their experience with UroDapter.',
+		body: 'Discover how people with different bladder conditions describe their experience with UroDapter®.',
 		linkLabel: 'Read all patient testimonials',
 		href: allPatientStoriesHref,
 	},
@@ -227,7 +227,7 @@ export const evidence = {
 	imageAlt:
 		'A female urologist in a white coat at her desk, with clinical papers and a microscope behind her',
 	intro:
-		'UroDapter has been studied in clinical settings in real patients receiving intravesical instillations. Here are the findings that matter most to patients.',
+		'UroDapter® has been studied in clinical settings in real patients receiving intravesical instillations. Here are the findings that matter most to patients.',
 	image: {
 		description:
 			'A reassuring clinician–patient consultation, or a bright modern clinic — conveying trust and clinical rigour.',
@@ -243,7 +243,7 @@ export const evidence = {
 		},
 		{
 			highlight: 'Less pain',
-			rest: 'was the leading reason patients chose to continue treatment with UroDapter.',
+			rest: 'was the leading reason patients chose to continue treatment with UroDapter®.',
 			source: 'Pothoven et al., Continence, 2025 — 61 patients',
 			// heart
 			icon: 'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.099 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z',
@@ -259,7 +259,7 @@ export const evidence = {
 	chart: {
 		heading: 'Why patients choose the catheter-free approach',
 		intro:
-			'In a real-world clinical study, patients were asked why they wanted to try UroDapter — and what kept them using it.',
+			'In a real-world clinical study, patients were asked why they wanted to try UroDapter® — and what kept them using it.',
 		columns: [
 			{
 				title: 'Reasons for trying it',
@@ -286,13 +286,13 @@ export const evidence = {
 	},
 	consensus: {
 		title: 'International expert consensus — 2025',
-		body: 'A 2025 global expert review on interstitial cystitis/bladder pain syndrome (IC/BPS) treatment — authored by eight specialists from the USA, Europe, and India — recognized catheter-free instillation using UroDapter as a clinically validated approach that makes bladder instillation completely painless and treats the bladder and urethra simultaneously.',
+		body: 'A 2025 global expert review on interstitial cystitis/bladder pain syndrome (IC/BPS) treatment — authored by eight specialists from the USA, Europe, and India — recognized catheter-free instillation using UroDapter® as a clinically validated approach that makes bladder instillation completely painless and treats the bladder and urethra simultaneously.',
 		source: 'Buford et al., Neurourology and Urodynamics, 2025 — Global Consensus on IC/BPS: An Update on Therapeutic Treatments',
 		// globe
 		icon: 'M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418',
 	},
 	clinicians: {
-		heading: 'What professionals say about the UroDapter',
+		heading: 'What professionals say about the UroDapter®',
 		quotes: [
 			{
 				quote:
@@ -362,9 +362,9 @@ export const nextSteps = {
 	ctas: [
 		{
 			tier: 'primary' as const,
-			title: 'I’m ready to get UroDapter',
-			body: 'If UroDapter is available in your country, you can order it directly through our webshop.',
-			linkLabel: 'Order UroDapter',
+			title: 'I’m ready to get UroDapter®',
+			body: 'If UroDapter® is available in your country, you can order it directly through our webshop.',
+			linkLabel: 'Order UroDapter®',
 			href: shopHref,
 			externalHref: null,
 			// shopping-cart
@@ -373,8 +373,8 @@ export const nextSteps = {
 		{
 			tier: 'neutral' as const,
 			title: 'I’d like to discuss it with my clinician',
-			body: 'Discuss UroDapter with your healthcare professional and ask whether it could be appropriate for your treatment.',
-			linkLabel: 'Learn how to discuss UroDapter',
+			body: 'Discuss UroDapter® with your healthcare professional and ask whether it could be appropriate for your treatment.',
+			linkLabel: 'Learn how to discuss UroDapter®',
 			// TODO: discussion-guide URL; until then the FAQ answers the questions
 			// patients bring to their clinician.
 			href: supportAt('#faq'),
@@ -384,9 +384,9 @@ export const nextSteps = {
 		},
 		{
 			tier: 'neutral' as const,
-			title: 'I’m already using UroDapter',
-			body: 'Access the UroDapter App for step-by-step guidance, treatment resources and useful tips.',
-			linkLabel: 'Open the UroDapter App',
+			title: 'I’m already using UroDapter®',
+			body: 'Access the UroDapter® App for step-by-step guidance, treatment resources and useful tips.',
+			linkLabel: 'Open the UroDapter® App',
 			href: null,
 			externalHref: appUrl,
 			// device-phone-mobile
@@ -395,7 +395,7 @@ export const nextSteps = {
 	],
 	diveDeep: {
 		heading: 'Looking for more information?',
-		body: 'The UroDapter Support Center brings together everything you need in one place.',
+		body: 'The UroDapter® Support Center brings together everything you need in one place.',
 		items: [
 			{
 				label: 'Patient stories',
@@ -428,11 +428,11 @@ export const nextSteps = {
 	},
 	closing: {
 		heading: 'You are not alone on this journey.',
-		body: 'Whether you’re exploring your options or already using UroDapter, we’re here to support you every step of the way.',
+		body: 'Whether you’re exploring your options or already using UroDapter®, we’re here to support you every step of the way.',
 		// Callback to the Section 1 headline (docx: reflection to the beginning)
 		callback: 'A more comfortable treatment experience begins with the next step you choose.',
 		imageAlt:
-			'Two smiling clinicians in a bright clinic: a woman in a white coat holding a tablet and a man in green scrubs holding a syringe fitted with the UroDapter',
+			'Two smiling clinicians in a bright clinic: a woman in a white coat holding a tablet and a man in green scrubs holding a syringe fitted with the UroDapter®',
 	},
 };
 
@@ -446,9 +446,9 @@ export const nextSteps = {
 export const howItWorks = {
 	heading: 'A simple, catheter-free approach',
 	intro:
-		'UroDapter is a small syringe adapter that allows medication to be delivered into the bladder without inserting a catheter. It offers a simple, catheter-free approach that may make treatment more comfortable for many patients.',
+		'UroDapter® is a small syringe adapter that allows medication to be delivered into the bladder without inserting a catheter. It offers a simple, catheter-free approach that may make treatment more comfortable for many patients.',
 	// One docx paragraph, split for the mood-board layout: bold lead + body
-	lead: 'UroDapter is gently placed at the urinary opening, where it forms a temporary, watertight seal.',
+	lead: 'UroDapter® is gently placed at the urinary opening, where it forms a temporary, watertight seal.',
 	leadBody:
 		'Medication can then be delivered into the bladder through the adapter – without passing a catheter through the urethra.',
 	// Patient-centered labels (docx replaces the clinical "Product Features" wording)
@@ -495,7 +495,7 @@ export const howItWorks = {
 		},
 	],
 	video: {
-		caption: 'Watch this short animation to see how UroDapter works.',
+		caption: 'Watch this short animation to see how UroDapter® works.',
 		duration: '3:03',
 		// Poster served from /static (spaces + ® URL-encoded).
 		poster: '/Introducing%20the%20UroDapter%C2%AE.webp',
@@ -504,7 +504,7 @@ export const howItWorks = {
 		videoId: 'x10av1eP8L8' as string | null,
 	},
 	supportCard: {
-		heading: 'Would you like to learn more about how UroDapter works?',
+		heading: 'Would you like to learn more about how UroDapter® works?',
 		body: 'Visit the Support Center for detailed explanations, videos and additional educational resources.',
 		linkLabel: 'Go to Support Center',
 		href: supportAt('#use'),

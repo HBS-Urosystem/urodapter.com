@@ -135,17 +135,17 @@ export const hero = {
   title: "UroDapter®",
   photoAlt:
     "A smiling male urologist in a white coat standing in his clinic, with a bladder scan on the monitor and a syringe on the bench",
-  productAlt: "The UroDapter syringe adapter",
+  productAlt: "The UroDapter® syringe adapter",
   // docx "[Sub-title]" — the display line that sits on the hero image.
   headline:
     "A Better Bladder Instillation Experience. Without Changing Your Practice.",
   intro: [
     "Bladder instillation is not only about delivering medication. How treatment is administered can influence patient comfort, acceptance of repeated procedures and the practical burden on the clinical team.",
-    "By avoiding catheterization, UroDapter is designed to improve patient comfort, reduce catheter-related complications and support efficient treatment delivery.",
+    "By avoiding catheterization, UroDapter® is designed to improve patient comfort, reduce catheter-related complications and support efficient treatment delivery.",
   ],
   image: {
     description:
-      "A clinician performing a catheter-free instillation in an outpatient room — hands, syringe and UroDapter in focus, patient at ease.",
+      "A clinician performing a catheter-free instillation in an outpatient room — hands, syringe and UroDapter® in focus, patient at ease.",
   },
 };
 
@@ -181,7 +181,7 @@ export const clinicalValue = {
         },
         {
           title: "Straightforward adoption",
-          body: "UroDapter uses a standard syringe, requires minimal training and can be integrated into existing bladder instillation workflows without major changes.",
+          body: "UroDapter® uses a standard syringe, requires minimal training and can be integrated into existing bladder instillation workflows without major changes.",
           icon: iconPuzzle,
         },
       ],
@@ -204,7 +204,7 @@ export const clinicalValue = {
         },
         {
           title: "Greater treatment flexibility",
-          body: "Depending on the patient, indication and local practice, UroDapter can be used by healthcare professionals and may also support clinician-approved self-treatment.",
+          body: "Depending on the patient, indication and local practice, UroDapter® can be used by healthcare professionals and may also support clinician-approved self-treatment.",
           icon: iconAdjustments,
         },
       ],
@@ -230,7 +230,7 @@ export const evidence = {
   eyebrow: "Clinical evidence",
   heading: "What the Clinical Evidence Shows",
   intro:
-    "UroDapter has been evaluated in a published clinical series, supported by real-world observational experience and included in an international review of IC/BPS treatments. The available evidence provides insight into procedural feasibility, safety and patient preference.",
+    "UroDapter® has been evaluated in a published clinical series, supported by real-world observational experience and included in an international review of IC/BPS treatments. The available evidence provides insight into procedural feasibility, safety and patient preference.",
 
   // 1 — Lovász: a row of three large evidence figures.
   series: {
@@ -260,7 +260,7 @@ export const evidence = {
     source: "Pothoven et al., Continence, 2025",
     ring: {
       value: 74,
-      caption: "continued using UroDapter during initial follow-up",
+      caption: "continued using UroDapter® during initial follow-up",
     },
     bars: {
       title: "Why patients continued",
@@ -321,14 +321,14 @@ export const bridgeSocialProof = {
   variant: "bridge" as const,
   lead: "Clinical evidence provides the scientific foundation.",
   emphasis:
-    "Real-world experience shows how UroDapter performs in everyday clinical practice.",
+    "Real-world experience shows how UroDapter® performs in everyday clinical practice.",
 };
 
 export const socialProof = {
   eyebrow: "Social proof",
   heading: "Trusted in everyday clinical practice",
   intro:
-    "UroDapter is used by clinicians and patients across multiple countries and healthcare settings.",
+    "UroDapter® is used by clinicians and patients across multiple countries and healthcare settings.",
   // "Trusted Worldwide" figures, docx verbatim. The countries figure is still
   // an open client item ("this has to be calculated") — see the page plan.
   stats: [
@@ -343,7 +343,7 @@ export const socialProof = {
     { value: "Thousands", label: "of satisfied patients", icon: iconHeart },
   ],
   clinicians: {
-    heading: "What clinicians say about UroDapter",
+    heading: "What clinicians say about UroDapter®",
     items: [
       {
         theme: "Clinical efficiency",
@@ -381,7 +381,7 @@ export const socialProof = {
     },
   },
   patients: {
-    heading: "What patients say about UroDapter?",
+    heading: "What patients say about UroDapter®?",
     items: [
       {
         theme: "Life-changing",
@@ -402,14 +402,14 @@ export const socialProof = {
         theme: "Confidence during treatment",
         icon: iconShieldCheck,
         quote:
-          "Using the UroDapter does not cause me mental distress or pain, and it has never caused any infection or complications in 1.5 years.",
+          "Using the UroDapter® does not cause me mental distress or pain, and it has never caused any infection or complications in 1.5 years.",
         author: "Reka",
         meta: "Female IC/BPS patient, Hungary",
       },
     ],
     more: {
       heading: "Want to hear more patient stories?",
-      body: "Discover how people with different bladder conditions describe their experience with UroDapter.",
+      body: "Discover how people with different bladder conditions describe their experience with UroDapter®.",
       linkLabel: "Read all patient testimonials",
       // Live destination: the patient journey collects these stories. The
       // clinician collection above still waits on the Support Center.
@@ -452,17 +452,17 @@ export const socialProofItems = [
 export const bridgeImplementation = {
   variant: "arrow" as const,
   emphasis:
-    "The next consideration is practical: how easily can UroDapter fit into your existing practice?",
+    "The next consideration is practical: how easily can UroDapter® fit into your existing practice?",
 };
 
 export const implementation = {
   eyebrow: "Implementation",
   heading: "Easy to introduce into clinical practice",
   intro:
-    "Trying UroDapter does not require a major change in your bladder instillation workflow. It uses familiar equipment, can be delivered by existing clinical staff, and is supported by practical training resources to help clinicians become confident quickly.",
+    "Trying UroDapter® does not require a major change in your bladder instillation workflow. It uses familiar equipment, can be delivered by existing clinical staff, and is supported by practical training resources to help clinicians become confident quickly.",
   indications: {
     title: "Suitable for the patients you already treat",
-    intro: "UroDapter can be used across common intravesical treatment settings:",
+    intro: "UroDapter® can be used across common intravesical treatment settings:",
     items: [
       { label: "Recurrent UTI", icon: iconArrowPath },
       { label: "Chronic UTI", icon: iconShieldDroplet },
@@ -535,19 +535,19 @@ export const implementationItems = [
 export const bridgeNextSteps = {
   variant: "bridge" as const,
   emphasis:
-    "From clinical evidence to practical implementation, you now have the essentials to decide how UroDapter could fit into your practice.",
+    "From clinical evidence to practical implementation, you now have the essentials to decide how UroDapter® could fit into your practice.",
 };
 
 export const nextSteps = {
   eyebrow: "Next steps",
   heading: "What would you like to do now?",
   intro:
-    "Whether you are ready to try UroDapter, want to prepare for your first procedures, are already using it in routine practice, or would like to discuss practical questions with an experienced clinician, choose the next step that fits you best.",
+    "Whether you are ready to try UroDapter®, want to prepare for your first procedures, are already using it in routine practice, or would like to discuss practical questions with an experienced clinician, choose the next step that fits you best.",
   ctas: [
     {
       tier: "primary" as const,
-      title: "Try UroDapter in your practice",
-      body: "See how UroDapter fits into your own clinical workflow. Request a complimentary sample kit to evaluate the catheter-free approach in practice.",
+      title: "Try UroDapter® in your practice",
+      body: "See how UroDapter® fits into your own clinical workflow. Request a complimentary sample kit to evaluate the catheter-free approach in practice.",
       icon: iconCart,
       linkLabel: "Request a Free Sample Kit",
       // The contact form with "Free Sample Kit Request" chosen (2026-11-21).
@@ -556,17 +556,17 @@ export const nextSteps = {
     },
     {
       tier: "neutral" as const,
-      title: "Explore the UroDapter Web App",
+      title: "Explore the UroDapter® Web App",
       body: "Access step-by-step video and written guidance covering the procedure, practical tips and support for both first-time and routine use.",
       icon: iconPhone,
-      linkLabel: "Open the UroDapter Web App",
+      linkLabel: "Open the UroDapter® Web App",
       href: null,
       externalHref: appUrl,
     },
     {
       tier: "neutral" as const,
-      title: "Discuss UroDapter with a clinical expert",
-      body: "Have practical or clinical questions? Request contact with an experienced UroDapter clinician to discuss the procedure, patient selection, implementation or other questions relevant to your practice.",
+      title: "Discuss UroDapter® with a clinical expert",
+      body: "Have practical or clinical questions? Request contact with an experienced UroDapter® clinician to discuss the procedure, patient selection, implementation or other questions relevant to your practice.",
       icon: iconChat,
       linkLabel: "Request Expert Contact",
       // The contact form with "UroDapter – Medical Question" chosen (2026-11-21).
@@ -587,7 +587,7 @@ export const nextSteps = {
 
 export const closing = {
   heading: "Looking for detailed information?",
-  body: "Explore publications, clinical evidence, technical documents, training resources, FAQs and more in the UroDapter Support Center.",
+  body: "Explore publications, clinical evidence, technical documents, training resources, FAQs and more in the UroDapter® Support Center.",
   items: [
     { label: "Publications", icon: iconDocument },
     { label: "Clinical evidence", icon: iconChartBar },
@@ -600,7 +600,7 @@ export const closing = {
   href: supportHref,
   final: {
     heading: "A practical step toward a better bladder instillation experience",
-    body: "UroDapter offers a catheter-free approach designed to improve patient comfort while fitting into everyday clinical practice. Whether you are evaluating it for the first time or already using it routinely, the resources and support are here when you need them.",
+    body: "UroDapter® offers a catheter-free approach designed to improve patient comfort while fitting into everyday clinical practice. Whether you are evaluating it for the first time or already using it routinely, the resources and support are here when you need them.",
   },
 };
 
@@ -615,7 +615,7 @@ export const closing = {
 
 export const whatIsIt = {
   eyebrow: "The device",
-  heading: "What is the UroDapter?",
+  heading: "What is the UroDapter®?",
   intro:
     "The UroDapter® is a small device that replaces catheter in the field of bladder instillation. Only the tip of the adapter has to be inserted into the urethral orifice to deliver the desired solution into the bladder, through the urethra.",
   spec: "It is made of medical-grade elastic polymer and has a specially designed radiused tip for easy insertion, a sealing collar for leakage-free instillation, and a ribbed grip for easy mounting.",
@@ -665,12 +665,12 @@ export const mechanism = {
   steps: [
     {
       title: "Mount and position",
-      body: "Once the UroDapter is attached to the syringe that contains the solution to instill, only the tip of the device has to enter the urethral orifice.",
+      body: "Once the UroDapter® is attached to the syringe that contains the solution to instill, only the tip of the device has to enter the urethral orifice.",
       icon: iconLink,
     },
     {
       title: "Seal",
-      body: "The concave sealing collar of the UroDapter creates local vacuum to prevent leakage.",
+      body: "The concave sealing collar of the UroDapter® creates local vacuum to prevent leakage.",
       icon: iconDroplet,
     },
     {
@@ -685,7 +685,7 @@ export const mechanism = {
     },
   ],
   video: {
-    caption: "Watch this short animation to see how UroDapter works.",
+    caption: "Watch this short animation to see how UroDapter® works.",
     duration: "3:03",
     poster: "/Introducing%20the%20UroDapter%C2%AE.webp",
     videoId: "x10av1eP8L8" as string | null,
