@@ -17,10 +17,10 @@ import { withdrawalTermsHref } from '$lib/content/legal';
 import { shop, shownPrice } from '$lib/content/shop';
 import { siteFooter } from '$lib/content/site';
 
-/** The canonical origin. The domain answers on the bare host today
- *  (www.urodapter.com redirects to urodapter.com, checked 2026-12-12); change
- *  this one line if that is ever reversed. */
-export const siteUrl = 'https://urodapter.com';
+/** The canonical origin. Since the new site went live, urodapter.com redirects
+ *  (301) to www.urodapter.com (checked 2026-12-21). If that is ever reversed,
+ *  change this line and the Sitemap line of static/robots.txt. */
+export const siteUrl = 'https://www.urodapter.com';
 
 /** An absolute URL on this site, for canonical links, Open Graph and JSON-LD. */
 export const absoluteUrl = (path: string): string => new URL(path, siteUrl).href;

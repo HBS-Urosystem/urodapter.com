@@ -27,4 +27,4 @@ Allow: /
 User-agent: *
 Disallow:
 
-Sitemap: https://urodapter.com/sitemap.xml
+Sitemap: https://www.urodapter.com/sitemap.xml
